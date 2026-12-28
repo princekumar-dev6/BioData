@@ -1,0 +1,139 @@
+import Link from 'next/link';
+import TemplateGallery from '@/components/TemplateGallery';
+
+export const metadata = {
+  title: 'Free Marriage Biodata Templates (32+ Designs PDF & PNG)',
+  description:
+    'Browse 32+ free Indian marriage biodata templates for boy and girl. Classic, Elegant, Royal Sidebar & Shubh Vivah layouts in English, Hindi, Marathi & Gujarati. Download PDF or PNG with zero watermark.',
+  keywords:
+    'marriage biodata templates free, shaadi biodata templates, wedding biodata design, indian marriage biodata template pdf, hindu muslim sikh jain biodata templates, hindi marathi gujarati biodata template',
+  alternates: {
+    canonical: '/templates',
+  },
+  openGraph: {
+    title: 'Free Marriage Biodata Templates — 32+ Indian Wedding Designs',
+    description:
+      'Pick a free marriage biodata template, customize online in 2 minutes, and download print-ready PDF or PNG with no watermark.',
+    type: 'website',
+    locale: 'en_IN',
+    url: '/templates',
+    siteName: 'FreeShaadiBiodata',
+    images: [
+      {
+        url: 'https://www.freeshaadibiodata.in/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Free Indian Marriage Biodata Templates Gallery',
+      },
+    ],
+  },
+};
+
+export default function TemplatesPage() {
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.freeshaadibiodata.in' },
+      { '@type': 'ListItem', position: 2, name: 'Marriage Biodata Templates', item: 'https://www.freeshaadibiodata.in/templates' },
+    ],
+  };
+
+  return (
+    <div className="min-h-screen gradient-bg">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+
+      <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+            </div>
+            <div>
+              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
+              <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Maker</p>
+            </div>
+          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+              How to Create
+            </Link>
+            <Link href="/marriage-biodata-samples" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+              Samples
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 text-white gradient-primary hover:opacity-90 transition-opacity"
+            >
+              Open Builder →
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-10 space-y-10">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground flex items-center gap-2">
+          <Link href="/" className="hover:text-purple-700 hover:underline">Home</Link>
+          <span>/</span>
+          <span className="text-foreground font-medium">Marriage Biodata Templates</span>
+        </nav>
+
+        <div className="text-center max-w-3xl mx-auto">
+          <h1 className="text-3xl md:text-4xl font-bold font-playfair gradient-text mb-3">
+            Free Marriage Biodata Templates (PDF &amp; PNG Download)
+          </h1>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Explore our collection of Indian marriage biodata templates across 4 layout styles, 8 wedding color palettes, 4 languages (English, हिंदी, मराठी, ગુજરાતી), and every Indian community. Click any design to customize it live for free — no login, no watermark.
+          </p>
+        </div>
+
+        <TemplateGallery />
+
+        <section className="bg-white rounded-2xl border p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 className="text-xl font-bold text-gray-900">
+            Browse Community &amp; Language Marriage Biodata Formats
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-sm">
+            {[
+              { href: '/hindu-biodata-format', label: 'Hindu Biodata Format' },
+              { href: '/muslim-biodata-format', label: 'Muslim Nikah Biodata' },
+              { href: '/sikh-biodata-format', label: 'Sikh / Punjabi Biodata' },
+              { href: '/christian-biodata-format', label: 'Christian Biodata Format' },
+              { href: '/jain-biodata-format', label: 'Jain Biodata Format' },
+              { href: '/hindi-biodata-format', label: 'Hindi Biodata (हिंदी)' },
+              { href: '/marathi-biodata-format', label: 'Marathi Biodata (मराठी)' },
+              { href: '/gujarati-biodata-format', label: 'Gujarati Biodata (ગુજરાતી)' },
+              { href: '/biodata-for-boy', label: 'Biodata for Boy (Groom)' },
+              { href: '/biodata-for-girl', label: 'Biodata for Girl (Bride)' },
+              { href: '/simple-biodata-format', label: 'Simple Biodata Format' },
+              { href: '/modern-biodata-design', label: 'Modern Biodata Design' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="p-2.5 rounded-lg border border-purple-100 text-muted-foreground hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t py-8 px-4 bg-white/80 mt-10">
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-3">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+            <Link href="/" className="hover:text-purple-700 hover:underline">Biodata Maker</Link>
+            <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 hover:underline">How to Create Guide</Link>
+            <Link href="/biodata-kaise-banaye" className="hover:text-purple-700 hover:underline">Hindi Guide</Link>
+            <Link href="/marriage-biodata-samples" className="hover:text-purple-700 hover:underline">Biodata Samples</Link>
+            <Link href="/privacy-policy" className="hover:text-purple-700 hover:underline">Privacy Policy</Link>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Indian Marriage Biodata Maker Online
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

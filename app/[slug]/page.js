@@ -336,8 +336,8 @@ const SEO_PAGES = {
       'Create a stylish modern biodata design for marriage with editorial serif typography, curated color palettes, customizable dividers, and a 2x2 photo gallery page. Download free PDF.',
     keywords:
       'modern biodata design, modern biodata for marriage, stylish biodata format, designer marriage biodata template, creative shaadi biodata pdf',
-    ctaHref: '/?template=elegant&theme=emerald',
-    ctaLabel: 'Try Modern Biodata Design →',
+    ctaHref: '/?template=sidebar&theme=emerald',
+    ctaLabel: 'Try Modern Sidebar Design →',
     intro:
       'A modern biodata design blends Indian matrimonial etiquette with contemporary editorial styling — refined Cormorant Garamond headings, clean Plus Jakarta Sans body text, curated color palettes (Emerald Charm, Rose Elegance, Royal Navy, Midnight Purple), and a separate magazine-style photo gallery page.',
     sample: {
@@ -393,10 +393,10 @@ const SEO_PAGES = {
       'Create a traditional Marathi marriage biodata (लग्नाचा बायोडाटा) PDF for free. Supports typing in Marathi (Devanagari) or English, plus Gotra, Kuldaivat, Mama details, and Ganesh header.',
     keywords:
       'Marathi biodata format, Marathi marriage biodata, लग्नाचा बायोडाटा, Maharashtrian biodata format pdf, free marathi biodata maker',
-    ctaHref: '/?template=classic&theme=sunset&header=ganesh',
-    ctaLabel: 'Create Marathi Biodata Free →',
+    ctaHref: '/?lang=mr&template=classic&theme=sunset&header=ganesh',
+    ctaLabel: 'Create Marathi Biodata (मराठी) →',
     intro:
-      'Maharashtrian matrimonial biodatas (लग्नाचा बायोडाटा) follow a respected tradition: starting with "|| श्री गणेशाय नमः ||", including Janma Tarikh, Janma Vel, Rashi, Nakshatra, Gotra, and family details including Mama (maternal uncle) and Kuldaivat. You can fill our form in English or type directly in Marathi Unicode (मराठी) — and add Mama, Kuldaivat, or Native Place using Custom Fields.',
+      'Maharashtrian matrimonial biodatas (लग्नाचा बायोडाटा) follow a respected tradition: starting with "|| श्री गणेशाय नमः ||", including Janma Tarikh, Janma Vel, Rashi, Nakshatra, Gotra, and family details including Mama (maternal uncle) and Kuldaivat. Our maker now includes built-in Marathi (मराठी) section headings and field labels — plus you can type in Marathi Unicode or English and add Mama or Kuldaivat via Custom Fields.',
     sample: {
       header: '|| श्री गणेशाय नमः ||',
       name: 'Aditya Deshmukh (आदित्य देशमुख)',
@@ -427,27 +427,381 @@ const SEO_PAGES = {
         detail: 'Maharashtrian families commonly look for Mama (मामा) and Kuldaivat (कुलदैवत). Click "Add Custom Field" in the Family tab to include both neatly.',
       },
       {
-        heading: 'English or Marathi (Devanagari) Typing',
-        detail: 'Every text box supports Marathi Unicode typing (using Google Input Tools or your phone\'s Marathi keyboard), as well as standard English.',
+        heading: 'Built-in मराठी Labels + Unicode Typing',
+        detail: 'Switch Biodata Language to मराठी for authentic Marathi headings and labels across your entire PDF or PNG.',
       },
     ],
     tips: [
-      'Use the Sunset Warm or Classic Gold theme with the "|| श्री गणेशाय नमः ||" header for an authentic Maharashtrian look.',
-      'Add custom fields for "Kuldaivat", "Native Place (मूळ गाव)", "Nadi / Gan", and "Mama (Maternal Uncle)" — they render cleanly right inside your PDF.',
-      'Many Pune & Mumbai IT families keep a clean English Marathi-community biodata for easy sharing across India and NRIs.',
+      'Use the Sunset Warm or Maroon Heritage theme with the "|| श्री गणेशाय नमः ||" header for an authentic Maharashtrian look.',
+      'Add custom fields for "कुलदैवत (Kuldaivat)", "मामा (Mama)", and "नाडी / गण" — they render cleanly right inside your PDF.',
+      'You can export both an A4 PDF and an HD PNG image for instant WhatsApp sharing.',
     ],
     faqs: [
       {
+        q: 'Does FreeShaadiBiodata support Marathi (मराठी) headings and labels?',
+        a: 'Yes! Select मराठी in the Biodata Language bar (or click the button above) to automatically translate all biodata section headings and field labels into Marathi.',
+      },
+      {
         q: 'Can I include Mama (मामा), Kuldaivat (कुलदैवत), and Nadi/Gan in my Marathi biodata?',
-        a: 'Yes! Use the "Add Custom Field" button inside the Personal or Family tab to add Kuldaivat, Mama, Native Place, Nadi, Gan, or Devak — they appear automatically in your PDF.',
+        a: 'Yes! Use the "Add Custom Field" button inside the Personal or Family tab to add Kuldaivat, Mama, Native Place, Nadi, Gan, or Devak.',
       },
       {
-        q: 'Can I type in Marathi (मराठी) script in the biodata maker?',
-        a: 'Yes. All text fields support Marathi Devanagari Unicode input from your phone or computer keyboard, alongside English labels.',
-      },
-      {
-        q: 'Is it free to download the Marathi marriage biodata PDF?',
+        q: 'Is it free to download the Marathi marriage biodata PDF & PNG?',
         a: 'Yes, 100% free with no watermark and no account registration needed.',
+      },
+    ],
+  },
+
+  'hindi-biodata-format': {
+    h1: 'Hindi Marriage Biodata Format (हिंदी शादी बायोडाटा)',
+    title: 'Hindi Marriage Biodata Format PDF (हिंदी बायोडाटा)',
+    description:
+      'Create a traditional Hindi marriage biodata (हिंदी विवाह परिचय पत्र) PDF & PNG online for free. Built-in Hindi labels (जन्म तिथि, गोत्र, राशि, मांगलिक, पारिवारिक विवरण) with Ganesh header.',
+    keywords:
+      'hindi marriage biodata format, hindi biodata maker free, हिंदी बायोडाटा, shadi biodata in hindi pdf, vivah parichay patra hindi, free hindi biodata maker online',
+    ctaHref: '/?lang=hi&template=heritage&theme=saffron&header=ganesh',
+    ctaLabel: 'हिंदी बायोडाटा बनाएं (Free PDF) →',
+    intro:
+      'Create an authentic Hindi marriage biodata (हिंदी विवाह परिचय पत्र) online in 2 minutes. Our maker comes with complete Hindi headings and labels — व्यक्तिगत विवरण, जन्म तिथि, गोत्र, राशि, मांगलिक, शिक्षा एवं व्यवसाय, पारिवारिक विवरण, and संपर्क सूत्र — paired with traditional Shubh Vivah borders and a || श्री गणेशाय नमः || header.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'अमित तिवारी (Amit Tiwari)',
+      subtitle: 'सॉफ्टवेयर इंजीनियर · नोएडा / लखनऊ',
+      accent: '#9A3412',
+      bg: '#FFFDF5',
+      border: '#EA580C',
+      rows: [
+        ['जन्म तिथि एवं समय', '19 जुलाई 1997 · प्रातः 08:30 बजे · लखनऊ'],
+        ['ऊंचाई / वैवाहिक स्थिति', '5\'10" · अविवाहित'],
+        ['धर्म / जाति / गोत्र', 'हिंदू · ब्राह्मण · भारद्वाज'],
+        ['राशि / मांगलिक', 'मकर · अमांगलिक (Non-Manglik)'],
+        ['शिक्षा एवं व्यवसाय', 'बी.टेक (CSE), एम.एन.एन.आई.टी. · सीनियर इंजीनियर, नोएडा'],
+        ['पारिवारिक विवरण', 'पिता: सरकारी अधिकारी · माता: गृहिणी · 1 छोटी बहन (अविवाहित)'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'व्यक्तिगत एवं कुंडली विवरण',
+        detail: 'पूरा नाम, जन्म तिथि, जन्म समय, जन्म स्थान, ऊंचाई, गोत्र, राशि, नक्षत्र और मांगलिक स्थिति साफ-सुथरे फॉर्मेट में लिखें।',
+      },
+      {
+        heading: 'शिक्षा एवं व्यवसाय',
+        detail: 'उच्चतम शिक्षा (डिग्री और कॉलेज), वर्तमान पद, कंपनी या पारिवारिक व्यापार, कार्य स्थल और वैकल्पिक वार्षिक आय।',
+      },
+      {
+        heading: 'पारिवारिक विवरण एवं मूल निवास',
+        detail: 'पिता-माता का नाम व व्यवसाय, भाई-बहनों का विवरण (विवाहित/अविवाहित), संयुक्त/एकल परिवार और मूल निवास।',
+      },
+      {
+        heading: 'फोटो और संपर्क सूत्र',
+        detail: 'पेज 1 पर मुख्य प्रोफ़ाइल फोटो और पेज 2 पर अधिकतम 4 फोटो लगाएं। संपर्क में माता-पिता का नंबर व शहर लिखें।',
+      },
+    ],
+    tips: [
+      'बिल्डर में भाषा "हिंदी" पहले से चुनी रहेगी — आप चाहें तो हिंदी (Gboard) या English में टाइप कर सकते हैं।',
+      'Shubh Vivah टेम्पलेट के साथ Saffron Festive या Maroon Heritage थीम हिंदी परिचय पत्र के लिए सबसे सुंदर लगती है।',
+      'ननिहाल (मामा जी) या कुलदेवी जोड़ने के लिए Family टैब में Custom Field का उपयोग करें।',
+    ],
+    faqs: [
+      {
+        q: 'Kya is website par pura biodata Hindi labels mein ban jata hai?',
+        a: 'Haan! Language selector mein "हिंदी" chunte hi sabhi section headings aur field labels apne aap Hindi mein badal jate hain aur PDF/PNG mein saaf print hote hain.',
+      },
+      {
+        q: 'Kya Hindi biodata PDF download karne ka koi charge hai?',
+        a: 'Nahi, bilkul 100% free hai — bina kisi watermark aur bina login ke aap PDF aur PNG dono download kar sakte hain.',
+      },
+    ],
+  },
+
+  'gujarati-biodata-format': {
+    h1: 'Gujarati Marriage Biodata Format (ગુજરાતી લગ્ન બાયોડેટા)',
+    title: 'Gujarati Biodata Format PDF (ગુજરાતી લગ્ન બાયોડેટા)',
+    description:
+      'Create a traditional Gujarati marriage biodata (ગુજરાતી લગ્ન બાયોડેટા) PDF & PNG free online. Includes Gujarati headings, Mosal (maternal family) custom field support, and Ganesh header.',
+    keywords:
+      'gujarati marriage biodata format, gujarati biodata maker free, ગુજરાતી લગ્ન બાયોડેટા, gujarati wedding biodata pdf, mosal biodata format',
+    ctaHref: '/?lang=gu&template=heritage&theme=maroon&header=ganesh',
+    ctaLabel: 'Create Gujarati Biodata (ગુજરાતી) →',
+    intro:
+      'Gujarati marriage biodatas (ગુજરાતી લગ્ન બાયોડેટા) place special importance on family background, native village (મૂળ વતન), Mosal / Maternal details (મોસાળ), diet (Vegetarian / Jain), and clean auspicious presentation. Switch to ગુજરાતી in our free builder to get built-in Gujarati headings and labels with instant PDF & PNG download.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'Dhruv Patel (ધ્રુવ પટેલ)',
+      subtitle: 'Chartered Accountant · Ahmedabad, Gujarat',
+      accent: '#7F1D1D',
+      bg: '#FFFDF8',
+      border: '#991B1B',
+      rows: [
+        ['જન્મ તારીખ અને સમય', '11 Feb 1997 · 11:05 AM · Surat'],
+        ['ઊંચાઈ / આહાર', '5\'10" · Pure Vegetarian'],
+        ['જ્ઞાતિ / મૂળ વતન', 'Hindu Leuva Patel · Anand, Gujarat'],
+        ['શિક્ષણ અને વ્યવસાય', 'CA (ICAI), B.Com · Finance Manager, Ahmedabad'],
+        ['કૌટુંબિક વિગતો', 'Father: Diamond & Textile Business · Mother: Homemaker · 1 Elder Sister (Married)'],
+        ['મોસાળ (Mosal — Custom Field)', 'Shri Rameshbhai Desai (Navsari, Gujarat)'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'અંગત વિગતો (Personal & Birth Info)',
+        detail: 'Include Name, DOB, Time & Place of Birth, Height, Diet (Vegetarian / Swaminarayan / Jain), Mother Tongue, and Rashi/Gotra.',
+      },
+      {
+        heading: 'શિક્ષણ અને વ્યવસાય (Education & Business/Job)',
+        detail: 'Mention qualifications, job role or family business details, work city (India or NRI/USA/Canada/UK), and experience.',
+      },
+      {
+        heading: 'કૌટુંબિક અને મોસાળ વિગતો (Family & Mosal)',
+        detail: 'Include Father, Mother, Siblings, Native Village (મૂળ વતન), and add Mosal (મોસાળ / Mama details) easily using Custom Fields in the Family tab.',
+      },
+    ],
+    tips: [
+      'Use the built-in Diet field for "Vegetarian" or "Jain (No Onion/Garlic)" — Gujarati families appreciate clear dietary info.',
+      'Add "Mosal (મોસાળ)" as a Custom Field in the Family tab to match traditional Gujarati biodata expectations.',
+      'Download both PDF (for email/printing) and PNG image (for WhatsApp family groups).',
+    ],
+    faqs: [
+      {
+        q: 'Does FreeShaadiBiodata support Gujarati (ગુજરાતી) labels?',
+        a: 'Yes! Select ગુજરાતી in the Biodata Language selector (or click the button above) to render all headings and labels in Gujarati.',
+      },
+      {
+        q: 'How do I add Mosal (મોસાળ) details in my Gujarati biodata?',
+        a: 'Open the Family tab and click "+ Custom Field" to add a "Mosal" or "Mama" field — it will appear neatly in your Family Details section.',
+      },
+    ],
+  },
+
+  'muslim-biodata-format': {
+    h1: 'Muslim Marriage Biodata Format (Nikah Biodata PDF)',
+    title: 'Muslim Marriage Biodata Format PDF (Nikah Biodata Free)',
+    description:
+      'Create a dignified Muslim marriage biodata (Nikah biodata) PDF & PNG free online with Bismillah-ir-Rahman-ir-Rahim header, sect/maslak, education, family details, and Emerald Elegant themes.',
+    keywords:
+      'muslim marriage biodata format, nikah biodata maker free, muslim biodata for marriage pdf, islamic marriage biodata format, muslim girl boy biodata template',
+    ctaHref: '/?template=elegant&theme=emerald&header=bismillah',
+    ctaLabel: 'Create Muslim Nikah Biodata →',
+    intro:
+      'A Muslim marriage biodata (Nikah biodata) begins respectfully with "Bismillah-ir-Rahman-ir-Rahim" and presents personal details, sect/community (Sunni / Shia), education, career, family background, and partner preferences with modesty and clarity — omitting unrelated astrological fields automatically.',
+    sample: {
+      header: 'Bismillah-ir-Rahman-ir-Rahim',
+      name: 'Farhan Ahmed Khan',
+      subtitle: 'Senior Architect · Hyderabad',
+      accent: '#065F46',
+      bg: '#F7FDFA',
+      border: '#059669',
+      rows: [
+        ['Date of Birth / Height', '15 Sep 1996 · 5\'11" · Never Married'],
+        ['Religion / Sect / Language', 'Islam · Sunni · Urdu / Hindi'],
+        ['Education', 'B.Arch (SPA Delhi), M.Arch'],
+        ['Profession', 'Senior Architect, Design Studio · Hyderabad'],
+        ['Family Background', 'Father: Retd. Professor · Mother: Homemaker · 1 Elder Brother (Married) · 1 Younger Sister'],
+        ['Native Place & Residence', 'Lucknow, UP · Currently in Banjara Hills, Hyderabad'],
+        ['Contact', '+91 97XXX XXXXX (Father)'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Bismillah Header & Clean Emerald Styling',
+        detail: 'Select "Bismillah" in Community Header Blessing and pair with Emerald Charm or Royal Navy for a graceful Nikah profile.',
+      },
+      {
+        heading: 'Personal, Sect & Religious Outlook',
+        detail: 'Include Name, DOB, Height, Marital Status, Sect (Sunni/Shia/etc. in Sub-Caste), Mother Tongue, and optional religious values in About Me.',
+      },
+      {
+        heading: 'Education, Career & Respectable Family Details',
+        detail: 'Highlight degrees, profession, parents\' background, siblings\' marital status, and native city clearly.',
+      },
+      {
+        heading: 'Privacy-First Photo Option',
+        detail: 'Photos are completely optional — you can share a text-only Nikah biodata first (simply skip uploading photos) and share pictures privately later.',
+      },
+    ],
+    tips: [
+      'Leave Hindu horoscope fields (Gotra, Rashi, Nakshatra, Manglik) blank — they are automatically hidden from your PDF.',
+      'Photos are optional and never uploaded to any server, making this safe for modest and privacy-conscious Muslim families.',
+      'Use Custom Fields in the Personal tab to add "Maslak", "Namaz/Hijab preference", or "Languages Spoken" if desired.',
+    ],
+    faqs: [
+      {
+        q: 'Can I create a Muslim marriage biodata with Bismillah at the top and without Gotra or Manglik?',
+        a: 'Yes! Choose "Bismillah" under Community Header Blessing and simply leave Gotra, Rashi, Nakshatra, and Manglik empty — none of those rows will appear in your biodata.',
+      },
+      {
+        q: 'Can I create a Muslim girl\'s biodata without uploading a photo?',
+        a: 'Yes. Uploading photos is completely optional, and even if you do add photos, they never leave your browser.',
+      },
+    ],
+  },
+
+  'sikh-biodata-format': {
+    h1: 'Sikh & Punjabi Marriage Biodata Format',
+    title: 'Sikh & Punjabi Marriage Biodata Format (Ik Onkar PDF)',
+    description:
+      'Create a graceful Sikh or Punjabi marriage biodata PDF & PNG online for free with ੴ ਸਤਿ ਨਾਮੁ (Ik Onkar) header, Amritdhari/Turban custom fields, NRI details, and Royal Navy / Classic Gold themes.',
+    keywords:
+      'sikh marriage biodata format, punjabi marriage biodata pdf, ik onkar biodata maker free, sikh boy girl biodata template, nri punjabi biodata format',
+    ctaHref: '/?template=classic&theme=royal&header=ikonkar',
+    ctaLabel: 'Create Sikh Biodata Free →',
+    intro:
+      'A Sikh or Punjabi marriage biodata opens respectfully with "ੴ ਸਤਿ ਨਾਮੁ" (Ik Onkar) and highlights education, career or family business, hometown/NRI residency status, family background, and lifestyle preferences in a warm, dignified format.',
+    sample: {
+      header: 'ੴ ਸਤਿ ਨਾਮੁ',
+      name: 'Simranjeet Kaur Sandhu',
+      subtitle: 'UX Lead · Chandigarh / Toronto',
+      accent: '#1E3A5F',
+      bg: '#F8FAFC',
+      border: '#1E3A5F',
+      rows: [
+        ['Date of Birth / Height', '04 May 1997 · 5\'6" · Never Married'],
+        ['Religion / Community / Diet', 'Sikh · Jat Sikh · Vegetarian · Punjabi'],
+        ['Education', 'B.Tech (PEC Chandigarh), MS (University of Waterloo)'],
+        ['Profession & Location', 'Senior UX Designer, Toronto, Canada (PR Holder)'],
+        ['Family Background', 'Father: Retd. Colonel (Indian Army) · Mother: Homemaker · 1 Younger Brother (Doctor)'],
+        ['Native Place', 'Jalandhar / Chandigarh, Punjab'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Ik Onkar Header & Royal Color Themes',
+        detail: 'Select "Ik Onkar" (ੴ ਸਤਿ ਨਾਮੁ) in the Header Blessing bar with Classic Gold or Royal Navy for a regal Punjabi matrimonial look.',
+      },
+      {
+        heading: 'Personal, Turban/Gursikh & Diet Details',
+        detail: 'Include Height, Diet (Vegetarian / Non-Veg), Community (Jat Sikh, Ramgarhia, Khatri, Arora, etc.), and optional custom fields like "Turban / Keshdhari" or "Visa / PR Status".',
+      },
+      {
+        heading: 'Family, Native Pind & Maternal Details',
+        detail: 'Highlight parents\' professions, siblings, family type, and native city/pind clearly.',
+      },
+    ],
+    tips: [
+      'For NRI profiles (Canada, UK, USA, Australia), add a Custom Field like "Residency Status: Canadian PR / Citizen" in the Career tab.',
+      'Leave horoscope fields blank if your family does not match Kundli — they stay automatically hidden.',
+    ],
+    faqs: [
+      {
+        q: 'Does this maker include the Ik Onkar (ੴ ਸਤਿ ਨਾਮੁ) header?',
+        a: 'Yes! Select "Ik Onkar" in the Community Header Blessing options (pre-selected when you click the button above).',
+      },
+      {
+        q: 'Can I add Visa/PR status or Amritdhari/Keshdhari fields?',
+        a: 'Yes. Use the "+ Custom Field" button in the Personal or Career tab to add any custom label and value.',
+      },
+    ],
+  },
+
+  'christian-biodata-format': {
+    h1: 'Christian Marriage Biodata Format',
+    title: 'Christian Marriage Biodata Format (Free PDF & PNG)',
+    description:
+      'Create an elegant Christian marriage biodata PDF & PNG online for free. Includes "With the Blessings of Almighty" or minimal header, Denomination/Church custom fields, and modern templates.',
+    keywords:
+      'christian marriage biodata format, catholic marriage biodata pdf, christian biodata maker free, malayali christian biodata format, protestant marriage biodata',
+    ctaHref: '/?template=sidebar&theme=midnight&header=blessings',
+    ctaLabel: 'Create Christian Biodata Free →',
+    intro:
+      'A Christian marriage biodata focuses on clarity, modern aesthetics, faith/denomination (Roman Catholic, Syrian Christian, Mar Thoma, CSI, Pentecostal, Protestant), education, career, and warm family details — without Hindu horoscope clutter.',
+    sample: {
+      header: "With the Blessings of Almighty",
+      name: 'Rachel Thomas',
+      subtitle: 'Clinical Psychologist · Bengaluru / Kochi',
+      accent: '#312E81',
+      bg: '#FAFAFF',
+      border: '#6366F1',
+      rows: [
+        ['Date of Birth / Height', '28 Feb 1998 · 5\'5" · Never Married'],
+        ['Religion / Denomination', 'Christian · Syro-Malabar Catholic · Malayalam'],
+        ['Education', 'M.Phil (Clinical Psychology), NIMHANS Bengaluru'],
+        ['Occupation', 'Clinical Psychologist, Leading Hospital · Bengaluru'],
+        ['Family Background', 'Father: Retd. GM (ONGC) · Mother: Senior Nurse · 1 Elder Brother (Married, UK)'],
+        ['Home Parish / Native Place', 'Kottayam, Kerala'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Graceful Minimal Header',
+        detail: 'Pick "God\'s Grace" or "None" in Community Header Blessing and pair with Royal Sidebar or Elegant layout.',
+      },
+      {
+        heading: 'Denomination, Parish & Languages',
+        detail: 'Enter your Denomination in Sub-Caste (or add a Custom Field for "Church / Parish" and "Diocese").',
+      },
+      {
+        heading: 'Career, Values & Family Background',
+        detail: 'Share degrees, profession, parents\' and siblings\' details, hobbies, and a thoughtful About Me paragraph.',
+      },
+    ],
+    tips: [
+      'Try the Royal Sidebar template with Midnight Purple or Royal Navy for a sleek modern Christian matrimonial profile.',
+      'Add a Custom Field for "Parish / Church" in the Family tab if commonly requested in Kerala, Goa, or Mangalore communities.',
+    ],
+    faqs: [
+      {
+        q: 'Can I add Denomination and Home Parish fields to my Christian marriage biodata?',
+        a: 'Yes. Enter your denomination in Sub-Caste or use "+ Custom Field" to add Parish, Diocese, or Church Name anywhere.',
+      },
+      {
+        q: 'Will Gotra or Manglik appear if I leave them blank?',
+        a: 'No — all blank fields are completely hidden from the final PDF and PNG.',
+      },
+    ],
+  },
+
+  'jain-biodata-format': {
+    h1: 'Jain Marriage Biodata Format (Digambar & Shwetambar)',
+    title: 'Jain Marriage Biodata Format PDF (Digambar & Shwetambar)',
+    description:
+      'Create a pure, graceful Jain marriage biodata PDF & PNG online for free with || णमो अरिहंताणं || header, Digambar/Shwetambar sect, Jain diet, Gotra, and family details.',
+    keywords:
+      'jain marriage biodata format, jain biodata maker free, digambar jain biodata pdf, shwetambar jain biodata format, jain matrimonial biodata',
+    ctaHref: '/?template=heritage&theme=classic&header=jain',
+    ctaLabel: 'Create Jain Biodata Free →',
+    intro:
+      'A Jain marriage biodata reflects simplicity, purity, and family values — beginning with "|| णमो अरिहंताणं ||" (Namokar Mantra) or "|| ॐ ||", clearly stating sect (Digambar / Shwetambar — Oswal, Terapanthi, Sthanakvasi, Agarwal Jain, etc.), pure Jain dietary habits, Gotra, education, business or career, and family background.',
+    sample: {
+      header: '|| णमो अरिहंताणं ||',
+      name: 'Naman Jain',
+      subtitle: 'Investment Banker · Mumbai / Indore',
+      accent: '#6B2D3A',
+      bg: '#FDFBF7',
+      border: '#C9A96E',
+      rows: [
+        ['Date, Time & Place of Birth', '09 Dec 1996 · 05:50 AM · Indore, MP'],
+        ['Height / Diet', '5\'10" · Pure Jain (No Onion/Garlic)'],
+        ['Religion / Sect / Gotra', 'Jain · Digambar (Khandelwal) · Sethi'],
+        ['Education', 'MBA (IIM Indore), B.Com (Hons)'],
+        ['Occupation & Income', 'Associate Vice President, Mumbai · ₹32 LPA'],
+        ['Family Background', 'Father: Industrialist (Pharma) · Mother: Homemaker · 1 Younger Sister (CA)'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Namokar Header & Classic Gold Palette',
+        detail: 'Choose "Namokar" (|| णमो अरिहंताणं ||) in Community Header Blessing paired with Classic Gold or Shubh Vivah Heritage.',
+      },
+      {
+        heading: 'Sect, Sub-Sect & Pure Jain Diet',
+        detail: 'Select "Jain (No Onion/Garlic)" or "Vegetarian" in our built-in Diet dropdown and specify Digambar/Shwetambar & sub-sect.',
+      },
+      {
+        heading: 'Business/Career & Extended Family',
+        detail: 'Jain families value transparent business/job details, native place, and maternal family (Nanihal) — easily added via Custom Fields.',
+      },
+    ],
+    tips: [
+      'Use our built-in "Diet: Jain (No Onion/Garlic)" dropdown option right inside the Personal tab.',
+      'Add "Nanihal / Maternal Family" using "+ Custom Field" in the Family tab.',
+    ],
+    faqs: [
+      {
+        q: 'Does FreeShaadiBiodata have a Jain Namokar header and Jain Diet option?',
+        a: 'Yes! Select "Namokar" (|| णमो अरिहंताणं ||) under Community Header Blessing and choose "Jain (No Onion/Garlic)" in the Diet field.',
+      },
+      {
+        q: 'Is it completely free to download the Jain marriage biodata PDF?',
+        a: 'Yes, 100% free with zero watermark, no login, and full browser-only privacy.',
       },
     ],
   },
@@ -517,6 +871,9 @@ export default function SEOPage({ params }) {
             </div>
           </Link>
           <div className="flex items-center gap-4">
+            <Link href="/templates" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+              Templates
+            </Link>
             <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               How to Create
             </Link>
@@ -679,8 +1036,11 @@ export default function SEOPage({ params }) {
               </p>
             </div>
             <div>
-              <h3 className="font-bold mb-2 text-sm text-gray-900">Guides &amp; Samples</h3>
+              <h3 className="font-bold mb-2 text-sm text-gray-900">Guides &amp; Templates</h3>
               <div className="flex flex-col gap-1.5 text-sm">
+                <Link href="/templates" className="text-muted-foreground hover:text-purple-700 hover:underline">
+                  All 32+ Biodata Templates
+                </Link>
                 <Link href="/how-to-create-marriage-biodata" className="text-muted-foreground hover:text-purple-700 hover:underline">
                   How to Create Marriage Biodata
                 </Link>

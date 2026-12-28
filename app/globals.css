@@ -91,17 +91,34 @@
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  @page {
+    size: A4 portrait;
+    margin: 0;
   }
-  #biodata-preview,
-  #biodata-preview * {
-    visibility: visible;
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   #biodata-preview {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #biodata-preview .biodata-scale-box {
+    width: 595px !important;
+    height: 842px !important;
+    margin: 0 auto !important;
+  }
+  #biodata-preview .biodata-scale-inner {
+    transform: none !important;
+    position: static !important;
+  }
+  .print-page {
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
 }

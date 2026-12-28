@@ -17,15 +17,15 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata = {
   title: {
-    default: 'Free Shaadi Biodata Maker Online | Create Marriage Biodata PDF Free',
+    default: 'Free Marriage Biodata Maker Online | Shaadi Biodata PDF & PNG',
     template: '%s | FreeShaadiBiodata',
   },
-  description: 'Create a beautiful marriage biodata online for free in 2 minutes. Modern Indian shaadi biodata templates with horoscope fields, photo upload, live preview, and instant watermark-free PDF download. No signup required.',
-  keywords: 'free shaadi biodata, how to create free bio data, free biodata maker, marriage biodata maker, biodata for marriage, online biodata maker free, marriage biodata format pdf, Hindu marriage biodata format, simple biodata format, modern biodata design for marriage, biodata for boy, biodata for girl, shaadi biodata kaise banaye',
+  description: 'Create a free marriage biodata online in 2 minutes. 32+ Indian shaadi biodata templates in English, Hindi, Marathi & Gujarati with profile photo on Page 1, horoscope fields, and instant watermark-free PDF & PNG download.',
+  keywords: 'marriage biodata maker, biodata for marriage, free marriage biodata maker, shaadi biodata maker, marriage biodata format pdf, online biodata maker free no watermark, wedding biodata maker, matrimonial biodata, marriage resume, biodata for boy, biodata for girl, hindi marriage biodata maker, marathi biodata maker, gujarati biodata format, muslim nikah biodata, sikh marriage biodata, jain biodata format, christian marriage biodata, shaadi biodata kaise banaye',
   metadataBase: new URL('https://www.freeshaadibiodata.in'),
   openGraph: {
-    title: 'Free Shaadi Biodata Maker Online | Create Marriage Biodata PDF Free',
-    description: 'Create stunning matrimonial biodata for marriage in minutes. Modern templates with horoscope fields, photo upload, and instant PDF download. No signup required.',
+    title: 'Free Marriage Biodata Maker Online | Shaadi Biodata PDF & PNG',
+    description: 'Create stunning Indian marriage biodata in English, Hindi, Marathi & Gujarati. 32+ free designs with profile photo, horoscope fields, and instant watermark-free PDF & PNG download.',
     type: 'website',
     locale: 'en_IN',
     url: '/',
@@ -35,15 +35,15 @@ export const metadata = {
         url: 'https://www.freeshaadibiodata.in/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Free Shaadi Biodata - Create Your Matrimonial Profile Instantly',
+        alt: 'Free Shaadi Biodata - Create Your Marriage Biodata PDF & PNG Instantly',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Shaadi Biodata Maker Online | Free PDF Download',
-    description: 'Create beautiful shaadi biodata in minutes. Free online maker with modern templates and instant PDF download.',
+    title: 'Free Marriage Biodata Maker Online | PDF & PNG Download',
+    description: 'Create Indian marriage biodata in English, Hindi, Marathi & Gujarati with 32+ free designs and instant watermark-free PDF/PNG download.',
     images: ['https://www.freeshaadibiodata.in/og-image.jpg'],
   },
   robots: {

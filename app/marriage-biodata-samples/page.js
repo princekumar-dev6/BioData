@@ -154,6 +154,9 @@ export default function MarriageBiodataSamplesPage() {
             </div>
           </Link>
           <div className="flex items-center gap-4">
+            <Link href="/templates" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+              Templates
+            </Link>
             <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               How to Create
             </Link>

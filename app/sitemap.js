@@ -2,20 +2,27 @@ export default function sitemap() {
   const baseUrl = 'https://www.freeshaadibiodata.in';
   const lastModified = '2026-12-28';
 
-  const guidePages = [
-    { slug: 'how-to-create-marriage-biodata', priority: 0.9 },
-    { slug: 'biodata-kaise-banaye', priority: 0.9 },
-    { slug: 'marriage-biodata-samples', priority: 0.85 },
+  const corePages = [
+    { slug: 'templates', priority: 0.95, changeFrequency: 'weekly' },
+    { slug: 'how-to-create-marriage-biodata', priority: 0.9, changeFrequency: 'monthly' },
+    { slug: 'biodata-kaise-banaye', priority: 0.9, changeFrequency: 'monthly' },
+    { slug: 'marriage-biodata-samples', priority: 0.85, changeFrequency: 'monthly' },
   ];
 
   const seoPages = [
     'marriage-biodata-format',
     'hindu-biodata-format',
+    'muslim-biodata-format',
+    'sikh-biodata-format',
+    'christian-biodata-format',
+    'jain-biodata-format',
+    'hindi-biodata-format',
+    'marathi-biodata-format',
+    'gujarati-biodata-format',
     'biodata-for-boy',
     'biodata-for-girl',
     'simple-biodata-format',
     'modern-biodata-design',
-    'marathi-biodata-format',
   ];
 
   return [
@@ -25,10 +32,10 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    ...guidePages.map(({ slug, priority }) => ({
+    ...corePages.map(({ slug, priority, changeFrequency }) => ({
       url: `${baseUrl}/${slug}`,
       lastModified,
-      changeFrequency: 'monthly',
+      changeFrequency,
       priority,
     })),
     ...seoPages.map((slug) => ({
