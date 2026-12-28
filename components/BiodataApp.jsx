@@ -900,6 +900,15 @@ export default function BiodataApp({ children }) {
             <Link href="/templates" className="hover:text-purple-700 transition-colors">
               Templates
             </Link>
+            <Link
+              href="/wedding-invitation-maker"
+              className="inline-flex items-center gap-1.5 font-semibold text-purple-700 hover:text-purple-900 transition-colors"
+            >
+              Wedding Invites
+              <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                New
+              </span>
+            </Link>
             <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 transition-colors">
               How to Create
             </Link>
@@ -909,12 +918,15 @@ export default function BiodataApp({ children }) {
             <Link href="/biodata-kaise-banaye" className="hover:text-purple-700 transition-colors">
               Hindi Guide
             </Link>
-            <Link href="/marriage-biodata-format" className="hover:text-purple-700 transition-colors">
-              Formats
-            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
+            <Link
+              href="/wedding-invitation-maker"
+              className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors"
+            >
+              ✨ Invites
+            </Link>
             {autoSaved && (
               <span className="hidden sm:flex text-xs text-green-600 items-center gap-1">
                 <Save size={12} /> Saved
@@ -984,6 +996,12 @@ export default function BiodataApp({ children }) {
                 className="px-3 py-1 rounded-full bg-purple-50 text-purple-800 font-medium hover:bg-purple-100 transition-colors"
               >
                 Browse All 64 Designs →
+              </Link>
+              <Link
+                href="/wedding-invitation-maker"
+                className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-semibold hover:bg-amber-100 transition-colors"
+              >
+                ✨ Wedding &amp; Animated WhatsApp Invites →
               </Link>
             </div>
           </div>
@@ -1660,6 +1678,9 @@ export default function BiodataApp({ children }) {
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link href="/templates" className="hover:text-purple-700 hover:underline">
               Biodata Templates
+            </Link>
+            <Link href="/wedding-invitation-maker" className="font-semibold text-purple-700 hover:underline">
+              Wedding &amp; WhatsApp Invites
             </Link>
             <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 hover:underline">
               How to Create Marriage Biodata

@@ -17,6 +17,13 @@ Create and download a clean, print-ready Indian **marriage biodata** (PDF & HD P
 - **Zero-Watermark Exports:** Compact WhatsApp-ready A4 PDF, **Editable Microsoft Word (`.docx`)**, HD PNG Image, and direct A4 Print
 - **100% Browser-Only Privacy:** No backend database; personal details and family photos never leave your device
 
+### Separate Studio: Wedding, Ceremony & Animated WhatsApp Invite Maker (`/wedding-invitation-maker`)
+- **6 Indian Wedding Ceremonies:** Wedding / Shaadi, Save the Date, Engagement / Sagai, Roka, Haldi, and Mehendi — couple names & RSVP carry across ceremonies automatically
+- **5 Vertical 9:16 Card Templates × 8 Wedding Palettes:** Royal Jharokha, Floral Mandala, Editorial Arch (with cropped couple photo), Festive Crest Banner, and Islamic Arabesque
+- **Client-Side Animated WhatsApp Video Export:** Renders a 6-second 720×1280 (9:16) animated video with Floating Petals, Gold Sparkles, Haldi Marigolds, or Floral Confetti plus golden shimmer sweep directly in the browser (`MediaRecorder` + HTML5 Canvas)
+- **Instant Exports:** Animated Video (`.mp4` / `.webm`), HD 1080×1920 PNG, Print PDF, and formatted WhatsApp text share — zero watermark & zero signup
+- **Dedicated Ceremony SEO Guides:** `/wedding-invitation-maker/save-the-date`, `/wedding-invitation-maker/engagement-invitation`, `/wedding-invitation-maker/roka-ceremony`, `/wedding-invitation-maker/haldi-ceremony`, and `/wedding-invitation-maker/mehendi-ceremony`
+
 ## Local Development
 
 ```bash

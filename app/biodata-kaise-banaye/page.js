@@ -128,6 +128,9 @@ export default function BiodataKaiseBanayePage() {
             <Link href="/templates" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               Templates
             </Link>
+            <Link href="/wedding-invitation-maker" className="hidden sm:inline text-sm font-semibold text-purple-700 hover:underline">
+              Wedding Invites
+            </Link>
             <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               English Guide
             </Link>

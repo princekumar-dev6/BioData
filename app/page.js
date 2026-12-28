@@ -118,6 +118,48 @@ export default function Home() {
         <section className="border-t bg-gradient-to-b from-white to-purple-50/40">
           <div className="max-w-5xl mx-auto px-4 py-14 space-y-14">
 
+            {/* Separate Section Showcase: Wedding, Save-the-Date, Roka, Haldi, Mehendi & Animated WhatsApp Invites */}
+            <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 via-rose-50/60 to-purple-50/80 p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                <div className="space-y-1.5 max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-200">
+                    ✨ New Separate Studio · 100% Free &amp; Zero Watermark
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-bold font-playfair text-gray-900">
+                    Free Digital Wedding, Ceremony &amp; Animated WhatsApp Invite Maker
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    Match fixed? Switch to our dedicated Invitation Studio to design 9:16 vertical WhatsApp cards and 6-second <strong>Animated WhatsApp Video Invites</strong> with floating petals, gold sparkles, or falling marigolds — plus HD 1080×1920 PNG &amp; Print PDF.
+                  </p>
+                </div>
+                <Link
+                  href="/wedding-invitation-maker"
+                  className="inline-flex items-center justify-center rounded-lg text-sm font-semibold h-11 px-5 text-white gradient-primary shadow-md hover:opacity-90 transition-opacity flex-shrink-0"
+                >
+                  Open Wedding Invite Studio →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {[
+                  { href: '/wedding-invitation-maker', label: 'Wedding / Shaadi', sub: 'Jharokha & Mandala' },
+                  { href: '/wedding-invitation-maker/save-the-date', label: 'Save the Date', sub: 'Photo Arch + Video' },
+                  { href: '/wedding-invitation-maker/engagement-invitation', label: 'Engagement / Sagai', sub: 'Ring Ceremony' },
+                  { href: '/wedding-invitation-maker/roka-ceremony', label: 'Roka Ceremony', sub: 'Shagun & Tilak' },
+                  { href: '/wedding-invitation-maker/haldi-ceremony', label: 'Haldi Ceremony', sub: 'Marigold Animation' },
+                  { href: '/wedding-invitation-maker/mehendi-ceremony', label: 'Mehendi Card', sub: 'Emerald & Henna' },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-xl bg-white/95 border border-purple-100 p-3 hover:border-purple-300 hover:shadow-sm transition-all"
+                  >
+                    <p className="text-xs sm:text-sm font-bold text-purple-900">{item.label} →</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{item.sub}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             {/* How to Create Marriage Biodata */}
             <div>
               <h2 className="text-2xl font-bold text-center mb-3 text-gray-900">

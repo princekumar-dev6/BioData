@@ -55,6 +55,9 @@ export default function TemplatesPage() {
             </div>
           </Link>
           <div className="flex items-center gap-4">
+            <Link href="/wedding-invitation-maker" className="hidden sm:inline text-sm font-semibold text-purple-700 hover:underline">
+              Wedding Invites
+            </Link>
             <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               How to Create
             </Link>

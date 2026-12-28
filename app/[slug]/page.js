@@ -877,6 +877,9 @@ export default function SEOPage({ params }) {
             <Link href="/templates" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               Templates
             </Link>
+            <Link href="/wedding-invitation-maker" className="hidden sm:inline text-sm font-semibold text-purple-700 hover:underline">
+              Wedding Invites
+            </Link>
             <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
               How to Create
             </Link>
@@ -1039,10 +1042,13 @@ export default function SEOPage({ params }) {
               </p>
             </div>
             <div>
-              <h3 className="font-bold mb-2 text-sm text-gray-900">Guides &amp; Templates</h3>
+              <h3 className="font-bold mb-2 text-sm text-gray-900">Guides &amp; Studios</h3>
               <div className="flex flex-col gap-1.5 text-sm">
                 <Link href="/templates" className="text-muted-foreground hover:text-purple-700 hover:underline">
-                  All 32+ Biodata Templates
+                  All 64+ Biodata Templates
+                </Link>
+                <Link href="/wedding-invitation-maker" className="font-medium text-purple-700 hover:underline">
+                  Wedding &amp; Animated WhatsApp Invites
                 </Link>
                 <Link href="/how-to-create-marriage-biodata" className="text-muted-foreground hover:text-purple-700 hover:underline">
                   How to Create Marriage Biodata

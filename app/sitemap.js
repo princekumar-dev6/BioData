@@ -4,9 +4,18 @@ export default function sitemap() {
 
   const corePages = [
     { slug: 'templates', priority: 0.95, changeFrequency: 'weekly' },
+    { slug: 'wedding-invitation-maker', priority: 0.95, changeFrequency: 'weekly' },
     { slug: 'how-to-create-marriage-biodata', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'biodata-kaise-banaye', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'marriage-biodata-samples', priority: 0.85, changeFrequency: 'monthly' },
+  ];
+
+  const inviteCeremonyPages = [
+    'wedding-invitation-maker/save-the-date',
+    'wedding-invitation-maker/engagement-invitation',
+    'wedding-invitation-maker/roka-ceremony',
+    'wedding-invitation-maker/haldi-ceremony',
+    'wedding-invitation-maker/mehendi-ceremony',
   ];
 
   const seoPages = [
@@ -49,6 +58,12 @@ export default function sitemap() {
       lastModified,
       changeFrequency,
       priority,
+    })),
+    ...inviteCeremonyPages.map((slug) => ({
+      url: `${baseUrl}/${slug}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.85,
     })),
     ...seoPages.map((slug) => ({
       url: `${baseUrl}/${slug}`,
