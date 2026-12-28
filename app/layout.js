@@ -1,18 +1,41 @@
-import { Plus_Jakarta_Sans, Cormorant_Garamond } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
+const jakarta = localFont({
+  src: [
+    {
+      path: './fonts/plus-jakarta-sans-latin-wght-normal.woff2',
+      weight: '200 800',
+      style: 'normal',
+    },
+    {
+      path: './fonts/plus-jakarta-sans-latin-wght-italic.woff2',
+      weight: '200 800',
+      style: 'italic',
+    },
+  ],
   variable: '--font-jakarta',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const cormorant = localFont({
+  src: [
+    {
+      path: './fonts/cormorant-garamond-latin-wght-normal.woff2',
+      weight: '300 700',
+      style: 'normal',
+    },
+    {
+      path: './fonts/cormorant-garamond-latin-wght-italic.woff2',
+      weight: '300 700',
+      style: 'italic',
+    },
+  ],
   variable: '--font-cormorant',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
 export const viewport = {
