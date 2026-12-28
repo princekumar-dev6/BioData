@@ -1,3 +1,5 @@
+import { STATE_WEDDING_RITUALS } from '@/lib/wedding-rituals-data';
+
 export default function sitemap() {
   const baseUrl = 'https://www.freeshaadibiodata.in';
   const lastModified = '2026-12-28';
@@ -5,6 +7,7 @@ export default function sitemap() {
   const corePages = [
     { slug: 'templates', priority: 0.95, changeFrequency: 'weekly' },
     { slug: 'wedding-invitation-maker', priority: 0.95, changeFrequency: 'weekly' },
+    { slug: 'indian-wedding-rituals', priority: 0.9, changeFrequency: 'weekly' },
     { slug: 'how-to-create-marriage-biodata', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'biodata-kaise-banaye', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'marriage-biodata-samples', priority: 0.85, changeFrequency: 'monthly' },
@@ -21,6 +24,8 @@ export default function sitemap() {
     'wedding-invitation-maker/mehendi-ceremony',
     'wedding-invitation-maker/sangeet-cocktail-invite',
   ];
+
+  const stateRitualPages = STATE_WEDDING_RITUALS.map((st) => `indian-wedding-rituals/${st.slug}`);
 
   const seoPages = [
     'marriage-biodata-format',
@@ -68,6 +73,12 @@ export default function sitemap() {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
+    })),
+    ...stateRitualPages.map((slug) => ({
+      url: `${baseUrl}/${slug}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     })),
     ...seoPages.map((slug) => ({
       url: `${baseUrl}/${slug}`,

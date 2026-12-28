@@ -287,20 +287,28 @@ export default function WeddingInvitationMakerPage() {
               </div>
             </div>
 
-            {/* Cross-link back to Marriage Biodata Maker */}
-            <div className="rounded-2xl border border-purple-200 bg-purple-50/70 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            {/* Cross-link back to Marriage Biodata Maker & State Rituals Atlas */}
+            <div className="rounded-2xl border border-purple-200 bg-purple-50/70 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-gray-900">Need a Marriage Biodata Too?</h2>
+                <h2 className="text-lg font-bold text-gray-900">Explore Indian Wedding Rituals by State or Make a Biodata</h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  Create a free Indian marriage biodata in 10 languages &amp; 64+ templates (PDF, editable Word .docx &amp; PNG).
+                  Browse authentic wedding rituals across 17 Indian states, or create a free Marriage Biodata in 10 languages (PDF, Word &amp; PNG).
                 </p>
               </div>
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center rounded-lg text-sm font-semibold h-10 px-5 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
-              >
-                Open Biodata Maker →
-              </Link>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <Link
+                  href="/indian-wedding-rituals"
+                  className="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold h-10 px-4 bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 whitespace-nowrap"
+                >
+                  🇮🇳 17 State Rituals →
+                </Link>
+                <Link
+                  href="/"
+                  className="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold h-10 px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap"
+                >
+                  Open Biodata Maker →
+                </Link>
+              </div>
             </div>
 
             {/* FAQ */}

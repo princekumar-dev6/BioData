@@ -427,6 +427,9 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
             <Link href="/wedding-invitation-maker" className="text-purple-700 font-semibold">
               Wedding Invites
             </Link>
+            <Link href="/indian-wedding-rituals" className="hover:text-purple-700 transition-colors">
+              State Rituals
+            </Link>
             <Link href="/templates" className="hover:text-purple-700 transition-colors">
               Biodata Templates
             </Link>
@@ -906,6 +909,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
         <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-purple-700 hover:underline">Marriage Biodata Maker</Link>
+            <Link href="/indian-wedding-rituals" className="hover:text-purple-700 hover:underline">Indian Wedding Rituals (17 States)</Link>
             <Link href="/wedding-invitation-maker/animated-whatsapp-invite" className="hover:text-purple-700 hover:underline">Animated WhatsApp Video</Link>
             <Link href="/wedding-invitation-maker/hindu-wedding-card" className="hover:text-purple-700 hover:underline">Hindu Wedding Card</Link>
             <Link href="/wedding-invitation-maker/muslim-nikah-invitation" className="hover:text-purple-700 hover:underline">Muslim Nikah Invite</Link>

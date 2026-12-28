@@ -170,6 +170,58 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Cultural Atlas Showcase: Indian Wedding Rituals by State */}
+            <div className="rounded-2xl border border-purple-100 bg-white p-5 sm:p-8 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                <div className="space-y-1 max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800">
+                    🇮🇳 Cultural Atlas · 17 Indian States
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-bold font-playfair text-gray-900">
+                    Explore Indian Wedding Rituals by State
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    Discover authentic Pre-Wedding, Wedding Day, and Post-Wedding rituals, attire, and feasts across India — plus compare any two states side-by-side for inter-state fusion weddings.
+                  </p>
+                </div>
+                <Link
+                  href="/indian-wedding-rituals"
+                  className="inline-flex items-center justify-center rounded-lg text-sm font-semibold h-10 px-5 bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition-colors flex-shrink-0"
+                >
+                  Explore All 17 States →
+                </Link>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { href: '/indian-wedding-rituals/maharashtra', label: '🪔 Maharashtra (Antarpat)' },
+                  { href: '/indian-wedding-rituals/punjab', label: '🥁 Punjab (Anand Karaj)' },
+                  { href: '/indian-wedding-rituals/gujarat', label: '💃 Gujarat (Mangal Phera)' },
+                  { href: '/indian-wedding-rituals/rajasthan', label: '🏰 Rajasthan (Toran)' },
+                  { href: '/indian-wedding-rituals/west-bengal', label: '🐚 West Bengal (Shubho Drishti)' },
+                  { href: '/indian-wedding-rituals/tamil-nadu', label: '🌺 Tamil Nadu (Kashi Yatra)' },
+                  { href: '/indian-wedding-rituals/kerala', label: '🥥 Kerala (Thalikettu & Sadya)' },
+                  { href: '/indian-wedding-rituals/andhra-telangana', label: '✨ Andhra & Telangana (Jeelakarra Bellam)' },
+                  { href: '/indian-wedding-rituals/karnataka', label: '🪷 Karnataka (Dhare Herdu)' },
+                  { href: '/indian-wedding-rituals/jammu-kashmir', label: '🏔️ Kashmir (Posh Puza)' },
+                  { href: '/indian-wedding-rituals/assam', label: '🎋 Assam (Biya & Pani Tola)' },
+                  { href: '/indian-wedding-rituals/odisha', label: '🛕 Odisha (Bahaghara)' },
+                  { href: '/indian-wedding-rituals/bihar', label: '🎨 Bihar (Kohbar)' },
+                  { href: '/indian-wedding-rituals/uttar-pradesh', label: '🪔 Uttar Pradesh (Dwar Puja)' },
+                  { href: '/indian-wedding-rituals/goa', label: '🌴 Goa (Ros & Chuddo)' },
+                  { href: '/indian-wedding-rituals/himachal-uttarakhand', label: '⛰️ Himachal & Uttarakhand (Dham)' },
+                  { href: '/indian-wedding-rituals/manipur', label: '🌸 Manipur (Luhongba)' },
+                ].map((pill) => (
+                  <Link
+                    key={pill.href}
+                    href={pill.href}
+                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-purple-50/60 border border-purple-100 text-gray-800 hover:border-purple-300 hover:text-purple-800 hover:bg-purple-50 transition-colors"
+                  >
+                    {pill.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             {/* How to Create Marriage Biodata */}
             <div>
               <h2 className="text-2xl font-bold text-center mb-3 text-gray-900">

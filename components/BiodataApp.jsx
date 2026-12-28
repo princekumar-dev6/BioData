@@ -919,6 +919,9 @@ export default function BiodataApp({ children }) {
             <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 transition-colors">
               How to Create
             </Link>
+            <Link href="/indian-wedding-rituals" className="hover:text-purple-700 transition-colors">
+              State Rituals
+            </Link>
             <Link href="/marriage-biodata-samples" className="hover:text-purple-700 transition-colors">
               Samples
             </Link>
@@ -1691,6 +1694,9 @@ export default function BiodataApp({ children }) {
             </Link>
             <Link href="/wedding-invitation-maker" className="font-semibold text-purple-700 hover:underline">
               Wedding &amp; WhatsApp Invites
+            </Link>
+            <Link href="/indian-wedding-rituals" className="hover:text-purple-700 hover:underline">
+              Indian Wedding Rituals by State
             </Link>
             <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 hover:underline">
               How to Create Marriage Biodata

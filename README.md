@@ -24,6 +24,11 @@ Create and download a clean, print-ready Indian **marriage biodata** (PDF & HD P
 - **Instant Exports:** Animated Video (`.mp4` / `.webm`), HD 1080×1920 PNG, Print PDF, and formatted WhatsApp text share — zero watermark & zero signup
 - **Dedicated Wedding Card & Ceremony SEO Guides (9 Pages):** `animated-whatsapp-invite`, `hindu-wedding-card`, `muslim-nikah-invitation`, `save-the-date`, `engagement-invitation`, `roka-ceremony`, `haldi-ceremony`, `mehendi-ceremony`, and `sangeet-cocktail-invite` under `/wedding-invitation-maker/[event]`
 
+### Cultural Atlas: Indian Wedding Rituals by State (`/indian-wedding-rituals`)
+- **17 Indian States & Regional Traditions:** Maharashtra, Punjab, Gujarat, Rajasthan, West Bengal, Tamil Nadu, Kerala, Andhra Pradesh & Telangana, Karnataka, Jammu & Kashmir, Himachal Pradesh & Uttarakhand, Uttar Pradesh, Bihar, Assam, Odisha, Goa, and Manipur
+- **Interactive Explorer & Fusion Wedding Comparator:** Filter by region (North, West, South, East, Northeast), search any ritual or state, explore 3-stage Pre-Wedding / Wedding Day / Post-Wedding timelines, attire & feasts, and compare any 2 states side-by-side
+- **17 Dedicated State SEO Guides:** `/indian-wedding-rituals/[state]` with structured `BreadcrumbList` & `FAQPage` JSON-LD
+
 ## Local Development
 
 ```bash
