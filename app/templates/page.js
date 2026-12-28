@@ -2,18 +2,18 @@ import Link from 'next/link';
 import TemplateGallery from '@/components/TemplateGallery';
 
 export const metadata = {
-  title: 'Free Marriage Biodata Templates (32+ Designs PDF & PNG)',
+  title: 'Free Marriage Biodata Templates (64+ Designs PDF, Word & PNG)',
   description:
-    'Browse 32+ free Indian marriage biodata templates for boy and girl. Classic, Elegant, Royal Sidebar & Shubh Vivah layouts in English, Hindi, Marathi & Gujarati. Download PDF or PNG with zero watermark.',
+    'Browse 64+ free Indian marriage biodata templates across 8 layouts (Royal Jharokha, Floral Mandala, Islamic Arabesque, Temple Gold, Classic, Elegant, Royal Sidebar, Shubh Vivah) and 10 Indian languages. Download PDF, Word (.docx) & PNG free.',
   keywords:
-    'marriage biodata templates free, shaadi biodata templates, wedding biodata design, indian marriage biodata template pdf, hindu muslim sikh jain biodata templates, hindi marathi gujarati biodata template',
+    'marriage biodata templates free, shaadi biodata templates, wedding biodata design, indian marriage biodata template pdf word, rajasthani jharokha biodata, mandala biodata template, islamic arabesque nikah biodata, south indian temple biodata',
   alternates: {
     canonical: '/templates',
   },
   openGraph: {
-    title: 'Free Marriage Biodata Templates — 32+ Indian Wedding Designs',
+    title: 'Free Marriage Biodata Templates — 64+ Indian Wedding Designs',
     description:
-      'Pick a free marriage biodata template, customize online in 2 minutes, and download print-ready PDF or PNG with no watermark.',
+      'Pick a free marriage biodata template across 8 layouts & 10 Indian languages, customize online in 2 minutes, and download PDF, Word (.docx) & PNG with zero watermark.',
     type: 'website',
     locale: 'en_IN',
     url: '/templates',
@@ -80,42 +80,72 @@ export default function TemplatesPage() {
 
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-3xl md:text-4xl font-bold font-playfair gradient-text mb-3">
-            Free Marriage Biodata Templates (PDF &amp; PNG Download)
+            Free Marriage Biodata Templates (64+ Designs · PDF, Word &amp; PNG)
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Explore our collection of Indian marriage biodata templates across 4 layout styles, 8 wedding color palettes, 4 languages (English, हिंदी, मराठी, ગુજરાતી), and every Indian community. Click any design to customize it live for free — no login, no watermark.
+            Explore 8 distinct marriage biodata layouts — including Royal Jharokha, Floral Mandala, Islamic Arabesque, and South Indian Temple Gold SVG frames — × 8 wedding color palettes across 10 Indian languages. Click any template to customize live for free.
           </p>
         </div>
 
         <TemplateGallery />
 
-        <section className="bg-white rounded-2xl border p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 className="text-xl font-bold text-gray-900">
-            Browse Community &amp; Language Marriage Biodata Formats
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-sm">
-            {[
-              { href: '/hindu-biodata-format', label: 'Hindu Biodata Format' },
-              { href: '/muslim-biodata-format', label: 'Muslim Nikah Biodata' },
-              { href: '/sikh-biodata-format', label: 'Sikh / Punjabi Biodata' },
-              { href: '/christian-biodata-format', label: 'Christian Biodata Format' },
-              { href: '/jain-biodata-format', label: 'Jain Biodata Format' },
-              { href: '/hindi-biodata-format', label: 'Hindi Biodata (हिंदी)' },
-              { href: '/marathi-biodata-format', label: 'Marathi Biodata (मराठी)' },
-              { href: '/gujarati-biodata-format', label: 'Gujarati Biodata (ગુજરાતી)' },
-              { href: '/biodata-for-boy', label: 'Biodata for Boy (Groom)' },
-              { href: '/biodata-for-girl', label: 'Biodata for Girl (Bride)' },
-              { href: '/simple-biodata-format', label: 'Simple Biodata Format' },
-              { href: '/modern-biodata-design', label: 'Modern Biodata Design' },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="p-2.5 rounded-lg border border-purple-100 text-muted-foreground hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+        <section className="bg-white rounded-2xl border p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">
+              Marriage Biodata Formats by Language &amp; Community
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-sm">
+              {[
+                { href: '/hindu-biodata-format', label: 'Hindu Biodata Format' },
+                { href: '/muslim-biodata-format', label: 'Muslim Nikah Biodata' },
+                { href: '/sikh-biodata-format', label: 'Sikh / Punjabi Biodata' },
+                { href: '/christian-biodata-format', label: 'Christian Biodata Format' },
+                { href: '/jain-biodata-format', label: 'Jain Biodata Format' },
+                { href: '/hindi-biodata-format', label: 'Hindi Biodata (हिंदी)' },
+                { href: '/marathi-biodata-format', label: 'Marathi Biodata (मराठी)' },
+                { href: '/gujarati-biodata-format', label: 'Gujarati Biodata (ગુજરાતી)' },
+                { href: '/bengali-biodata-format', label: 'Bengali Biodata (বাংলা)' },
+                { href: '/tamil-biodata-format', label: 'Tamil Biodata (தமிழ்)' },
+                { href: '/telugu-biodata-format', label: 'Telugu Biodata (తెలుగు)' },
+                { href: '/kannada-biodata-format', label: 'Kannada Biodata (ಕನ್ನಡ)' },
+                { href: '/punjabi-biodata-format', label: 'Punjabi Biodata (ਪੰਜਾਬੀ)' },
+                { href: '/malayalam-biodata-format', label: 'Malayalam Biodata (മലയാളം)' },
+                { href: '/biodata-for-boy', label: 'Biodata for Boy (Groom)' },
+                { href: '/biodata-for-girl', label: 'Biodata for Girl (Bride)' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="p-2.5 rounded-lg border border-purple-100 text-muted-foreground hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">
+              By Profession &amp; Situation
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+              {[
+                { href: '/doctor-biodata-format', label: 'Doctor / MBBS / MD Biodata' },
+                { href: '/software-engineer-biodata-format', label: 'Software Engineer / IT Biodata' },
+                { href: '/ca-mba-business-biodata-format', label: 'CA / MBA / Business Biodata' },
+                { href: '/govt-job-biodata-format', label: 'Govt Job / IAS / IPS / Bank PO' },
+                { href: '/nri-marriage-biodata-format', label: 'NRI Marriage Biodata (US/UK/CA)' },
+                { href: '/second-marriage-biodata-format', label: 'Second Marriage / Divorcee Biodata' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="p-2.5 rounded-lg border border-purple-100 text-muted-foreground hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </main>

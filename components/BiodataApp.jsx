@@ -961,7 +961,7 @@ export default function BiodataApp({ children }) {
               Free Marriage Biodata Maker Online — PDF, Word &amp; PNG Download
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
-              Make a modern Indian marriage biodata in English, हिंदी, मराठी &amp; ગુજરાતી in 2 minutes. 32+ free designs, photo crop &amp; zoom, smart bio writer, privacy mask, zero watermark &amp; 100% browser-private.
+              Make a modern Indian marriage biodata in 10 Indian languages (English, हिंदी, मराठी, ગુજરાતી, বাংলা, தமிழ், తెలుగు, ಕನ್ನಡ, ਪੰਜਾਬੀ, മലയാളം) in 2 minutes. 64+ free designs, photo crop &amp; zoom, smart bio writer, privacy mask &amp; zero watermark.
             </p>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
               <span className="text-muted-foreground">Try a sample:</span>
@@ -983,7 +983,7 @@ export default function BiodataApp({ children }) {
                 href="/templates"
                 className="px-3 py-1 rounded-full bg-purple-50 text-purple-800 font-medium hover:bg-purple-100 transition-colors"
               >
-                Browse All 32 Designs →
+                Browse All 64 Designs →
               </Link>
             </div>
           </div>
@@ -1519,19 +1519,21 @@ export default function BiodataApp({ children }) {
                   {/* Row 3: Community Header + Section Order */}
                   <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 border-t border-gray-100">
                     <div className="flex flex-col items-center gap-1">
-                      <span className="text-[11px] font-medium text-muted-foreground">Community Header</span>
-                      <div className="flex flex-wrap justify-center gap-1">
+                      <label htmlFor="header-blessing-select" className="text-[11px] font-medium text-muted-foreground">
+                        Community Header
+                      </label>
+                      <select
+                        id="header-blessing-select"
+                        value={selectedHeader}
+                        onChange={(e) => setSelectedHeader(e.target.value)}
+                        className="h-7 rounded-md border border-purple-200 bg-white px-2.5 text-xs font-medium text-gray-800 focus:border-purple-400 focus:outline-none"
+                      >
                         {HEADER_INVOCATIONS.map((h) => (
-                          <button
-                            key={h.id}
-                            type="button"
-                            onClick={() => setSelectedHeader(h.id)}
-                            className={`px-2 py-0.5 rounded text-[11px] font-medium transition-all ${selectedHeader === h.id ? 'bg-purple-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
-                          >
+                          <option key={h.id} value={h.id}>
                             {h.label}
-                          </button>
+                          </option>
                         ))}
-                      </div>
+                      </select>
                     </div>
 
                     <div className="flex flex-col items-center gap-1">

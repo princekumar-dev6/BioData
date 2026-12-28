@@ -927,9 +927,478 @@ export const BiodataPage2 = ({ formData, theme }) => {
   );
 };
 
+// ============================================================
+// TEMPLATE 5: ROYAL JHAROKHA — Rajasthani Palace Scalloped Arch SVG
+// ============================================================
+
+const JharokhaArchSvg = ({ color, accent }) => (
+  <svg width="260" height="40" viewBox="0 0 260 40" fill="none" style={{ display: 'block', margin: '0 auto' }}>
+    <path
+      d="M8 38 C22 38 26 24 44 24 C56 24 62 15 78 15 C92 15 98 9 114 9 C121 9 126 5 130 2 C134 5 139 9 146 9 C162 9 168 15 182 15 C198 15 204 24 216 24 C234 24 238 38 252 38"
+      stroke={color}
+      strokeWidth="1.8"
+      fill="none"
+    />
+    <path
+      d="M22 38 C34 38 38 28 54 28 C66 28 72 20 88 20 C100 20 106 14 118 14 C124 14 127 11 130 8 C133 11 136 14 142 14 C154 14 160 20 172 20 C188 20 194 28 206 28 C222 28 226 38 238 38"
+      stroke={accent}
+      strokeWidth="1"
+      fill="none"
+    />
+    <circle cx="130" cy="2" r="2.2" fill={color} />
+    <circle cx="8" cy="38" r="2" fill={accent} />
+    <circle cx="252" cy="38" r="2" fill={accent} />
+  </svg>
+);
+
+export const BiodataPage1Jharokha = ({
+  formData,
+  theme,
+  dividerSymbol,
+  headerText,
+  language = 'en',
+  showPhotoOnPage1 = true,
+  photoShape = 'rounded',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
+  elementId = 'biodata-page1',
+}) => {
+  const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
+  const rows = buildBiodataRows(formData, t, privacyMode);
+  const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
+
+  return (
+    <div
+      id={elementId}
+      style={{
+        width: '595px',
+        height: '842px',
+        backgroundColor: theme.bg,
+        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+        padding: '12px',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        style={{
+          border: `2px solid ${theme.border}`,
+          padding: '5px',
+          height: '100%',
+          boxSizing: 'border-box',
+          borderRadius: '14px 14px 4px 4px',
+          position: 'relative',
+        }}
+      >
+        <div
+          style={{
+            border: `1px solid ${theme.accent}`,
+            padding: '12px 22px 14px',
+            height: '100%',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            borderRadius: '10px 10px 2px 2px',
+          }}
+        >
+          {/* Scalloped Palace Arch Crown */}
+          <JharokhaArchSvg color={theme.corner} accent={theme.accent} />
+
+          {/* Header */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginTop: '-4px' }}>
+            <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
+              {headerText && (
+                <p style={{ fontSize: px(10, fontScale), color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.06em' }}>
+                  {headerText}
+                </p>
+              )}
+              <p style={{ fontSize: px(24, fontScale), fontWeight: 700, color: theme.name, fontFamily: 'var(--font-cormorant), Georgia, serif', margin: '2px 0' }}>
+                {formData.fullName || t.fullNamePlaceholder}
+              </p>
+              {formData.aboutMe && (
+                <p style={{ fontSize: px(9.8, fontScale), color: theme.subtext, lineHeight: 1.5, maxWidth: '410px', margin: profilePhoto ? '3px 0 0' : '3px auto 0' }}>
+                  {formData.aboutMe}
+                </p>
+              )}
+            </div>
+            {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={78} />}
+          </div>
+          <OrnamentalDivider theme={theme} symbol={dividerSymbol} />
+
+          <div style={{ flex: 1 }}>
+            {renderOrderedClassicSections({
+              rows,
+              sectionOrder,
+              t,
+              theme,
+              formData,
+              fontScale,
+              prefix: 'jh',
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================
+// TEMPLATE 6: FLORAL MANDALA — Lotus Corner Mandala SVG Frame
+// ============================================================
+
+const MandalaCornerSvg = ({ color, accent, style }) => (
+  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style={{ position: 'absolute', pointerEvents: 'none', ...style }}>
+    <path d="M2 2 L54 2 M2 2 L2 54" stroke={color} strokeWidth="1.5" />
+    <path d="M2 2 Q28 4 36 36 Q4 28 2 2 Z" fill={accent} fillOpacity="0.14" stroke={accent} strokeWidth="1" />
+    <path d="M2 2 Q18 8 24 24 Q8 18 2 2 Z" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="0.9" />
+    <circle cx="14" cy="14" r="3" fill={accent} />
+    <circle cx="28" cy="9" r="1.8" fill={color} />
+    <circle cx="9" cy="28" r="1.8" fill={color} />
+    <path d="M2 40 Q18 36 26 26 Q36 18 40 2" stroke={accent} strokeWidth="0.8" strokeDasharray="2 2" fill="none" />
+  </svg>
+);
+
+const LotusBadgeSvg = ({ color, accent }) => (
+  <svg width="46" height="22" viewBox="0 0 46 22" fill="none" style={{ display: 'block', margin: '0 auto 2px' }}>
+    <path d="M23 2 C26 8 26 14 23 19 C20 14 20 8 23 2 Z" fill={color} fillOpacity="0.22" stroke={color} strokeWidth="1.2" />
+    <path d="M23 19 C17 15 13 10 13 6 C18 8 21 13 23 19 Z" fill={accent} fillOpacity="0.25" stroke={accent} strokeWidth="1.1" />
+    <path d="M23 19 C29 15 33 10 33 6 C28 8 25 13 23 19 Z" fill={accent} fillOpacity="0.25" stroke={accent} strokeWidth="1.1" />
+    <path d="M23 19 C14 19 8 16 4 12 C10 12 17 15 23 19 Z" stroke={color} strokeWidth="1" fill="none" />
+    <path d="M23 19 C32 19 38 16 42 12 C36 12 29 15 23 19 Z" stroke={color} strokeWidth="1" fill="none" />
+  </svg>
+);
+
+export const BiodataPage1Mandala = ({
+  formData,
+  theme,
+  dividerSymbol,
+  headerText,
+  language = 'en',
+  showPhotoOnPage1 = true,
+  photoShape = 'circle',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
+  elementId = 'biodata-page1',
+}) => {
+  const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
+  const rows = buildBiodataRows(formData, t, privacyMode);
+  const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
+
+  return (
+    <div
+      id={elementId}
+      style={{
+        width: '595px',
+        height: '842px',
+        backgroundColor: theme.bg,
+        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+        padding: '12px',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        style={{
+          position: 'relative',
+          height: '100%',
+          border: `1.5px solid ${theme.border}`,
+          padding: '16px 24px',
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+          borderRadius: '6px',
+        }}
+      >
+        {/* 4 Mandala Corners */}
+        <MandalaCornerSvg color={theme.corner} accent={theme.accent} style={{ top: '4px', left: '4px' }} />
+        <MandalaCornerSvg color={theme.corner} accent={theme.accent} style={{ top: '4px', right: '4px', transform: 'scaleX(-1)' }} />
+        <MandalaCornerSvg color={theme.corner} accent={theme.accent} style={{ bottom: '4px', left: '4px', transform: 'scaleY(-1)' }} />
+        <MandalaCornerSvg color={theme.corner} accent={theme.accent} style={{ bottom: '4px', right: '4px', transform: 'scale(-1,-1)' }} />
+
+        {/* Header */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '2px' }}>
+          <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
+            {!profilePhoto && <LotusBadgeSvg color={theme.corner} accent={theme.accent} />}
+            {headerText && (
+              <p style={{ fontSize: px(10, fontScale), color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.06em' }}>
+                {headerText}
+              </p>
+            )}
+            <p style={{ fontSize: px(24, fontScale), fontWeight: 700, color: theme.name, fontFamily: 'var(--font-cormorant), Georgia, serif', margin: '2px 0' }}>
+              {formData.fullName || t.fullNamePlaceholder}
+            </p>
+            {formData.aboutMe && (
+              <p style={{ fontSize: px(9.8, fontScale), color: theme.subtext, lineHeight: 1.5, maxWidth: '410px', margin: profilePhoto ? '3px 0 0' : '3px auto 0' }}>
+                {formData.aboutMe}
+              </p>
+            )}
+          </div>
+          {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={80} />}
+        </div>
+        <OrnamentalDivider theme={theme} symbol={dividerSymbol || '✿'} />
+
+        <div style={{ flex: 1 }}>
+          {renderOrderedClassicSections({
+            rows,
+            sectionOrder,
+            t,
+            theme,
+            formData,
+            fontScale,
+            prefix: 'md',
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================
+// TEMPLATE 7: ISLAMIC ARABESQUE — Geometric Star & Mihrab Arch SVG
+// ============================================================
+
+const ArabesqueStarSvg = ({ color, size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: 'inline-block' }}>
+    <rect x="5" y="5" width="14" height="14" stroke={color} strokeWidth="1.3" fill={color} fillOpacity="0.12" />
+    <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" stroke={color} strokeWidth="1.3" fill={color} fillOpacity="0.12" />
+    <circle cx="12" cy="12" r="2.2" fill={color} />
+  </svg>
+);
+
+const MihrabArchSvg = ({ color, accent }) => (
+  <svg width="240" height="32" viewBox="0 0 240 32" fill="none" style={{ display: 'block', margin: '0 auto' }}>
+    <path d="M12 30 Q60 28 120 3 Q180 28 228 30" stroke={color} strokeWidth="1.6" fill="none" />
+    <path d="M30 30 Q72 26 120 8 Q168 26 210 30" stroke={accent} strokeWidth="1" fill="none" />
+    <circle cx="120" cy="3" r="2.2" fill={accent} />
+  </svg>
+);
+
+export const BiodataPage1Arabesque = ({
+  formData,
+  theme,
+  headerText,
+  language = 'en',
+  showPhotoOnPage1 = true,
+  photoShape = 'rounded',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
+  elementId = 'biodata-page1',
+}) => {
+  const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
+  const rows = buildBiodataRows(formData, t, privacyMode);
+  const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
+
+  return (
+    <div
+      id={elementId}
+      style={{
+        width: '595px',
+        height: '842px',
+        backgroundColor: theme.bg,
+        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+        padding: '12px',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        style={{
+          height: '100%',
+          border: `2px solid ${theme.border}`,
+          padding: '4px',
+          boxSizing: 'border-box',
+          position: 'relative',
+        }}
+      >
+        <div
+          style={{
+            height: '100%',
+            border: `1px dashed ${theme.accent}`,
+            padding: '14px 22px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            position: 'relative',
+          }}
+        >
+          {/* 4 Geometric Rub-el-Hizb Corner Medallions */}
+          <div style={{ position: 'absolute', top: '6px', left: '6px' }}><ArabesqueStarSvg color={theme.accent} size={18} /></div>
+          <div style={{ position: 'absolute', top: '6px', right: '6px' }}><ArabesqueStarSvg color={theme.accent} size={18} /></div>
+          <div style={{ position: 'absolute', bottom: '6px', left: '6px' }}><ArabesqueStarSvg color={theme.accent} size={18} /></div>
+          <div style={{ position: 'absolute', bottom: '6px', right: '6px' }}><ArabesqueStarSvg color={theme.accent} size={18} /></div>
+
+          <MihrabArchSvg color={theme.heading} accent={theme.accent} />
+
+          {/* Header */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginTop: '-2px' }}>
+            <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
+              {headerText && (
+                <p style={{ fontSize: px(10.5, fontScale), color: theme.accent, fontFamily: 'Georgia, serif', fontStyle: 'italic', marginBottom: '2px' }}>
+                  {headerText}
+                </p>
+              )}
+              <p style={{ fontSize: px(24, fontScale), fontWeight: 700, color: theme.name, fontFamily: 'var(--font-cormorant), Georgia, serif', margin: '2px 0' }}>
+                {formData.fullName || t.fullNamePlaceholder}
+              </p>
+              {formData.aboutMe && (
+                <p style={{ fontSize: px(9.8, fontScale), color: theme.subtext, lineHeight: 1.5, maxWidth: '410px', margin: profilePhoto ? '3px 0 0' : '3px auto 0' }}>
+                  {formData.aboutMe}
+                </p>
+              )}
+            </div>
+            {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={78} />}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', margin: '5px 0' }}>
+            <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent})` }} />
+            <ArabesqueStarSvg color={theme.heading} size={14} />
+            <div style={{ flex: 1, height: '1px', background: `linear-gradient(to left, transparent, ${theme.accent})` }} />
+          </div>
+
+          <div style={{ flex: 1 }}>
+            {renderOrderedClassicSections({
+              rows,
+              sectionOrder,
+              t,
+              theme,
+              formData,
+              fontScale,
+              prefix: 'ar',
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================
+// TEMPLATE 8: SOUTH INDIAN TEMPLE GOLD — Silk & Toran SVG Motif
+// ============================================================
+
+const ToranGarlandSvg = ({ color, accent }) => (
+  <svg width="100%" height="24" viewBox="0 0 540 24" preserveAspectRatio="none" fill="none" style={{ display: 'block' }}>
+    <path d="M0 4 Q45 22 90 4 Q135 22 180 4 Q225 22 270 4 Q315 22 360 4 Q405 22 450 4 Q495 22 540 4" stroke={accent} strokeWidth="1.6" fill="none" />
+    {[45, 135, 225, 315, 405, 495].map((cx) => (
+      <g key={cx}>
+        <circle cx={cx} cy="15" r="3" fill={color} />
+        <circle cx={cx} cy="20" r="1.4" fill={accent} />
+      </g>
+    ))}
+  </svg>
+);
+
+export const BiodataPage1Temple = ({
+  formData,
+  theme,
+  dividerSymbol,
+  headerText,
+  language = 'en',
+  showPhotoOnPage1 = true,
+  photoShape = 'rounded',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
+  elementId = 'biodata-page1',
+}) => {
+  const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
+  const rows = buildBiodataRows(formData, t, privacyMode);
+  const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
+
+  return (
+    <div
+      id={elementId}
+      style={{
+        width: '595px',
+        height: '842px',
+        backgroundColor: theme.bg,
+        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+        padding: '10px',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Kanchipuram-style silk gold border */}
+      <div
+        style={{
+          height: '100%',
+          border: `4px solid ${theme.heading}`,
+          padding: '3px',
+          boxSizing: 'border-box',
+        }}
+      >
+        <div
+          style={{
+            height: '100%',
+            border: `2px solid ${theme.accent}`,
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}
+        >
+          {/* Top festive toran */}
+          <div style={{ backgroundColor: `${theme.accent}18`, padding: '4px 12px 2px', borderBottom: `1px solid ${theme.borderInner}` }}>
+            <ToranGarlandSvg color={theme.heading} accent={theme.accent} />
+          </div>
+
+          <div style={{ flex: 1, padding: '10px 22px 12px', display: 'flex', flexDirection: 'column' }}>
+            {/* Header */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '2px' }}>
+              <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
+                {headerText && (
+                  <p style={{ fontSize: px(10.5, fontScale), color: theme.heading, fontWeight: 600, fontFamily: 'Georgia, serif', marginBottom: '2px' }}>
+                    {headerText}
+                  </p>
+                )}
+                <p style={{ fontSize: px(8.5, fontScale), letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.accent, fontWeight: 700 }}>
+                  {t.biodataTitle}
+                </p>
+                <p style={{ fontSize: px(24, fontScale), fontWeight: 700, color: theme.name, fontFamily: 'var(--font-cormorant), Georgia, serif', margin: '2px 0' }}>
+                  {formData.fullName || t.fullNamePlaceholder}
+                </p>
+                {formData.aboutMe && (
+                  <p style={{ fontSize: px(9.8, fontScale), color: theme.subtext, lineHeight: 1.5, maxWidth: '410px', margin: profilePhoto ? '3px 0 0' : '3px auto 0' }}>
+                    {formData.aboutMe}
+                  </p>
+                )}
+              </div>
+              {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={78} />}
+            </div>
+
+            <OrnamentalDivider theme={theme} symbol={dividerSymbol || '✦'} />
+
+            <div style={{ flex: 1 }}>
+              {renderOrderedClassicSections({
+                rows,
+                sectionOrder,
+                t,
+                theme,
+                formData,
+                fontScale,
+                prefix: 'tp',
+              })}
+            </div>
+          </div>
+
+          {/* Bottom silk border band */}
+          <div style={{ height: '8px', background: `repeating-linear-gradient(90deg, ${theme.heading} 0 14px, ${theme.accent} 14px 28px)` }} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const TEMPLATE_COMPONENTS = {
   classic: BiodataPage1Classic,
   elegant: BiodataPage1Elegant,
   sidebar: BiodataPage1Sidebar,
   heritage: BiodataPage1Heritage,
+  jharokha: BiodataPage1Jharokha,
+  mandala: BiodataPage1Mandala,
+  arabesque: BiodataPage1Arabesque,
+  temple: BiodataPage1Temple,
 };

@@ -20,12 +20,12 @@ export const metadata = {
     default: 'Free Marriage Biodata Maker Online | PDF, Word & PNG Download',
     template: '%s | FreeShaadiBiodata',
   },
-  description: 'Create a free marriage biodata online in 2 minutes. 32+ Indian shaadi biodata designs in English, Hindi, Marathi & Gujarati with photo crop, privacy mask, smart bio writer, and instant watermark-free PDF, Word (.docx) & PNG download.',
-  keywords: 'marriage biodata maker, biodata for marriage, free marriage biodata maker, marriage biodata format in word, marriage biodata format pdf, shaadi biodata maker, editable biodata docx free, online biodata maker free no watermark, wedding biodata maker, biodata for boy, biodata for girl, hindi marriage biodata maker, marathi biodata maker, gujarati biodata format, muslim nikah biodata, sikh marriage biodata, jain biodata format, christian marriage biodata, shaadi biodata kaise banaye',
+  description: 'Create a free marriage biodata online in 2 minutes. 64+ Indian shaadi biodata designs in 10 Indian languages (English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Punjabi, Malayalam) with photo crop, privacy mask, and instant watermark-free PDF, Word (.docx) & PNG download.',
+  keywords: 'marriage biodata maker, biodata for marriage, free marriage biodata maker, marriage biodata format in word, marriage biodata format pdf, shaadi biodata maker, hindi marriage biodata maker, marathi biodata maker, gujarati biodata format, bengali marriage biodata, tamil marriage biodata, telugu marriage biodata, kannada marriage biodata, punjabi marriage biodata, malayalam marriage biodata, muslim nikah biodata, doctor marriage biodata, nri marriage biodata, second marriage biodata',
   metadataBase: new URL('https://www.freeshaadibiodata.in'),
   openGraph: {
     title: 'Free Marriage Biodata Maker Online | PDF, Word (.docx) & PNG',
-    description: 'Create stunning Indian marriage biodata in English, Hindi, Marathi & Gujarati. 32+ free designs with photo crop, privacy mask, and instant watermark-free PDF, Word & PNG download.',
+    description: 'Create stunning Indian marriage biodata in 10 Indian languages. 64+ free designs with cultural SVG frames, photo crop, privacy mask, and instant watermark-free PDF, Word & PNG download.',
     type: 'website',
     locale: 'en_IN',
     url: '/',
@@ -43,7 +43,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Free Marriage Biodata Maker Online | PDF, Word & PNG',
-    description: 'Create Indian marriage biodata in English, Hindi, Marathi & Gujarati with 32+ free designs and instant watermark-free PDF, Word (.docx) & PNG download.',
+    description: 'Create Indian marriage biodata in 10 Indian languages with 64+ free designs and instant watermark-free PDF, Word (.docx) & PNG download.',
     images: ['https://www.freeshaadibiodata.in/og-image.jpg'],
   },
   robots: {

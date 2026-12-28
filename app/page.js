@@ -43,11 +43,11 @@ export default function Home() {
     '@type': 'WebApplication',
     name: 'FreeShaadiBiodata — Free Marriage Biodata Maker',
     description:
-      'Free online Indian marriage biodata maker in English, Hindi, Marathi & Gujarati. 4 layouts, 8 color themes, Page 1 profile photo, horoscope fields, and instant watermark-free PDF & PNG download.',
+      'Free online Indian marriage biodata maker in 10 Indian languages. 8 layouts (including Jharokha, Mandala, Arabesque & Temple SVG frames), 8 color themes, photo crop, privacy mask, and instant watermark-free PDF, Word (.docx) & PNG download.',
     url: 'https://www.freeshaadibiodata.in',
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'Any',
-    inLanguage: ['en-IN', 'hi-IN', 'mr-IN', 'gu-IN'],
+    inLanguage: ['en-IN', 'hi-IN', 'mr-IN', 'gu-IN', 'bn-IN', 'ta-IN', 'te-IN', 'kn-IN', 'pa-IN', 'ml-IN'],
     browserRequirements: 'Requires JavaScript',
     offers: {
       '@type': 'Offer',
@@ -59,9 +59,9 @@ export default function Home() {
   const howToJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Create a Free Marriage Biodata Online (PDF & PNG)',
+    name: 'How to Create a Free Marriage Biodata Online (PDF, Word & PNG)',
     description:
-      'Step-by-step instructions to create and download a free Indian marriage biodata PDF or PNG image in 2 minutes without signup or watermarks.',
+      'Step-by-step instructions to create and download a free Indian marriage biodata PDF, editable Word (.docx), or PNG image in 2 minutes without signup or watermarks.',
     totalTime: 'PT3M',
     step: [
       {
@@ -73,14 +73,14 @@ export default function Home() {
       {
         '@type': 'HowToStep',
         position: 2,
-        name: 'Choose Language, Template, Theme & Community Header',
-        text: 'Select English, Hindi, Marathi, or Gujarati, pick from Classic, Elegant, Royal Sidebar, or Shubh Vivah templates and 8 color palettes, and select your community blessing.',
+        name: 'Choose from 10 Indian Languages, 8 Templates & 8 Themes',
+        text: 'Select English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Punjabi, or Malayalam, pick a Classic, Elegant, Royal Sidebar, Shubh Vivah, Jharokha, Floral Mandala, Arabesque, or Temple Gold frame, and select your community header.',
       },
       {
         '@type': 'HowToStep',
         position: 3,
-        name: 'Add Photos & Download Watermark-Free PDF or PNG',
-        text: 'Upload up to 4 photos (Photo #1 appears on Page 1 with customizable frame + Page 2 gallery), then click Download Free PDF or PNG Image.',
+        name: 'Crop Photos & Download Watermark-Free PDF, Word or PNG',
+        text: 'Upload and crop up to 4 photos (Photo #1 appears on Page 1 with customizable frame + Page 2 gallery), optionally toggle Privacy Mask Mode, and click Download PDF, Word (.docx), or PNG Image.',
       },
     ],
   };
@@ -246,14 +246,14 @@ export default function Home() {
                       <td className="py-2.5 px-4">Local file</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-4 font-medium text-gray-800">4 Indian Languages (En/Hi/Mr/Gu)</td>
-                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ One-Click Switch</td>
+                      <td className="py-2.5 px-4 font-medium text-gray-800">10 Indian Languages Built-In</td>
+                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ En/Hi/Mr/Gu/Bn/Ta/Te/Kn/Pa/Ml</td>
                       <td className="py-2.5 px-4">Limited / Paid</td>
                       <td className="py-2.5 px-4">Manual typing</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-medium text-gray-800">Mobile &amp; WhatsApp Formatting</td>
-                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ Crisp A4 PDF + PNG</td>
+                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ PDF, Word (.docx) &amp; PNG</td>
                       <td className="py-2.5 px-4">Varies</td>
                       <td className="py-2.5 px-4">Often breaks on phones</td>
                     </tr>
@@ -262,40 +262,72 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Community & Language Formats Directory */}
-            <div>
-              <h2 className="text-xl font-bold mb-2 text-gray-900">
-                Marriage Biodata Formats by Community, Language &amp; Style
-              </h2>
-              <p className="text-sm text-muted-foreground mb-5">
-                Pick a pre-configured format tailored to your community, language, or style — each opens with sample tips and matching headers.
-              </p>
-              <nav aria-label="Marriage Biodata Formats" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                {[
-                  { href: '/marriage-biodata-format', label: 'Standard Marriage Biodata' },
-                  { href: '/hindu-biodata-format', label: 'Hindu Biodata Format' },
-                  { href: '/muslim-biodata-format', label: 'Muslim Nikah Biodata' },
-                  { href: '/sikh-biodata-format', label: 'Sikh / Punjabi Biodata' },
-                  { href: '/christian-biodata-format', label: 'Christian Biodata Format' },
-                  { href: '/jain-biodata-format', label: 'Jain Biodata Format' },
-                  { href: '/hindi-biodata-format', label: 'Hindi Biodata (हिंदी)' },
-                  { href: '/marathi-biodata-format', label: 'Marathi Biodata (मराठी)' },
-                  { href: '/gujarati-biodata-format', label: 'Gujarati Biodata (ગુજરાતી)' },
-                  { href: '/biodata-for-boy', label: 'Biodata for Boy (Groom)' },
-                  { href: '/biodata-for-girl', label: 'Biodata for Girl (Bride)' },
-                  { href: '/simple-biodata-format', label: 'Simple Biodata Format' },
-                  { href: '/modern-biodata-design', label: 'Modern Biodata Design' },
-                  { href: '/templates', label: 'All 32+ Templates →' },
-                ].map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="bg-white rounded-lg border border-purple-100 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-gray-700 hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
+            {/* Community, Language & Profession Formats Directory */}
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-xl font-bold mb-2 text-gray-900">
+                  Marriage Biodata Formats by Community &amp; 10 Indian Languages
+                </h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Pick a pre-configured format tailored to your community or Indian language — each opens with sample tips, cultural SVG frames, and matching headers.
+                </p>
+                <nav aria-label="Community and Regional Biodata Formats" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                  {[
+                    { href: '/marriage-biodata-format', label: 'Standard Marriage Biodata' },
+                    { href: '/hindu-biodata-format', label: 'Hindu Biodata Format' },
+                    { href: '/muslim-biodata-format', label: 'Muslim Nikah Biodata' },
+                    { href: '/sikh-biodata-format', label: 'Sikh / Punjabi Biodata' },
+                    { href: '/christian-biodata-format', label: 'Christian Biodata Format' },
+                    { href: '/jain-biodata-format', label: 'Jain Biodata Format' },
+                    { href: '/hindi-biodata-format', label: 'Hindi Biodata (हिंदी)' },
+                    { href: '/marathi-biodata-format', label: 'Marathi Biodata (मराठी)' },
+                    { href: '/gujarati-biodata-format', label: 'Gujarati Biodata (ગુજરાતી)' },
+                    { href: '/bengali-biodata-format', label: 'Bengali Biodata (বাংলা)' },
+                    { href: '/tamil-biodata-format', label: 'Tamil Biodata (தமிழ்)' },
+                    { href: '/telugu-biodata-format', label: 'Telugu Biodata (తెలుగు)' },
+                    { href: '/kannada-biodata-format', label: 'Kannada Biodata (ಕನ್ನಡ)' },
+                    { href: '/punjabi-biodata-format', label: 'Punjabi Biodata (ਪੰਜਾਬੀ)' },
+                    { href: '/malayalam-biodata-format', label: 'Malayalam Biodata (മലയാളം)' },
+                    { href: '/templates', label: 'All 64+ Templates →' },
+                  ].map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="bg-white rounded-lg border border-purple-100 px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+
+              <div>
+                <h2 className="text-lg font-bold mb-3 text-gray-900">
+                  By Gender, Profession &amp; Situation
+                </h2>
+                <nav aria-label="Profession and Situation Biodata Formats" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                  {[
+                    { href: '/biodata-for-boy', label: 'Boy / Groom Format' },
+                    { href: '/biodata-for-girl', label: 'Girl / Bride Format' },
+                    { href: '/simple-biodata-format', label: 'Simple & Minimal' },
+                    { href: '/modern-biodata-design', label: 'Modern Design' },
+                    { href: '/doctor-biodata-format', label: 'Doctor (MBBS / MD)' },
+                    { href: '/software-engineer-biodata-format', label: 'Software Engineer / IT' },
+                    { href: '/ca-mba-business-biodata-format', label: 'CA / MBA / Business' },
+                    { href: '/govt-job-biodata-format', label: 'Govt Job / IAS / Bank' },
+                    { href: '/nri-marriage-biodata-format', label: 'NRI (US / CA / UK)' },
+                    { href: '/second-marriage-biodata-format', label: 'Second Marriage' },
+                  ].map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="bg-white rounded-lg border border-purple-100 px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
             </div>
 
             {/* Guides + FAQ */}

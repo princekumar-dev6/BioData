@@ -19,10 +19,22 @@ export default function sitemap() {
     'hindi-biodata-format',
     'marathi-biodata-format',
     'gujarati-biodata-format',
+    'bengali-biodata-format',
+    'tamil-biodata-format',
+    'telugu-biodata-format',
+    'kannada-biodata-format',
+    'punjabi-biodata-format',
+    'malayalam-biodata-format',
     'biodata-for-boy',
     'biodata-for-girl',
     'simple-biodata-format',
     'modern-biodata-design',
+    'doctor-biodata-format',
+    'software-engineer-biodata-format',
+    'ca-mba-business-biodata-format',
+    'govt-job-biodata-format',
+    'nri-marriage-biodata-format',
+    'second-marriage-biodata-format',
   ];
 
   return [

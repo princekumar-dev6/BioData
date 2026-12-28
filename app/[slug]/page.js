@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PHASE2_SEO_PAGES } from '@/lib/seo-pages-phase2';
 
 const SEO_PAGES = {
   'marriage-biodata-format': {
@@ -579,7 +580,7 @@ const SEO_PAGES = {
       'Create a dignified Muslim marriage biodata (Nikah biodata) PDF & PNG free online with Bismillah-ir-Rahman-ir-Rahim header, sect/maslak, education, family details, and Emerald Elegant themes.',
     keywords:
       'muslim marriage biodata format, nikah biodata maker free, muslim biodata for marriage pdf, islamic marriage biodata format, muslim girl boy biodata template',
-    ctaHref: '/?template=elegant&theme=emerald&header=bismillah',
+    ctaHref: '/?template=arabesque&theme=emerald&header=bismillah',
     ctaLabel: 'Create Muslim Nikah Biodata →',
     intro:
       'A Muslim marriage biodata (Nikah biodata) begins respectfully with "Bismillah-ir-Rahman-ir-Rahim" and presents personal details, sect/community (Sunni / Shia), education, career, family background, and partner preferences with modesty and clarity — omitting unrelated astrological fields automatically.',
@@ -805,6 +806,8 @@ const SEO_PAGES = {
       },
     ],
   },
+
+  ...PHASE2_SEO_PAGES,
 };
 
 export default function SEOPage({ params }) {
@@ -1056,15 +1059,18 @@ export default function SEOPage({ params }) {
               </div>
             </div>
             <div>
-              <h3 className="font-bold mb-2 text-sm text-gray-900">Other Biodata Formats</h3>
+              <h3 className="font-bold mb-2 text-sm text-gray-900">Popular Formats</h3>
               <div className="flex flex-col gap-1.5 text-sm">
-                {Object.entries(SEO_PAGES)
-                  .filter(([k]) => k !== slug)
-                  .map(([key, val]) => (
+                {(() => {
+                  const entries = Object.entries(SEO_PAGES);
+                  const idx = entries.findIndex(([k]) => k === slug);
+                  const rotated = [...entries.slice(idx + 1), ...entries.slice(0, Math.max(0, idx))].slice(0, 8);
+                  return rotated.map(([key, val]) => (
                     <Link key={key} href={`/${key}`} className="text-muted-foreground hover:text-purple-700 hover:underline">
                       {val.h1}
                     </Link>
-                  ))}
+                  ));
+                })()}
               </div>
             </div>
           </div>
