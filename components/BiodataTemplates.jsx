@@ -1,104 +1,21 @@
 'use client';
 
-import { BIODATA_LABELS } from '@/lib/biodata-i18n';
+import {
+  BIODATA_LABELS,
+  DEFAULT_SECTION_ORDER,
+  buildBiodataRows,
+} from '@/lib/biodata-i18n';
 
 // ============================================================
 // SHARED HELPERS & SUB-COMPONENTS
 // ============================================================
 
-const getSectionFlags = (formData) => {
-  const cf = formData.customFields || {};
-  const hasCF = (key) => (cf[key] || []).some((f) => f.label && f.value);
+const px = (base, scale = 1) => `${(base * scale).toFixed(2)}px`;
 
-  const hasPersonal = Boolean(
-    formData.dateOfBirth || formData.timeOfBirth || formData.placeOfBirth ||
-    formData.age || formData.gender || formData.height || formData.weight ||
-    formData.complexion || formData.bloodGroup || formData.diet ||
-    formData.maritalStatus || formData.religion || formData.caste ||
-    formData.subCaste || formData.gotra || formData.rashi ||
-    formData.nakshatra || formData.manglik || formData.motherTongue ||
-    hasCF('personal')
-  );
-
-  const hasCareer = Boolean(
-    formData.education || formData.college || formData.occupation ||
-    formData.company || formData.annualIncome || formData.totalEXP ||
-    formData.workLocation || hasCF('career')
-  );
-
-  const hasFamily = Boolean(
-    formData.fatherName || formData.fatherOccupation ||
-    formData.motherName || formData.motherOccupation ||
-    formData.brothers || formData.sisters || formData.familyType ||
-    formData.nativePlace || hasCF('family')
-  );
-
-  const hasContact = Boolean(
-    formData.contactNumber || formData.email || formData.address || hasCF('contact')
-  );
-
-  return { hasPersonal, hasCareer, hasFamily, hasContact };
-};
-
-const getRows = (formData, t) => {
-  const cf = formData.customFields || {};
-  const cleanCF = (key) => (cf[key] || []).filter((f) => f.label && f.value).map((f) => [f.label, f.value]);
-
-  const personal = [
-    [t.dateOfBirth, formData.dateOfBirth],
-    [t.timeOfBirth, formData.timeOfBirth],
-    [t.placeOfBirth, formData.placeOfBirth],
-    [t.age, formData.age ? `${formData.age} ${t.yearsSuffix}` : ''],
-    [t.gender, formData.gender],
-    [t.height, formData.height],
-    [t.weight, formData.weight ? `${formData.weight} kg` : ''],
-    [t.complexion, formData.complexion],
-    [t.bloodGroup, formData.bloodGroup],
-    [t.diet, formData.diet],
-    [t.maritalStatus, formData.maritalStatus],
-    [t.religion, formData.religion],
-    [t.caste, formData.caste],
-    [t.subCaste, formData.subCaste],
-    [t.gotra, formData.gotra],
-    [t.rashi, formData.rashi],
-    [t.nakshatra, formData.nakshatra],
-    [t.manglik, formData.manglik],
-    [t.motherTongue, formData.motherTongue],
-    ...cleanCF('personal'),
-  ].filter(([, v]) => Boolean(v));
-
-  const career = [
-    [t.education, formData.education],
-    [t.college, formData.college],
-    [t.occupation, formData.occupation],
-    [t.company, formData.company],
-    [t.annualIncome, formData.annualIncome],
-    [t.workLocation, formData.workLocation],
-    [t.experience, formData.totalEXP],
-    ...cleanCF('career'),
-  ].filter(([, v]) => Boolean(v));
-
-  const family = [
-    [t.fatherName, formData.fatherName],
-    [t.fatherOccupation, formData.fatherOccupation],
-    [t.motherName, formData.motherName],
-    [t.motherOccupation, formData.motherOccupation],
-    [t.brothers, formData.brothers],
-    [t.sisters, formData.sisters],
-    [t.familyType, formData.familyType],
-    [t.nativePlace, formData.nativePlace],
-    ...cleanCF('family'),
-  ].filter(([, v]) => Boolean(v));
-
-  const contact = [
-    [t.contactNo, formData.contactNumber],
-    [t.email, formData.email],
-    [t.address, formData.address],
-    ...cleanCF('contact'),
-  ].filter(([, v]) => Boolean(v));
-
-  return { personal, career, family, contact };
-};
+const normalizeOrder = (sectionOrder) =>
+  Array.isArray(sectionOrder) && sectionOrder.length === 4
+    ? sectionOrder
+    : DEFAULT_SECTION_ORDER;
 
 const getPhotoRadius = (photoShape) => {
   if (photoShape === 'circle') return '9999px';
@@ -106,7 +23,7 @@ const getPhotoRadius = (photoShape) => {
   return '10px';
 };
 
-const ProfilePhotoBox = ({ photo, theme, photoShape = 'rounded', size = 86 }) => {
+const ProfilePhotoBox = ({ photo, theme, photoShape = 'rounded', size = 84 }) => {
   if (!photo) return null;
   const radius = getPhotoRadius(photoShape);
   return (
@@ -140,7 +57,7 @@ const ProfilePhotoBox = ({ photo, theme, photoShape = 'rounded', size = 86 }) =>
 };
 
 const OrnamentalDivider = ({ theme, symbol }) => (
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '6px 0' }}>
+  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '5px 0' }}>
     <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent}, transparent)` }} />
     {symbol && (
       <div style={{ margin: '0 10px', color: theme.accent, fontSize: '11px', lineHeight: 1, position: 'relative', top: '-1px' }}>
@@ -151,12 +68,12 @@ const OrnamentalDivider = ({ theme, symbol }) => (
   </div>
 );
 
-const SectionTitle = ({ title, theme }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '10px 0 6px' }}>
+const SectionTitle = ({ title, theme, fontScale = 1 }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: `${px(9, fontScale)} 0 ${px(5, fontScale)}` }}>
     <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent})` }} />
     <span
       style={{
-        fontSize: '9px',
+        fontSize: px(9, fontScale),
         fontWeight: 700,
         letterSpacing: '0.16em',
         textTransform: 'uppercase',
@@ -171,13 +88,15 @@ const SectionTitle = ({ title, theme }) => (
   </div>
 );
 
-const DetailRow = ({ label, value, theme, fontSize = '10.5px' }) => {
+const DetailRow = ({ label, value, theme, fontScale = 1, baseSize = 10.5 }) => {
   if (!value) return null;
+  const fontSize = px(baseSize, fontScale);
+  const padY = px(2.3, fontScale);
   return (
     <tr>
       <td
         style={{
-          padding: '2.5px 0',
+          padding: `${padY} 0`,
           fontSize,
           fontWeight: 500,
           color: theme.label,
@@ -190,7 +109,7 @@ const DetailRow = ({ label, value, theme, fontSize = '10.5px' }) => {
       </td>
       <td
         style={{
-          padding: '2.5px 6px',
+          padding: `${padY} 6px`,
           fontSize,
           color: theme.colon,
           verticalAlign: 'top',
@@ -201,7 +120,7 @@ const DetailRow = ({ label, value, theme, fontSize = '10.5px' }) => {
       </td>
       <td
         style={{
-          padding: '2.5px 0',
+          padding: `${padY} 0`,
           fontSize,
           fontWeight: 600,
           color: theme.value,
@@ -213,6 +132,133 @@ const DetailRow = ({ label, value, theme, fontSize = '10.5px' }) => {
         {value}
       </td>
     </tr>
+  );
+};
+
+// Helper to render ordered sections cleanly in 2-col top + full-width bottom (Classic & Heritage)
+const renderOrderedClassicSections = ({
+  rows,
+  sectionOrder,
+  t,
+  theme,
+  formData,
+  fontScale,
+  prefix,
+}) => {
+  const titleMap = {
+    personal: t.personalDetails,
+    career: t.educationCareer,
+    family: t.familyDetails,
+    contact: t.contactInfo,
+  };
+
+  const activeKeys = normalizeOrder(sectionOrder).filter((k) => (rows[k] || []).length > 0);
+  const topTwo = activeKeys.slice(0, 2);
+  const rest = activeKeys.slice(2);
+
+  const renderSingleCol = (key) => (
+    <div key={`${prefix}-${key}`} style={{ flex: 1 }}>
+      <SectionTitle title={titleMap[key]} theme={theme} fontScale={fontScale} />
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <tbody>
+          {rows[key].map(([l, v], i) => (
+            <DetailRow key={`${prefix}-${key}-${i}`} label={l} value={v} theme={theme} fontScale={fontScale} />
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  const renderWideSection = (key) => {
+    const list = rows[key];
+    const useTwoCol = list.length >= 4;
+    const mid = Math.ceil(list.length / 2);
+    return (
+      <div key={`${prefix}-${key}`}>
+        <SectionTitle title={titleMap[key]} theme={theme} fontScale={fontScale} />
+        {useTwoCol ? (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <tbody>
+                {list.slice(0, mid).map(([l, v], i) => (
+                  <DetailRow key={`${prefix}-${key}-a-${i}`} label={l} value={v} theme={theme} fontScale={fontScale} />
+                ))}
+              </tbody>
+            </table>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <tbody>
+                {list.slice(mid).map(([l, v], i) => (
+                  <DetailRow key={`${prefix}-${key}-b-${i}`} label={l} value={v} theme={theme} fontScale={fontScale} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <tbody>
+              {list.map(([l, v], i) => (
+                <DetailRow key={`${prefix}-${key}-${i}`} label={l} value={v} theme={theme} fontScale={fontScale} />
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <>
+      {topTwo.length === 2 ? (
+        <div style={{ display: 'flex', gap: '16px' }}>
+          {renderSingleCol(topTwo[0])}
+          <div style={{ flex: 1 }}>
+            {renderSingleCol(topTwo[1])}
+            {formData.hobbies && (
+              <div style={{ marginTop: px(7, fontScale) }}>
+                <p style={{ fontSize: px(9, fontScale), fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading, marginBottom: '2px' }}>
+                  {t.interests}
+                </p>
+                <p style={{ fontSize: px(10, fontScale), color: theme.value, lineHeight: 1.5 }}>
+                  {formData.hobbies.split(',').map((h) => h.trim()).filter(Boolean).join('  |  ')}
+                </p>
+              </div>
+            )}
+            {formData.partnerExpectations && (
+              <div style={{ marginTop: px(7, fontScale) }}>
+                <p style={{ fontSize: px(9, fontScale), fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading, marginBottom: '2px' }}>
+                  {t.partnerPreferences}
+                </p>
+                <p style={{ fontSize: px(10, fontScale), color: theme.value, lineHeight: 1.5 }}>
+                  {formData.partnerExpectations}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        topTwo.map((k) => renderWideSection(k))
+      )}
+
+      {rest.map((k) => renderWideSection(k))}
+
+      {topTwo.length < 2 && formData.hobbies && (
+        <div style={{ marginTop: px(7, fontScale) }}>
+          <SectionTitle title={t.interests} theme={theme} fontScale={fontScale} />
+          <p style={{ fontSize: px(10, fontScale), color: theme.value, lineHeight: 1.5 }}>
+            {formData.hobbies.split(',').map((h) => h.trim()).filter(Boolean).join('  |  ')}
+          </p>
+        </div>
+      )}
+
+      {topTwo.length < 2 && formData.partnerExpectations && (
+        <div style={{ marginTop: px(7, fontScale) }}>
+          <SectionTitle title={t.partnerPreferences} theme={theme} fontScale={fontScale} />
+          <p style={{ fontSize: px(10, fontScale), color: theme.value, lineHeight: 1.5 }}>
+            {formData.partnerExpectations}
+          </p>
+        </div>
+      )}
+    </>
   );
 };
 
@@ -228,13 +274,14 @@ export const BiodataPage1Classic = ({
   language = 'en',
   showPhotoOnPage1 = true,
   photoShape = 'rounded',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
   elementId = 'biodata-page1',
 }) => {
   const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
-  const { hasPersonal, hasCareer, hasFamily, hasContact } = getSectionFlags(formData);
-  const rows = getRows(formData, t);
+  const rows = buildBiodataRows(formData, t, privacyMode);
   const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
-  const familyMid = Math.ceil(rows.family.length / 2);
 
   return (
     <div
@@ -262,7 +309,7 @@ export const BiodataPage1Classic = ({
         <div
           style={{
             border: `0.5px solid ${theme.borderInner}`,
-            padding: '18px 22px',
+            padding: '16px 22px',
             height: '100%',
             boxSizing: 'border-box',
             display: 'flex',
@@ -280,14 +327,14 @@ export const BiodataPage1Classic = ({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '4px' }}>
             <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
               {headerText ? (
-                <p style={{ fontSize: '10.5px', marginBottom: '3px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
+                <p style={{ fontSize: px(10.5, fontScale), marginBottom: '3px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
                   {headerText}
                 </p>
               ) : null}
               {!profilePhoto && <OrnamentalDivider theme={theme} symbol={dividerSymbol} />}
               <p
                 style={{
-                  fontSize: '23px',
+                  fontSize: px(23, fontScale),
                   fontWeight: 700,
                   letterSpacing: '0.03em',
                   margin: '4px 0 2px',
@@ -300,8 +347,8 @@ export const BiodataPage1Classic = ({
               {formData.aboutMe && (
                 <p
                   style={{
-                    fontSize: '10px',
-                    lineHeight: 1.55,
+                    fontSize: px(10, fontScale),
+                    lineHeight: 1.5,
                     color: theme.subtext,
                     maxWidth: profilePhoto ? '410px' : '440px',
                     margin: profilePhoto ? '4px 0 0' : '4px auto 0',
@@ -311,104 +358,21 @@ export const BiodataPage1Classic = ({
                 </p>
               )}
             </div>
-            {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={82} />}
+            {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={80} />}
           </div>
           {profilePhoto && <OrnamentalDivider theme={theme} symbol={dividerSymbol} />}
 
-          {/* Body */}
+          {/* Ordered Sections Body */}
           <div style={{ flex: 1 }}>
-            {(hasPersonal || hasCareer) && (
-              <div style={{ display: 'flex', gap: '16px' }}>
-                <div style={{ flex: 1 }}>
-                  {hasPersonal && (
-                    <>
-                      <SectionTitle title={t.personalDetails} theme={theme} />
-                      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                        <tbody>
-                          {rows.personal.map(([l, v], i) => (
-                            <DetailRow key={`p${i}`} label={l} value={v} theme={theme} />
-                          ))}
-                        </tbody>
-                      </table>
-                    </>
-                  )}
-                </div>
-
-                <div style={{ flex: 1 }}>
-                  {hasCareer && (
-                    <>
-                      <SectionTitle title={t.educationCareer} theme={theme} />
-                      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                        <tbody>
-                          {rows.career.map(([l, v], i) => (
-                            <DetailRow key={`c${i}`} label={l} value={v} theme={theme} />
-                          ))}
-                        </tbody>
-                      </table>
-                    </>
-                  )}
-
-                  {formData.hobbies && (
-                    <div style={{ marginTop: '8px' }}>
-                      <p style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading, marginBottom: '3px' }}>
-                        {t.interests}
-                      </p>
-                      <p style={{ fontSize: '10px', color: theme.value, lineHeight: 1.55 }}>
-                        {formData.hobbies.split(',').map((h) => h.trim()).filter(Boolean).join('  |  ')}
-                      </p>
-                    </div>
-                  )}
-
-                  {formData.partnerExpectations && (
-                    <div style={{ marginTop: '8px' }}>
-                      <p style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading, marginBottom: '3px' }}>
-                        {t.partnerPreferences}
-                      </p>
-                      <p style={{ fontSize: '10px', color: theme.value, lineHeight: 1.55 }}>
-                        {formData.partnerExpectations}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Balanced 2-Column Family Details */}
-            {hasFamily && (
-              <div>
-                <SectionTitle title={t.familyDetails} theme={theme} />
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <tbody>
-                      {rows.family.slice(0, familyMid).map(([l, v], i) => (
-                        <DetailRow key={`f1${i}`} label={l} value={v} theme={theme} />
-                      ))}
-                    </tbody>
-                  </table>
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <tbody>
-                      {rows.family.slice(familyMid).map(([l, v], i) => (
-                        <DetailRow key={`f2${i}`} label={l} value={v} theme={theme} />
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* Contact Info */}
-            {hasContact && (
-              <div>
-                <SectionTitle title={t.contactInfo} theme={theme} />
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <tbody>
-                    {rows.contact.map(([l, v], i) => (
-                      <DetailRow key={`ct${i}`} label={l} value={v} theme={theme} />
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            {renderOrderedClassicSections({
+              rows,
+              sectionOrder,
+              t,
+              theme,
+              formData,
+              fontScale,
+              prefix: 'cl',
+            })}
           </div>
         </div>
       </div>
@@ -428,24 +392,36 @@ export const BiodataPage1Elegant = ({
   language = 'en',
   showPhotoOnPage1 = true,
   photoShape = 'circle',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
   elementId = 'biodata-page1',
 }) => {
   const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
-  const { hasPersonal, hasCareer, hasFamily, hasContact } = getSectionFlags(formData);
-  const rows = getRows(formData, t);
+  const rows = buildBiodataRows(formData, t, privacyMode);
   const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
+
+  const titleMap = {
+    personal: t.personalDetails,
+    career: t.educationCareer,
+    family: t.familyDetails,
+    contact: t.contactInfo,
+  };
 
   const ElegantRow = ({ label, value }) => {
     if (!value) return null;
     return (
-      <div style={{ display: 'flex', padding: '3px 0', borderBottom: `0.5px solid ${theme.borderInner}` }}>
-        <span style={{ fontSize: '10px', color: theme.label, width: '112px', flexShrink: 0 }}>{label}</span>
-        <span style={{ fontSize: '10px', fontWeight: 600, color: theme.value, flex: 1, wordBreak: 'break-word' }}>{value}</span>
+      <div style={{ display: 'flex', padding: `${px(2.8, fontScale)} 0`, borderBottom: `0.5px solid ${theme.borderInner}` }}>
+        <span style={{ fontSize: px(10, fontScale), color: theme.label, width: '112px', flexShrink: 0 }}>{label}</span>
+        <span style={{ fontSize: px(10, fontScale), fontWeight: 600, color: theme.value, flex: 1, wordBreak: 'break-word' }}>{value}</span>
       </div>
     );
   };
 
   const splitGrid = (list, prefix) => {
+    if (list.length <= 3) {
+      return <div>{list.map(([l, v], i) => <ElegantRow key={`${prefix}${i}`} label={l} value={v} />)}</div>;
+    }
     const mid = Math.ceil(list.length / 2);
     return (
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 22px' }}>
@@ -471,10 +447,10 @@ export const BiodataPage1Elegant = ({
       <div style={{ height: '8px', background: `linear-gradient(to right, ${theme.corner}, ${theme.accent}, ${theme.corner})` }} />
 
       {/* Header area */}
-      <div style={{ padding: '16px 28px 14px', borderBottom: `1px solid ${theme.borderInner}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
+      <div style={{ padding: '14px 28px 12px', borderBottom: `1px solid ${theme.borderInner}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
         <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
           {headerText ? (
-            <p style={{ fontSize: '10.5px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.08em', marginBottom: '4px' }}>
+            <p style={{ fontSize: px(10.5, fontScale), color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.08em', marginBottom: '4px' }}>
               {headerText}
             </p>
           ) : null}
@@ -485,70 +461,41 @@ export const BiodataPage1Elegant = ({
               <div style={{ width: '40px', height: '1px', background: `linear-gradient(to left, transparent, ${theme.accent})` }} />
             </div>
           )}
-          <p style={{ fontSize: '26px', fontWeight: 700, color: theme.name, margin: '4px 0 0', fontFamily: 'var(--font-cormorant), Georgia, serif', letterSpacing: '0.03em' }}>
+          <p style={{ fontSize: px(25, fontScale), fontWeight: 700, color: theme.name, margin: '4px 0 0', fontFamily: 'var(--font-cormorant), Georgia, serif', letterSpacing: '0.03em' }}>
             {formData.fullName || t.fullNamePlaceholder}
           </p>
           {formData.aboutMe && (
-            <p style={{ fontSize: '10px', color: theme.subtext, margin: profilePhoto ? '6px 0 0' : '6px auto 0', lineHeight: 1.55, maxWidth: '410px', fontStyle: 'italic' }}>
+            <p style={{ fontSize: px(9.8, fontScale), color: theme.subtext, margin: profilePhoto ? '5px 0 0' : '5px auto 0', lineHeight: 1.5, maxWidth: '410px', fontStyle: 'italic' }}>
               {formData.aboutMe}
             </p>
           )}
         </div>
-        {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={82} />}
+        {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={80} />}
       </div>
 
-      {/* Content */}
-      <div style={{ flex: 1, padding: '12px 28px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        {hasPersonal && (
-          <div>
-            <div style={{ textAlign: 'center', margin: '2px 0 6px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
-                {t.personalDetails}
-              </span>
+      {/* Ordered Content */}
+      <div style={{ flex: 1, padding: '10px 28px', display: 'flex', flexDirection: 'column', gap: px(7, fontScale) }}>
+        {normalizeOrder(sectionOrder).map((key) => {
+          const list = rows[key] || [];
+          if (list.length === 0) return null;
+          return (
+            <div key={`el-${key}`}>
+              <div style={{ textAlign: 'center', margin: '2px 0 5px' }}>
+                <span style={{ fontSize: px(9, fontScale), fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
+                  {titleMap[key]}
+                </span>
+              </div>
+              {splitGrid(list, `el-${key}`)}
             </div>
-            {splitGrid(rows.personal, 'ep')}
-          </div>
-        )}
-
-        {hasCareer && (
-          <div>
-            <div style={{ textAlign: 'center', margin: '4px 0 6px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
-                {t.educationCareer}
-              </span>
-            </div>
-            {splitGrid(rows.career, 'ec')}
-          </div>
-        )}
-
-        {hasFamily && (
-          <div>
-            <div style={{ textAlign: 'center', margin: '4px 0 6px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
-                {t.familyDetails}
-              </span>
-            </div>
-            {splitGrid(rows.family, 'ef')}
-          </div>
-        )}
-
-        {hasContact && (
-          <div>
-            <div style={{ textAlign: 'center', margin: '4px 0 6px' }}>
-              <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
-                {t.contactInfo}
-              </span>
-            </div>
-            {rows.contact.map(([l, v], i) => <ElegantRow key={`ect${i}`} label={l} value={v} />)}
-          </div>
-        )}
+          );
+        })}
 
         {formData.hobbies && (
           <div style={{ textAlign: 'center', marginTop: '2px' }}>
-            <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
+            <span style={{ fontSize: px(9, fontScale), fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
               {t.interests}
             </span>
-            <p style={{ fontSize: '10px', color: theme.value, marginTop: '3px' }}>
+            <p style={{ fontSize: px(9.8, fontScale), color: theme.value, marginTop: '2px' }}>
               {formData.hobbies.split(',').map((h) => h.trim()).filter(Boolean).join('  ·  ')}
             </p>
           </div>
@@ -556,10 +503,10 @@ export const BiodataPage1Elegant = ({
 
         {formData.partnerExpectations && (
           <div style={{ textAlign: 'center', marginTop: '2px' }}>
-            <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
+            <span style={{ fontSize: px(9, fontScale), fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: theme.heading }}>
               {t.partnerPreferences}
             </span>
-            <p style={{ fontSize: '10px', color: theme.value, marginTop: '3px', lineHeight: 1.45 }}>
+            <p style={{ fontSize: px(9.8, fontScale), color: theme.value, marginTop: '2px', lineHeight: 1.45 }}>
               {formData.partnerExpectations}
             </p>
           </div>
@@ -583,19 +530,31 @@ export const BiodataPage1Sidebar = ({
   language = 'en',
   showPhotoOnPage1 = true,
   photoShape = 'circle',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
   elementId = 'biodata-page1',
 }) => {
   const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
-  const { hasPersonal, hasCareer, hasFamily, hasContact } = getSectionFlags(formData);
-  const rows = getRows(formData, t);
+  const rows = buildBiodataRows(formData, t, privacyMode);
   const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
   const sidebarBg = theme.sidebarBg || theme.heading;
   const sidebarText = theme.sidebarText || '#FFFFFF';
 
+  const titleMap = {
+    personal: t.personalDetails,
+    career: t.educationCareer,
+    family: t.familyDetails,
+    contact: t.contactInfo,
+  };
+
+  // Contact sits cleanly in sidebar; main right panel follows user's order for the remaining sections
+  const mainOrder = normalizeOrder(sectionOrder).filter((k) => k !== 'contact');
+
   const SidebarHeading = ({ title }) => (
     <p
       style={{
-        fontSize: '8.5px',
+        fontSize: px(8.5, fontScale),
         fontWeight: 700,
         letterSpacing: '0.18em',
         textTransform: 'uppercase',
@@ -610,8 +569,8 @@ export const BiodataPage1Sidebar = ({
   );
 
   const MainHeading = ({ title }) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '10px 0 6px' }}>
-      <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: `${px(9, fontScale)} 0 ${px(5, fontScale)}` }}>
+      <span style={{ fontSize: px(9.8, fontScale), fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading }}>
         {title}
       </span>
       <div style={{ flex: 1, height: '1px', backgroundColor: theme.borderInner }} />
@@ -636,28 +595,28 @@ export const BiodataPage1Sidebar = ({
           width: '195px',
           backgroundColor: sidebarBg,
           color: sidebarText,
-          padding: '22px 16px',
+          padding: '20px 16px',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
-          gap: '14px',
+          gap: '12px',
         }}
       >
         <div style={{ textAlign: 'center' }}>
           {headerText && (
-            <p style={{ fontSize: '9.5px', color: theme.borderInner, fontFamily: 'Georgia, serif', marginBottom: '8px' }}>
+            <p style={{ fontSize: px(9.5, fontScale), color: theme.borderInner, fontFamily: 'Georgia, serif', marginBottom: '8px' }}>
               {headerText}
             </p>
           )}
           {profilePhoto ? (
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '10px' }}>
-              <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={108} />
+              <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={104} />
             </div>
           ) : (
             <div
               style={{
-                width: '74px',
-                height: '74px',
+                width: '72px',
+                height: '72px',
                 borderRadius: '9999px',
                 border: `1.5px solid ${theme.borderInner}`,
                 margin: '0 auto 10px',
@@ -676,7 +635,7 @@ export const BiodataPage1Sidebar = ({
           )}
           <p
             style={{
-              fontSize: '20px',
+              fontSize: px(20, fontScale),
               fontWeight: 700,
               fontFamily: 'var(--font-cormorant), Georgia, serif',
               lineHeight: 1.2,
@@ -686,19 +645,19 @@ export const BiodataPage1Sidebar = ({
             {formData.fullName || t.fullNamePlaceholder}
           </p>
           {formData.occupation && (
-            <p style={{ fontSize: '10px', color: theme.borderInner, marginTop: '4px' }}>
+            <p style={{ fontSize: px(9.8, fontScale), color: theme.borderInner, marginTop: '4px' }}>
               {formData.occupation}
             </p>
           )}
           {dividerSymbol && (
-            <p style={{ fontSize: '10px', color: theme.accent, marginTop: '6px' }}>{dividerSymbol}</p>
+            <p style={{ fontSize: '10px', color: theme.accent, marginTop: '5px' }}>{dividerSymbol}</p>
           )}
         </div>
 
         {formData.aboutMe && (
           <div>
             <SidebarHeading title={t.aboutMe} />
-            <p style={{ fontSize: '9.5px', lineHeight: 1.55, color: 'rgba(255,255,255,0.9)' }}>
+            <p style={{ fontSize: px(9.3, fontScale), lineHeight: 1.5, color: 'rgba(255,255,255,0.9)' }}>
               {formData.aboutMe}
             </p>
           </div>
@@ -712,7 +671,7 @@ export const BiodataPage1Sidebar = ({
                 <span
                   key={i}
                   style={{
-                    fontSize: '9px',
+                    fontSize: px(8.8, fontScale),
                     padding: '2px 7px',
                     borderRadius: '9999px',
                     backgroundColor: 'rgba(255,255,255,0.14)',
@@ -726,14 +685,14 @@ export const BiodataPage1Sidebar = ({
           </div>
         )}
 
-        {hasContact && (
+        {rows.contact.length > 0 && (
           <div style={{ marginTop: 'auto' }}>
             <SidebarHeading title={t.contactInfo} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {rows.contact.map(([l, v], i) => (
                 <div key={`sc${i}`}>
-                  <p style={{ fontSize: '8.5px', color: theme.borderInner, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{l}</p>
-                  <p style={{ fontSize: '9.5px', fontWeight: 500, color: '#FFFFFF', wordBreak: 'break-word' }}>{v}</p>
+                  <p style={{ fontSize: px(8.2, fontScale), color: theme.borderInner, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{l}</p>
+                  <p style={{ fontSize: px(9.3, fontScale), fontWeight: 500, color: '#FFFFFF', wordBreak: 'break-word' }}>{v}</p>
                 </div>
               ))}
             </div>
@@ -742,59 +701,37 @@ export const BiodataPage1Sidebar = ({
       </div>
 
       {/* Right Main Panel */}
-      <div style={{ flex: 1, padding: '20px 24px', backgroundColor: theme.bg, boxSizing: 'border-box', overflow: 'hidden' }}>
-        <div style={{ borderBottom: `2px solid ${theme.accent}`, paddingBottom: '6px', marginBottom: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: theme.heading }}>
+      <div style={{ flex: 1, padding: '18px 22px', backgroundColor: theme.bg, boxSizing: 'border-box', overflow: 'hidden' }}>
+        <div style={{ borderBottom: `2px solid ${theme.accent}`, paddingBottom: '6px', marginBottom: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <span style={{ fontSize: px(11.5, fontScale), fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: theme.heading }}>
             {t.biodataTitle}
           </span>
           {formData.workLocation && (
-            <span style={{ fontSize: '9.5px', color: theme.subtext }}>{formData.workLocation}</span>
+            <span style={{ fontSize: px(9.3, fontScale), color: theme.subtext }}>{formData.workLocation}</span>
           )}
         </div>
 
-        {hasPersonal && (
-          <div>
-            <MainHeading title={t.personalDetails} />
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-              <tbody>
-                {rows.personal.map(([l, v], i) => (
-                  <DetailRow key={`sp${i}`} label={l} value={v} theme={theme} fontSize="10px" />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {hasCareer && (
-          <div>
-            <MainHeading title={t.educationCareer} />
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-              <tbody>
-                {rows.career.map(([l, v], i) => (
-                  <DetailRow key={`sca${i}`} label={l} value={v} theme={theme} fontSize="10px" />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {hasFamily && (
-          <div>
-            <MainHeading title={t.familyDetails} />
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-              <tbody>
-                {rows.family.map(([l, v], i) => (
-                  <DetailRow key={`sf${i}`} label={l} value={v} theme={theme} fontSize="10px" />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        {mainOrder.map((key) => {
+          const list = rows[key] || [];
+          if (list.length === 0) return null;
+          return (
+            <div key={`sb-${key}`}>
+              <MainHeading title={titleMap[key]} />
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <tbody>
+                  {list.map(([l, v], i) => (
+                    <DetailRow key={`sb-${key}-${i}`} label={l} value={v} theme={theme} fontScale={fontScale} baseSize={10} />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        })}
 
         {formData.partnerExpectations && (
           <div>
             <MainHeading title={t.partnerPreferences} />
-            <p style={{ fontSize: '10px', color: theme.value, lineHeight: 1.55 }}>{formData.partnerExpectations}</p>
+            <p style={{ fontSize: px(9.8, fontScale), color: theme.value, lineHeight: 1.5 }}>{formData.partnerExpectations}</p>
           </div>
         )}
       </div>
@@ -814,13 +751,14 @@ export const BiodataPage1Heritage = ({
   language = 'en',
   showPhotoOnPage1 = true,
   photoShape = 'rounded',
+  privacyMode = false,
+  fontScale = 1,
+  sectionOrder = DEFAULT_SECTION_ORDER,
   elementId = 'biodata-page1',
 }) => {
   const t = BIODATA_LABELS[language] || BIODATA_LABELS.en;
-  const { hasPersonal, hasCareer, hasFamily, hasContact } = getSectionFlags(formData);
-  const rows = getRows(formData, t);
+  const rows = buildBiodataRows(formData, t, privacyMode);
   const profilePhoto = showPhotoOnPage1 && (formData.photos || [])[0];
-  const familyMid = Math.ceil(rows.family.length / 2);
 
   return (
     <div
@@ -835,7 +773,6 @@ export const BiodataPage1Heritage = ({
         overflow: 'hidden',
       }}
     >
-      {/* Triple festive wedding border */}
       <div
         style={{
           border: `3px double ${theme.border}`,
@@ -861,7 +798,7 @@ export const BiodataPage1Heritage = ({
             style={{
               background: `linear-gradient(135deg, ${theme.sidebarBg || theme.heading}, ${theme.corner})`,
               color: '#FFFFFF',
-              padding: '14px 22px',
+              padding: '12px 22px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -870,120 +807,38 @@ export const BiodataPage1Heritage = ({
           >
             <div style={{ flex: 1, textAlign: profilePhoto ? 'left' : 'center' }}>
               {headerText && (
-                <p style={{ fontSize: '11px', color: theme.borderInner, fontFamily: 'Georgia, serif', letterSpacing: '0.08em', marginBottom: '2px' }}>
+                <p style={{ fontSize: px(10.5, fontScale), color: theme.borderInner, fontFamily: 'Georgia, serif', letterSpacing: '0.08em', marginBottom: '2px' }}>
                   {headerText}
                 </p>
               )}
-              <p style={{ fontSize: '9px', letterSpacing: '0.26em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)', marginBottom: '2px' }}>
+              <p style={{ fontSize: px(8.8, fontScale), letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)', marginBottom: '2px' }}>
                 {dividerSymbol ? `${dividerSymbol}  ${t.biodataTitle}  ${dividerSymbol}` : t.biodataTitle}
               </p>
-              <p style={{ fontSize: '25px', fontWeight: 700, fontFamily: 'var(--font-cormorant), Georgia, serif', color: '#FFFFFF', margin: '2px 0 0' }}>
+              <p style={{ fontSize: px(24, fontScale), fontWeight: 700, fontFamily: 'var(--font-cormorant), Georgia, serif', color: '#FFFFFF', margin: '2px 0 0' }}>
                 {formData.fullName || t.fullNamePlaceholder}
               </p>
               {formData.aboutMe && (
-                <p style={{ fontSize: '9.5px', color: 'rgba(255,255,255,0.88)', marginTop: '4px', lineHeight: 1.5, maxWidth: '410px', marginInline: profilePhoto ? '0' : 'auto' }}>
+                <p style={{ fontSize: px(9.5, fontScale), color: 'rgba(255,255,255,0.88)', marginTop: '4px', lineHeight: 1.45, maxWidth: '410px', marginInline: profilePhoto ? '0' : 'auto' }}>
                   {formData.aboutMe}
                 </p>
               )}
             </div>
-            {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={80} />}
+            {profilePhoto && <ProfilePhotoBox photo={profilePhoto} theme={theme} photoShape={photoShape} size={78} />}
           </div>
 
-          {/* Content */}
-          <div style={{ flex: 1, padding: '12px 22px' }}>
-            {(hasPersonal || hasCareer) && (
-              <div style={{ display: 'flex', gap: '18px' }}>
-                <div style={{ flex: 1 }}>
-                  {hasPersonal && (
-                    <>
-                      <SectionTitle title={t.personalDetails} theme={theme} />
-                      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                        <tbody>
-                          {rows.personal.map(([l, v], i) => (
-                            <DetailRow key={`hp${i}`} label={l} value={v} theme={theme} />
-                          ))}
-                        </tbody>
-                      </table>
-                    </>
-                  )}
-                </div>
-
-                <div style={{ flex: 1 }}>
-                  {hasCareer && (
-                    <>
-                      <SectionTitle title={t.educationCareer} theme={theme} />
-                      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                        <tbody>
-                          {rows.career.map(([l, v], i) => (
-                            <DetailRow key={`hc${i}`} label={l} value={v} theme={theme} />
-                          ))}
-                        </tbody>
-                      </table>
-                    </>
-                  )}
-
-                  {formData.hobbies && (
-                    <div style={{ marginTop: '8px' }}>
-                      <p style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading, marginBottom: '3px' }}>
-                        {t.interests}
-                      </p>
-                      <p style={{ fontSize: '10px', color: theme.value, lineHeight: 1.5 }}>
-                        {formData.hobbies.split(',').map((h) => h.trim()).filter(Boolean).join('  ·  ')}
-                      </p>
-                    </div>
-                  )}
-
-                  {formData.partnerExpectations && (
-                    <div style={{ marginTop: '8px' }}>
-                      <p style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.heading, marginBottom: '3px' }}>
-                        {t.partnerPreferences}
-                      </p>
-                      <p style={{ fontSize: '10px', color: theme.value, lineHeight: 1.5 }}>
-                        {formData.partnerExpectations}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {hasFamily && (
-              <div>
-                <SectionTitle title={t.familyDetails} theme={theme} />
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 18px' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <tbody>
-                      {rows.family.slice(0, familyMid).map(([l, v], i) => (
-                        <DetailRow key={`hf1${i}`} label={l} value={v} theme={theme} />
-                      ))}
-                    </tbody>
-                  </table>
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <tbody>
-                      {rows.family.slice(familyMid).map(([l, v], i) => (
-                        <DetailRow key={`hf2${i}`} label={l} value={v} theme={theme} />
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {hasContact && (
-              <div>
-                <SectionTitle title={t.contactInfo} theme={theme} />
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <tbody>
-                    {rows.contact.map(([l, v], i) => (
-                      <DetailRow key={`hct${i}`} label={l} value={v} theme={theme} />
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+          {/* Ordered Sections Body */}
+          <div style={{ flex: 1, padding: '10px 22px' }}>
+            {renderOrderedClassicSections({
+              rows,
+              sectionOrder,
+              t,
+              theme,
+              formData,
+              fontScale,
+              prefix: 'hr',
+            })}
           </div>
 
-          {/* Bottom ornamental strip */}
           <div style={{ height: '10px', background: `linear-gradient(to right, ${theme.corner}, ${theme.accent}, ${theme.corner})` }} />
         </div>
       </div>

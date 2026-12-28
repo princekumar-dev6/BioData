@@ -3,14 +3,14 @@ import { notFound } from 'next/navigation';
 
 const SEO_PAGES = {
   'marriage-biodata-format': {
-    h1: 'Marriage Biodata Format (Free PDF Maker)',
-    title: 'Marriage Biodata Format 2026 (Free PDF Sample)',
+    h1: 'Marriage Biodata Format (Free PDF & Word Maker)',
+    title: 'Marriage Biodata Format 2026 (Free PDF & Word)',
     description:
-      'Explore the standard Indian marriage biodata format with filled examples, section checklist, and free online PDF maker. Create and download a clean A4 biodata PDF in 2 minutes — no signup or watermark.',
+      'Explore the standard Indian marriage biodata format with filled examples, section checklist, and free online PDF, editable Word (.docx) & PNG maker. Download in 2 minutes — no signup or watermark.',
     keywords:
-      'marriage biodata format, biodata format for marriage, marriage biodata format pdf, indian matrimonial biodata format, free shaadi biodata format',
+      'marriage biodata format, biodata format for marriage, marriage biodata format pdf, marriage biodata format in word, indian matrimonial biodata format, free shaadi biodata format',
     ctaHref: '/?template=classic&theme=classic',
-    ctaLabel: 'Create Using Standard Format →',
+    ctaLabel: 'Create PDF & Word Biodata →',
     intro:
       'A well-structured Indian marriage biodata format presents your personal, horoscope, education, career, and family details clearly on a single A4 page (with an optional photo gallery page). Below is the complete section-by-section format accepted across families, matchmakers, WhatsApp groups, and portals like Shaadi.com and Jeevansathi.',
     sample: {

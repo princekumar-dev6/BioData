@@ -2,9 +2,9 @@ import BiodataApp from '@/components/BiodataApp';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Free Marriage Biodata Maker Online | Shaadi Biodata PDF & PNG',
+  title: 'Free Marriage Biodata Maker Online | PDF, Word & PNG Download',
   description:
-    'Create a free marriage biodata online in 2 minutes. 32+ Indian shaadi biodata designs in English, Hindi, Marathi & Gujarati with profile photo on Page 1, horoscope fields, and instant watermark-free PDF & PNG download.',
+    'Create a free marriage biodata online in 2 minutes. 32+ Indian shaadi biodata designs in English, Hindi, Marathi & Gujarati with photo crop, smart bio writer, privacy mask, and instant watermark-free PDF, editable Word (.docx) & PNG download.',
   alternates: {
     canonical: '/',
   },
@@ -12,28 +12,28 @@ export const metadata = {
 
 const HOME_FAQS = [
   {
-    q: 'How can I create a free marriage biodata online without watermark?',
-    a: 'Fill in your personal, horoscope, education, career, family, and contact details in the form above (or click Load Groom/Bride Sample to see an example), pick your language, template, and color theme, optionally upload up to 4 photos, and click Download Free PDF or PNG Image. Zero signup, zero watermark.',
+    q: 'How can I create a free marriage biodata online in PDF and Word format?',
+    a: 'Fill in your personal, horoscope, education, career, family, and contact details in the form above (or click Load Groom/Bride Sample), pick your language, template, and color theme, crop and add up to 4 photos, and click Download PDF, Word (.docx), or PNG Image. Zero signup, zero watermark.',
   },
   {
     q: 'Can I create my marriage biodata in Hindi, Marathi, or Gujarati?',
-    a: 'Yes! Use the Biodata Language switcher above the live preview to switch all section headings and field labels between English, हिंदी (Hindi), मराठी (Marathi), and ગુજરાતી (Gujarati), and type directly in English or regional Unicode script.',
+    a: 'Yes! Use the Language switcher above the live preview to switch all section headings and field labels between English, हिंदी (Hindi), मराठी (Marathi), and ગુજરાતી (Gujarati) across PDF, Word (.docx), and PNG exports.',
   },
   {
-    q: 'Can I show my profile photo on Page 1 of the marriage biodata?',
-    a: 'Yes. Upload 1 to 4 photos in the Photos tab. Photo #1 automatically appears on Page 1 (you can choose Rounded, Circle, or Classic frame, or hide it if you prefer photos only on Page 2), and all uploaded photos appear cleanly on the Page 2 photo gallery.',
+    q: 'Can I hide my phone number and address before sharing in WhatsApp groups?',
+    a: 'Yes! Enable Privacy Mask Mode in the About tab or preview header to replace your phone, email, and address with "Available on request" without deleting your saved details. Turn it off anytime to export a direct family copy.',
   },
   {
     q: 'Is my personal information, family phone number, and photo data safe?',
-    a: '100% safe. Unlike apps that require phone OTP and upload your photos to cloud servers, FreeShaadiBiodata runs entirely inside your browser. Your personal details and photos never leave your device.',
+    a: '100% safe. Unlike apps that require phone OTP and upload your photos to cloud servers, FreeShaadiBiodata runs entirely inside your browser. You can also save a portable .json draft backup on your own device to edit later.',
   },
   {
     q: 'Does this marriage biodata maker work for Hindu, Muslim, Sikh, Christian, and Jain families?',
-    a: 'Yes. You can switch the top header blessing between Shri Ganeshay Namah, Om, Bismillah, Ik Onkar, Namokar (Jain), With God\'s Grace, or None — and any optional field you leave blank (such as Gotra, Rashi, or Manglik) is automatically hidden.',
+    a: 'Yes. Switch the top header blessing between Shri Ganeshay Namah, Om, Bismillah, Ik Onkar, Namokar (Jain), With God\'s Grace, or None — and reorder sections or leave any optional field blank.',
   },
   {
-    q: 'Can I download my marriage biodata as an image for WhatsApp as well as PDF?',
-    a: 'Yes! You can download a compact A4 PDF (ideal for WhatsApp Document sharing, email, Shaadi.com/Jeevansathi uploads, and color printing) OR download an HD PNG image for instant WhatsApp picture sharing.',
+    q: 'Can I download an editable Microsoft Word (.docx) file as well as PDF and PNG?',
+    a: 'Yes! Click Word (.docx) to generate a formatted, fully editable Word document right in your browser, or download a compact A4 PDF or HD PNG image for instant WhatsApp sharing and printing.',
   },
 ];
 
@@ -228,10 +228,10 @@ export default function Home() {
                   </thead>
                   <tbody className="divide-y text-xs sm:text-sm text-muted-foreground">
                     <tr>
-                      <td className="py-2.5 px-4 font-medium text-gray-800">100% Free PDF &amp; PNG Download</td>
+                      <td className="py-2.5 px-4 font-medium text-gray-800">100% Free PDF, Word (.docx) &amp; PNG</td>
                       <td className="py-2.5 px-4 text-green-700 font-semibold">✓ Always Free</td>
                       <td className="py-2.5 px-4">Paid unlock / watermark</td>
-                      <td className="py-2.5 px-4">Manual export</td>
+                      <td className="py-2.5 px-4">Manual formatting</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-medium text-gray-800">No Login / No Phone OTP</td>

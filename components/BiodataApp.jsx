@@ -15,7 +15,8 @@ import { Toaster } from '@/components/ui/sonner';
 import {
   Download, Eye, Edit3, User, GraduationCap, Users, Heart,
   Camera, Trash2, RotateCcw, FileText, Printer, Share2, ImagePlus,
-  Sparkles, Save, Plus, X, Image as ImageIcon, Star, Globe
+  Sparkles, Save, Plus, X, Image as ImageIcon, Star, Globe,
+  Shield, ShieldOff, Crop, FolderDown, FolderUp, ChevronLeft, ChevronRight, FileType2
 } from 'lucide-react';
 import {
   BIODATA_THEMES,
@@ -24,12 +25,17 @@ import {
   DIVIDER_ICONS,
   LANGUAGE_OPTIONS,
   SAMPLE_PROFILES,
+  DEFAULT_SECTION_ORDER,
+  SECTION_LABELS,
+  FONT_DENSITY_OPTIONS,
 } from '@/lib/biodata-i18n';
 import {
   TEMPLATE_COMPONENTS,
   BiodataPage1Classic,
   BiodataPage2,
 } from '@/components/BiodataTemplates';
+import PhotoCropModal from '@/components/PhotoCropModal';
+import BioWriterHelper from '@/components/BioWriterHelper';
 
 // ============================================================
 // FORM OPTIONS & DEFAULTS
@@ -101,6 +107,9 @@ const DEFAULT_FORM_DATA = {
   customFields: { personal: [], career: [], family: [], contact: [] },
 };
 
+const PROFILES_STORAGE_KEY = 'biodataProfiles_v1';
+const LEGACY_STORAGE_KEY = 'biodataFormData_v2';
+
 // ============================================================
 // HELPERS
 // ============================================================
@@ -110,14 +119,12 @@ const calculateAgeFromDOB = (dobStr) => {
   const trimmed = dobStr.trim();
   let day, month, year;
 
-  // Match DD/MM/YYYY or DD-MM-YYYY
   const dmy = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(trimmed);
   if (dmy) {
     day = parseInt(dmy[1], 10);
     month = parseInt(dmy[2], 10);
     year = parseInt(dmy[3], 10);
   } else {
-    // Match YYYY-MM-DD
     const ymd = /^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/.exec(trimmed);
     if (ymd) {
       year = parseInt(ymd[1], 10);
@@ -139,36 +146,19 @@ const calculateAgeFromDOB = (dobStr) => {
   return age >= 18 && age <= 90 ? String(age) : null;
 };
 
-const resizeImage = (file, maxDim = 1200) => {
-  return new Promise((resolve, reject) => {
+const readFileAsDataUrl = (file) =>
+  new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Failed to read image'));
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Invalid image file'));
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxDim || height > maxDim) {
-          if (width > height) {
-            height = (height / width) * maxDim;
-            width = maxDim;
-          } else {
-            width = (width / height) * maxDim;
-            height = maxDim;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(width);
-        canvas.height = Math.round(height);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.86));
-      };
-      img.src = e.target.result;
-    };
+    reader.onload = (e) => resolve(e.target.result);
     reader.readAsDataURL(file);
   });
-};
+
+const createInitialProfile = (name = 'My Biodata', data = DEFAULT_FORM_DATA) => ({
+  id: `profile_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+  name,
+  data: { ...DEFAULT_FORM_DATA, ...data },
+});
 
 // ============================================================
 // CONTAINER-AWARE RESPONSIVE PREVIEW SCALER
@@ -373,11 +363,15 @@ const CustomFieldsEditor = ({ fields, onUpdate, showAddAtTop }) => {
 // ============================================================
 
 export default function BiodataApp({ children }) {
+  const [profiles, setProfiles] = useState(() => [createInitialProfile('My Biodata')]);
+  const [activeProfileId, setActiveProfileId] = useState(null);
   const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
   const [activeTab, setActiveTab] = useState('personal');
   const [showMobilePreview, setShowMobilePreview] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [autoSaved, setAutoSaved] = useState(false);
+
+  // Design & layout preferences
   const [selectedTheme, setSelectedTheme] = useState('classic');
   const [selectedIcon, setSelectedIcon] = useState('flower');
   const [selectedTemplate, setSelectedTemplate] = useState('classic');
@@ -385,25 +379,51 @@ export default function BiodataApp({ children }) {
   const [selectedLanguage, setSelectedLanguage] = useState('en');
   const [showPhotoOnPage1, setShowPhotoOnPage1] = useState(true);
   const [photoShape, setPhotoShape] = useState('rounded');
+  const [privacyMode, setPrivacyMode] = useState(false);
+  const [fontDensity, setFontDensity] = useState('normal');
+  const [sectionOrder, setSectionOrder] = useState(DEFAULT_SECTION_ORDER);
+
+  // Photo Crop modal state
+  const [cropState, setCropState] = useState(null); // { src: string, replaceIndex: number | null }
+
   const hasMountedRef = useRef(false);
   const fileInputRef = useRef(null);
+  const draftImportInputRef = useRef(null);
   const previewScrollRef = useRef(null);
 
   const currentTheme = BIODATA_THEMES[selectedTheme] || BIODATA_THEMES.classic;
   const currentDividerSymbol = DIVIDER_ICONS.find((i) => i.id === selectedIcon)?.symbol || '';
   const currentHeaderText = HEADER_INVOCATIONS.find((h) => h.id === selectedHeader)?.text ?? '|| श्री गणेशाय नमः ||';
+  const currentFontScale = FONT_DENSITY_OPTIONS.find((f) => f.id === fontDensity)?.scale || 1;
   const TemplateComponent = TEMPLATE_COMPONENTS[selectedTemplate] || BiodataPage1Classic;
 
-  // Load saved data + URL presets on mount
+  // Load saved profiles (with legacy migration) + URL query presets on mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('biodataFormData_v2');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setFormData({ ...DEFAULT_FORM_DATA, ...parsed });
+      const savedProfilesRaw = localStorage.getItem(PROFILES_STORAGE_KEY);
+      if (savedProfilesRaw) {
+        const parsed = JSON.parse(savedProfilesRaw);
+        if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+          const validProfiles = parsed.profiles.map((p) => ({
+            ...p,
+            data: { ...DEFAULT_FORM_DATA, ...(p.data || {}) },
+          }));
+          const active = validProfiles.find((p) => p.id === parsed.activeId) || validProfiles[0];
+          setProfiles(validProfiles);
+          setActiveProfileId(active.id);
+          setFormData(active.data);
+        }
+      } else {
+        // Migrate legacy single-profile save seamlessly
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        const initialData = legacy ? { ...DEFAULT_FORM_DATA, ...JSON.parse(legacy) } : DEFAULT_FORM_DATA;
+        const first = createInitialProfile(initialData.fullName || 'My Biodata', initialData);
+        setProfiles([first]);
+        setActiveProfileId(first.id);
+        setFormData(first.data);
       }
     } catch (e) {
-      console.error('Failed to load saved data:', e);
+      console.error('Failed to load saved profiles:', e);
     }
 
     try {
@@ -426,29 +446,167 @@ export default function BiodataApp({ children }) {
     }
   }, []);
 
-  // Debounced auto-save (skip initial mount, gracefully handle storage quota)
+  // Keep active profile synced & auto-save debounced
   useEffect(() => {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
       return;
     }
+
     const timer = setTimeout(() => {
-      try {
-        localStorage.setItem('biodataFormData_v2', JSON.stringify(formData));
-        setAutoSaved(true);
-        setTimeout(() => setAutoSaved(false), 2000);
-      } catch {
-        // Fallback: save text fields without photos if localStorage quota exceeded
+      setProfiles((prev) => {
+        const targetId = activeProfileId || prev[0]?.id;
+        const nextProfiles = prev.map((p) =>
+          p.id === targetId
+            ? {
+                ...p,
+                name: formData.fullName?.trim() ? formData.fullName.trim().slice(0, 26) : p.name,
+                data: formData,
+              }
+            : p
+        );
+
+        const persist = (list) => {
+          localStorage.setItem(
+            PROFILES_STORAGE_KEY,
+            JSON.stringify({ activeId: targetId, profiles: list })
+          );
+          localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify(formData));
+        };
+
         try {
-          const { photos, ...textOnly } = formData;
-          localStorage.setItem('biodataFormData_v2', JSON.stringify({ ...textOnly, photos: [] }));
+          persist(nextProfiles);
+          setAutoSaved(true);
+          setTimeout(() => setAutoSaved(false), 1800);
         } catch {
-          // Ignore if storage disabled
+          // Storage quota fallback: persist text fields without base64 photos
+          try {
+            const stripped = nextProfiles.map((p) => ({
+              ...p,
+              data: { ...p.data, photos: [] },
+            }));
+            localStorage.setItem(
+              PROFILES_STORAGE_KEY,
+              JSON.stringify({ activeId: targetId, profiles: stripped })
+            );
+          } catch {
+            // Ignore if storage disabled
+          }
         }
-      }
-    }, 1000);
+        return nextProfiles;
+      });
+    }, 800);
+
     return () => clearTimeout(timer);
-  }, [formData]);
+  }, [formData, activeProfileId]);
+
+  // Multi-profile actions
+  const switchProfile = (profileId) => {
+    const found = profiles.find((p) => p.id === profileId);
+    if (!found) return;
+    setActiveProfileId(found.id);
+    setFormData({ ...DEFAULT_FORM_DATA, ...found.data });
+    toast.success(`Switched to "${found.name}"`);
+  };
+
+  const addNewProfile = () => {
+    if (profiles.length >= 6) {
+      toast.error('Maximum 6 saved profiles in browser');
+      return;
+    }
+    const label = `Profile ${profiles.length + 1}`;
+    const created = createInitialProfile(label, DEFAULT_FORM_DATA);
+    setProfiles((prev) => [...prev, created]);
+    setActiveProfileId(created.id);
+    setFormData(DEFAULT_FORM_DATA);
+    toast.success(`Created "${label}"`);
+  };
+
+  const deleteActiveProfile = () => {
+    if (profiles.length <= 1) return;
+    const current = profiles.find((p) => p.id === activeProfileId) || profiles[0];
+    if (!window.confirm(`Delete saved profile "${current.name}"?`)) return;
+    const remaining = profiles.filter((p) => p.id !== current.id);
+    setProfiles(remaining);
+    setActiveProfileId(remaining[0].id);
+    setFormData({ ...DEFAULT_FORM_DATA, ...remaining[0].data });
+    toast.success(`Deleted "${current.name}"`);
+  };
+
+  // Save & Load portable JSON draft backup
+  const exportDraftJson = () => {
+    try {
+      const payload = {
+        app: 'FreeShaadiBiodata',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        settings: {
+          selectedTheme,
+          selectedIcon,
+          selectedTemplate,
+          selectedHeader,
+          selectedLanguage,
+          showPhotoOnPage1,
+          photoShape,
+          privacyMode,
+          fontDensity,
+          sectionOrder,
+        },
+        formData,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (formData.fullName || 'Biodata_Draft').trim().replace(/\s+/g, '_');
+      a.href = url;
+      a.download = `${safeName}_Draft.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success('Draft backup (.json) saved! You can reload it anytime on any device.');
+    } catch {
+      toast.error('Failed to save draft file');
+    }
+  };
+
+  const handleImportDraftJson = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const incoming = parsed.formData || parsed;
+      if (!incoming || typeof incoming !== 'object') {
+        throw new Error('Invalid draft format');
+      }
+      setFormData({ ...DEFAULT_FORM_DATA, ...incoming });
+      const s = parsed.settings;
+      if (s) {
+        if (s.selectedTheme && BIODATA_THEMES[s.selectedTheme]) setSelectedTheme(s.selectedTheme);
+        if (s.selectedIcon && DIVIDER_ICONS.some((i) => i.id === s.selectedIcon)) setSelectedIcon(s.selectedIcon);
+        if (s.selectedTemplate && TEMPLATE_COMPONENTS[s.selectedTemplate]) setSelectedTemplate(s.selectedTemplate);
+        if (s.selectedHeader && HEADER_INVOCATIONS.some((h) => h.id === s.selectedHeader)) setSelectedHeader(s.selectedHeader);
+        if (s.selectedLanguage && LANGUAGE_OPTIONS.some((l) => l.id === s.selectedLanguage)) setSelectedLanguage(s.selectedLanguage);
+        if (typeof s.showPhotoOnPage1 === 'boolean') setShowPhotoOnPage1(s.showPhotoOnPage1);
+        if (s.photoShape) setPhotoShape(s.photoShape);
+        if (typeof s.privacyMode === 'boolean') setPrivacyMode(s.privacyMode);
+        if (s.fontDensity && FONT_DENSITY_OPTIONS.some((f) => f.id === s.fontDensity)) setFontDensity(s.fontDensity);
+        if (Array.isArray(s.sectionOrder) && s.sectionOrder.length === 4) setSectionOrder(s.sectionOrder);
+      }
+      toast.success('Draft restored successfully!');
+    } catch {
+      toast.error('Invalid draft file. Please choose a .json file saved from FreeShaadiBiodata.');
+    }
+    e.target.value = '';
+  };
+
+  // Section Reordering helper
+  const moveSection = (index, direction) => {
+    const target = index + direction;
+    if (target < 0 || target >= sectionOrder.length) return;
+    const next = [...sectionOrder];
+    [next[index], next[target]] = [next[target], next[index]];
+    setSectionOrder(next);
+  };
 
   // Update field (auto-calculate age when DOB is valid)
   const updateField = useCallback((field, value) => {
@@ -473,7 +631,7 @@ export default function BiodataApp({ children }) {
     toast.success(`Loaded sample ${type} marriage biodata! Edit any field freely.`);
   };
 
-  // Handle photo upload
+  // Handle photo upload -> open interactive Crop & Zoom Modal
   const handlePhotoUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -492,17 +650,32 @@ export default function BiodataApp({ children }) {
     }
 
     try {
-      const resized = await resizeImage(file, 1200);
-      setFormData((prev) => ({
-        ...prev,
-        photos: [...(prev.photos || []), resized],
-      }));
-      toast.success('Photo added! First photo also appears on Page 1.');
+      const rawDataUrl = await readFileAsDataUrl(file);
+      setCropState({ src: rawDataUrl, replaceIndex: null });
     } catch {
-      toast.error('Failed to process image');
+      toast.error('Failed to read image');
     }
 
     e.target.value = '';
+  };
+
+  const handleCropConfirm = (croppedDataUrl) => {
+    if (!cropState) return;
+    if (typeof cropState.replaceIndex === 'number') {
+      setFormData((prev) => {
+        const photos = [...(prev.photos || [])];
+        photos[cropState.replaceIndex] = croppedDataUrl;
+        return { ...prev, photos };
+      });
+      toast.success('Photo cropped & updated!');
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        photos: [...(prev.photos || []), croppedDataUrl],
+      }));
+      toast.success('Photo added! First photo also appears on Page 1.');
+    }
+    setCropState(null);
   };
 
   const removePhoto = (index) => {
@@ -525,7 +698,7 @@ export default function BiodataApp({ children }) {
     toast.success('Set as main profile photo on Page 1');
   };
 
-  // Clone element off-screen outside CSS transform for sharp html2canvas capture
+  // Off-screen clone for sharp html2canvas export
   const captureElement = async (html2canvas, element, options) => {
     const clone = element.cloneNode(true);
     clone.style.position = 'fixed';
@@ -541,7 +714,7 @@ export default function BiodataApp({ children }) {
     return canvas;
   };
 
-  // Download compact WhatsApp-friendly A4 PDF
+  // Export 1: Compact WhatsApp-friendly A4 PDF
   const downloadPDF = async () => {
     setIsExporting(true);
     toast.loading('Generating print-ready PDF...');
@@ -599,7 +772,43 @@ export default function BiodataApp({ children }) {
     }
   };
 
-  // Download high-resolution PNG Image (popular for instant WhatsApp sharing)
+  // Export 2: Editable Microsoft Word (.docx)
+  const downloadDOCX = async () => {
+    setIsExporting(true);
+    toast.loading('Generating editable Word (.docx)...');
+
+    try {
+      const { generateBiodataDocx } = await import('@/lib/export-docx');
+      const blob = await generateBiodataDocx({
+        formData,
+        theme: currentTheme,
+        headerText: currentHeaderText,
+        language: selectedLanguage,
+        privacyMode,
+        sectionOrder,
+        showPhotoOnPage1,
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const safeName = (formData.fullName || 'Marriage_Biodata').trim().replace(/\s+/g, '_');
+      link.href = url;
+      link.download = `${safeName}_Biodata.docx`;
+      link.click();
+      URL.revokeObjectURL(url);
+
+      toast.dismiss();
+      toast.success('Editable Word (.docx) downloaded!');
+    } catch (err) {
+      console.error('DOCX generation failed:', err);
+      toast.dismiss();
+      toast.error('Failed to generate Word file. Please try again.');
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // Export 3: HD PNG Image
   const downloadImage = async () => {
     setIsExporting(true);
     toast.loading('Generating HD Image...');
@@ -639,19 +848,14 @@ export default function BiodataApp({ children }) {
   const handlePrint = () => window.print();
 
   const shareWhatsApp = () => {
-    const text = `I created my marriage biodata for free (no watermark, no signup) on FreeShaadiBiodata:\nhttps://www.freeshaadibiodata.in/`;
+    const text = `I created my marriage biodata for free (PDF, PNG & Word, zero watermark) on FreeShaadiBiodata:\nhttps://www.freeshaadibiodata.in/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   const resetForm = () => {
-    if (window.confirm('Are you sure you want to clear all fields? This cannot be undone.')) {
+    if (window.confirm('Clear all fields in the current profile? This cannot be undone.')) {
       setFormData(DEFAULT_FORM_DATA);
-      try {
-        localStorage.removeItem('biodataFormData_v2');
-      } catch {
-        // ignore
-      }
-      toast.success('Form cleared');
+      toast.success('Current profile cleared');
     }
   };
 
@@ -663,9 +867,21 @@ export default function BiodataApp({ children }) {
     { value: 'photos', label: 'Photos', icon: Camera },
   ];
 
+  const currentProfileId = activeProfileId || profiles[0]?.id || '';
+
   return (
     <div className="min-h-screen gradient-bg">
       <Toaster richColors position="top-center" />
+
+      {/* Interactive Photo Crop & Zoom Modal */}
+      {cropState && (
+        <PhotoCropModal
+          imageSrc={cropState.src}
+          photoShape={photoShape}
+          onCancel={() => setCropState(null)}
+          onConfirm={handleCropConfirm}
+        />
+      )}
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md print:hidden">
@@ -742,14 +958,13 @@ export default function BiodataApp({ children }) {
           {/* Visible SEO Hero Heading */}
           <div className="text-center mb-5 max-w-3xl mx-auto print:hidden">
             <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text">
-              Free Marriage Biodata Maker Online — Create Shaadi Biodata PDF &amp; Image
+              Free Marriage Biodata Maker Online — PDF, Word &amp; PNG Download
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
-              Make a modern Indian marriage biodata in English, हिंदी, मराठी &amp; ગુજરાતી in 2 minutes. 4 templates, 8 themes, profile photo on Page 1, zero watermark &amp; 100% browser-private.
+              Make a modern Indian marriage biodata in English, हिंदी, मराठी &amp; ગુજરાતી in 2 minutes. 32+ free designs, photo crop &amp; zoom, smart bio writer, privacy mask, zero watermark &amp; 100% browser-private.
             </p>
-            {/* Quick Try Sample Pills */}
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
-              <span className="text-muted-foreground">New here? Try a sample:</span>
+              <span className="text-muted-foreground">Try a sample:</span>
               <button
                 type="button"
                 onClick={() => loadSample('groom')}
@@ -775,11 +990,73 @@ export default function BiodataApp({ children }) {
 
           <div className="flex gap-6 items-start">
             {/* Form Panel */}
-            <div className={`w-full lg:w-[420px] xl:w-[460px] shrink-0 print:hidden ${showMobilePreview ? 'hidden lg:block' : ''}`}>
+            <div className={`w-full lg:w-[430px] xl:w-[470px] shrink-0 print:hidden ${showMobilePreview ? 'hidden lg:block' : ''}`}>
               <div className="bg-white rounded-xl shadow-sm border overflow-hidden border-border/60">
                 <div className="p-4 sm:p-5 border-b border-border/40 gradient-primary">
                   <h2 className="text-lg font-bold font-playfair text-white">Create Your Marriage Biodata</h2>
                   <p className="text-xs text-white/80 mt-0.5">All fields are optional — blank fields stay hidden automatically.</p>
+                </div>
+
+                {/* Multiple Profiles & Draft Backup (.json) Toolbar */}
+                <div className="px-3.5 py-2.5 bg-purple-50/50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <select
+                      aria-label="Switch saved profile"
+                      value={currentProfileId}
+                      onChange={(e) => switchProfile(e.target.value)}
+                      className="h-7 rounded-md border border-purple-200 bg-white px-2 text-xs font-medium text-gray-800 max-w-[145px]"
+                    >
+                      {profiles.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={addNewProfile}
+                      title="Create another profile (e.g., for sibling)"
+                      className="h-7 px-2 rounded-md border border-purple-200 bg-white text-purple-700 hover:bg-purple-50 font-medium inline-flex items-center gap-1"
+                    >
+                      <Plus size={11} /> New
+                    </button>
+                    {profiles.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={deleteActiveProfile}
+                        title="Delete current profile"
+                        className="h-7 w-7 rounded-md border border-red-200 bg-white text-red-500 hover:bg-red-50 inline-flex items-center justify-center"
+                      >
+                        <Trash2 size={11} />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={exportDraftJson}
+                      title="Download portable .json draft backup"
+                      className="h-7 px-2 rounded-md border border-gray-200 bg-white text-gray-700 hover:border-purple-300 hover:text-purple-700 font-medium inline-flex items-center gap-1"
+                    >
+                      <FolderDown size={12} /> Save Draft
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => draftImportInputRef.current?.click()}
+                      title="Load a previously saved .json draft"
+                      className="h-7 px-2 rounded-md border border-gray-200 bg-white text-gray-700 hover:border-purple-300 hover:text-purple-700 font-medium inline-flex items-center gap-1"
+                    >
+                      <FolderUp size={12} /> Load
+                    </button>
+                    <input
+                      ref={draftImportInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      className="hidden"
+                      onChange={handleImportDraftJson}
+                    />
+                  </div>
                 </div>
 
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -799,7 +1076,7 @@ export default function BiodataApp({ children }) {
                     </TabsList>
                   </div>
 
-                  <div className="p-4 max-h-[calc(100vh-280px)] overflow-y-auto scrollbar-thin">
+                  <div className="p-4 max-h-[calc(100vh-310px)] overflow-y-auto scrollbar-thin">
                     {/* Personal Tab */}
                     <TabsContent value="personal" className="mt-0 space-y-4">
                       <FormField label="Full Name" field="fullName" placeholder="Enter your full name" value={formData.fullName} onChange={updateField} />
@@ -892,11 +1169,19 @@ export default function BiodataApp({ children }) {
 
                     {/* About & Contact Tab */}
                     <TabsContent value="about" className="mt-0 space-y-4">
-                      <CustomFieldsEditor
-                        fields={(formData.customFields || {}).contact || []}
-                        onUpdate={(fields) => setFormData((prev) => ({ ...prev, customFields: { ...prev.customFields, contact: fields } }))}
-                        showAddAtTop
+                      {/* Smart 1-Click About Me & Partner Writer */}
+                      <BioWriterHelper
+                        formData={formData}
+                        onSelectAbout={(text) => {
+                          updateField('aboutMe', text);
+                          toast.success('Updated About Me!');
+                        }}
+                        onSelectPartner={(text) => {
+                          updateField('partnerExpectations', text);
+                          toast.success('Updated Partner Preferences!');
+                        }}
                       />
+
                       <FormTextareaField
                         label="About Me"
                         field="aboutMe"
@@ -914,6 +1199,33 @@ export default function BiodataApp({ children }) {
                         onChange={updateField}
                       />
                       <Separator className="bg-purple-100" />
+
+                      {/* Privacy Mask Toggle */}
+                      <div className={`rounded-xl border p-3 transition-colors ${privacyMode ? 'bg-amber-50 border-amber-300' : 'bg-purple-50/40 border-purple-100'}`}>
+                        <label className="flex items-start justify-between gap-3 cursor-pointer">
+                          <div>
+                            <p className="text-xs font-semibold text-gray-900 flex items-center gap-1.5">
+                              {privacyMode ? <Shield size={13} className="text-amber-700" /> : <ShieldOff size={13} className="text-purple-600" />}
+                              Privacy Mask Mode (WhatsApp Group Safe)
+                            </p>
+                            <p className="text-[11px] text-muted-foreground mt-0.5">
+                              Hides phone, email &amp; address on the PDF/Word/PNG and shows &ldquo;Available on request&rdquo; without deleting your saved details.
+                            </p>
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={privacyMode}
+                            onChange={(e) => setPrivacyMode(e.target.checked)}
+                            className="mt-0.5 h-4 w-4 rounded border-purple-300 text-purple-600 focus:ring-purple-500 shrink-0"
+                          />
+                        </label>
+                      </div>
+
+                      <CustomFieldsEditor
+                        fields={(formData.customFields || {}).contact || []}
+                        onUpdate={(fields) => setFormData((prev) => ({ ...prev, customFields: { ...prev.customFields, contact: fields } }))}
+                        showAddAtTop
+                      />
                       <p className="text-sm font-semibold text-purple-700">Contact Information</p>
                       <FormField label="Contact Number" field="contactNumber" placeholder="e.g., +91 98765 43210 (Parents)" value={formData.contactNumber} onChange={updateField} />
                       <FormField label="Email Address" field="email" placeholder="e.g., family@email.com" type="email" value={formData.email} onChange={updateField} />
@@ -939,16 +1251,15 @@ export default function BiodataApp({ children }) {
                               className="text-xs rounded-full border-purple-200 !text-purple-700 hover:!bg-purple-50 hover:!text-purple-900 px-4"
                               onClick={() => fileInputRef.current?.click()}
                             >
-                              <Plus size={12} className="mr-1" /> Add Photo
+                              <Plus size={12} className="mr-1" /> Add &amp; Crop Photo
                             </Button>
                           )}
                         </div>
 
                         <p className="text-xs text-muted-foreground">
-                          Upload up to 4 recent photos. Photo #1 is shown as your main profile photo on Page 1 (optional), and all photos appear in the Page 2 gallery. Photos stay strictly on your device.
+                          Upload up to 4 photos with built-in crop, zoom &amp; rotate. Photo #1 appears on Page 1 (optional) and all photos appear in the Page 2 gallery — 100% browser-private.
                         </p>
 
-                        {/* Page 1 Photo Display Controls */}
                         {(formData.photos || []).length > 0 && (
                           <div className="rounded-lg border border-purple-100 bg-purple-50/40 p-3 space-y-2">
                             <label className="flex items-center justify-between text-xs font-medium text-gray-800 cursor-pointer">
@@ -989,7 +1300,15 @@ export default function BiodataApp({ children }) {
                           {(formData.photos || []).map((photo, i) => (
                             <div key={i} className="relative group rounded-lg overflow-hidden border border-border" style={{ aspectRatio: '3/4' }}>
                               <img src={photo} alt={`Biodata photo ${i + 1}`} className="w-full h-full object-contain bg-gray-50" />
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-all flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
+                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100">
+                                <button
+                                  type="button"
+                                  title="Crop / zoom photo"
+                                  onClick={() => setCropState({ src: photo, replaceIndex: i })}
+                                  className="w-8 h-8 rounded-full bg-white text-purple-700 flex items-center justify-center shadow-lg hover:bg-purple-50"
+                                >
+                                  <Crop size={14} />
+                                </button>
                                 {i !== 0 && (
                                   <button
                                     type="button"
@@ -1009,7 +1328,7 @@ export default function BiodataApp({ children }) {
                                   <Trash2 size={14} />
                                 </button>
                               </div>
-                              <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-[10px] text-center py-1">
+                              <div className="absolute bottom-0 left-0 right-0 bg-black/55 text-white text-[10px] text-center py-1">
                                 {i === 0 ? '★ Main Photo' : `Photo ${i + 1}`}
                               </div>
                             </div>
@@ -1025,7 +1344,7 @@ export default function BiodataApp({ children }) {
                               onClick={() => fileInputRef.current?.click()}
                             >
                               <ImagePlus size={28} className="text-purple-400" />
-                              <span className="text-xs mt-1 text-purple-600 font-medium">Add Photo</span>
+                              <span className="text-xs mt-1 text-purple-600 font-medium">Add &amp; Crop Photo</span>
                             </div>
                           )}
                         </div>
@@ -1042,16 +1361,27 @@ export default function BiodataApp({ children }) {
                   </div>
                 </Tabs>
 
-                {/* Desktop & Mobile Action Buttons */}
+                {/* Desktop & Mobile Export Buttons (PDF, Word .docx, PNG, Print, Share) */}
                 <div className="p-4 border-t border-border/40 space-y-2 bg-muted/30">
-                  <Button
-                    className="w-full font-semibold h-11 text-white gradient-primary hover:opacity-90 transition-opacity"
-                    onClick={downloadPDF}
-                    disabled={isExporting}
-                  >
-                    <Download size={16} className="mr-2" />
-                    {isExporting ? 'Generating...' : 'Download Free PDF'}
-                  </Button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button
+                      className="font-semibold h-11 text-white gradient-primary hover:opacity-90 transition-opacity"
+                      onClick={downloadPDF}
+                      disabled={isExporting}
+                    >
+                      <Download size={15} className="mr-1.5" />
+                      {isExporting ? 'Working...' : 'Download PDF'}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="font-semibold h-11 border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                      onClick={downloadDOCX}
+                      disabled={isExporting}
+                    >
+                      <FileType2 size={15} className="mr-1.5" />
+                      Word (.docx)
+                    </Button>
+                  </div>
                   <div className="grid grid-cols-3 gap-2">
                     <Button variant="outline" size="sm" onClick={downloadImage} disabled={isExporting} className="text-xs">
                       <ImageIcon size={13} className="mr-1" /> PNG Image
@@ -1074,18 +1404,32 @@ export default function BiodataApp({ children }) {
                   <h2 className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
                     <Eye size={14} /> Live A4 Preview
                   </h2>
-                  <Badge variant="secondary" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">
-                    <Sparkles size={10} className="mr-1" /> Zero Watermark · Free PDF &amp; PNG
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPrivacyMode((p) => !p)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-colors ${
+                        privacyMode
+                          ? 'bg-amber-100 text-amber-800 border-amber-300'
+                          : 'bg-white text-gray-600 border-gray-200 hover:border-purple-300'
+                      }`}
+                    >
+                      <Shield size={11} />
+                      {privacyMode ? 'Contact Hidden' : 'Mask Contact'}
+                    </button>
+                    <Badge variant="secondary" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">
+                      <Sparkles size={10} className="mr-1" /> PDF · Word · PNG
+                    </Badge>
+                  </div>
                 </div>
 
                 {/* Customization Bar */}
-                <div className="mb-3 bg-white/80 rounded-xl border border-border/60 p-3 space-y-3 print:hidden">
+                <div className="mb-3 bg-white/85 rounded-xl border border-border/60 p-3 space-y-2.5 print:hidden">
                   {/* Row 1: Language + Template */}
-                  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
+                  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
                     <div className="flex flex-col items-center gap-1">
                       <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
-                        <Globe size={11} /> Biodata Language
+                        <Globe size={11} /> Language
                       </span>
                       <div className="flex flex-wrap justify-center gap-1">
                         {LANGUAGE_OPTIONS.map((lang) => (
@@ -1093,7 +1437,7 @@ export default function BiodataApp({ children }) {
                             key={lang.id}
                             type="button"
                             onClick={() => setSelectedLanguage(lang.id)}
-                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${selectedLanguage === lang.id ? 'bg-purple-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
+                            className={`px-2 py-1 rounded-md text-xs font-medium transition-all ${selectedLanguage === lang.id ? 'bg-purple-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
                           >
                             {lang.native}
                           </button>
@@ -1102,7 +1446,7 @@ export default function BiodataApp({ children }) {
                     </div>
 
                     <div className="flex flex-col items-center gap-1">
-                      <span className="text-[11px] font-medium text-muted-foreground">Template Style</span>
+                      <span className="text-[11px] font-medium text-muted-foreground">Template</span>
                       <div className="flex flex-wrap justify-center gap-1">
                         {TEMPLATE_OPTIONS.map((t) => (
                           <button
@@ -1110,7 +1454,7 @@ export default function BiodataApp({ children }) {
                             type="button"
                             onClick={() => setSelectedTemplate(t.id)}
                             title={t.desc}
-                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${selectedTemplate === t.id ? 'bg-purple-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
+                            className={`px-2 py-1 rounded-md text-xs font-medium transition-all ${selectedTemplate === t.id ? 'bg-purple-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
                           >
                             {t.name}
                           </button>
@@ -1119,8 +1463,8 @@ export default function BiodataApp({ children }) {
                     </div>
                   </div>
 
-                  {/* Row 2: Color Theme + Header Blessing + Divider */}
-                  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 pt-2 border-t border-gray-100">
+                  {/* Row 2: Color Theme + Text Fit + Divider */}
+                  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 border-t border-gray-100">
                     <div className="flex flex-col items-center gap-1">
                       <span className="text-[11px] font-medium text-muted-foreground">Color Theme</span>
                       <div className="flex flex-wrap justify-center gap-1.5">
@@ -1131,9 +1475,25 @@ export default function BiodataApp({ children }) {
                             onClick={() => setSelectedTheme(key)}
                             title={t.name}
                             aria-label={t.name}
-                            className={`w-6 h-6 rounded-full border-2 transition-all ${selectedTheme === key ? 'border-purple-600 scale-115 shadow-md ring-2 ring-purple-200' : 'border-gray-200 hover:scale-105'}`}
+                            className={`w-6 h-6 rounded-full border-2 transition-all ${selectedTheme === key ? 'border-purple-600 scale-110 shadow-md ring-2 ring-purple-200' : 'border-gray-200 hover:scale-105'}`}
                             style={{ background: t.preview }}
                           />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="text-[11px] font-medium text-muted-foreground">Text Fit</span>
+                      <div className="flex gap-1">
+                        {FONT_DENSITY_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setFontDensity(opt.id)}
+                            className={`px-2 py-0.5 rounded text-[11px] font-medium border ${fontDensity === opt.id ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-gray-600 border-gray-200 hover:border-purple-300'}`}
+                          >
+                            {opt.label}
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -1147,7 +1507,7 @@ export default function BiodataApp({ children }) {
                             type="button"
                             onClick={() => setSelectedIcon(icon.id)}
                             title={icon.label}
-                            className={`w-6 h-6 rounded border flex items-center justify-center text-xs transition-all ${selectedIcon === icon.id ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold' : 'border-gray-200 bg-white text-gray-600'}`}
+                            className={`w-6 h-6 rounded border flex items-center justify-center text-xs ${selectedIcon === icon.id ? 'border-purple-600 bg-purple-50 text-purple-700 font-bold' : 'border-gray-200 bg-white text-gray-600'}`}
                           >
                             {icon.symbol || '—'}
                           </button>
@@ -1156,20 +1516,54 @@ export default function BiodataApp({ children }) {
                     </div>
                   </div>
 
-                  {/* Row 3: Header Blessing */}
-                  <div className="flex flex-col items-center gap-1 pt-2 border-t border-gray-100">
-                    <span className="text-[11px] font-medium text-muted-foreground">Community Header Blessing</span>
-                    <div className="flex flex-wrap justify-center gap-1">
-                      {HEADER_INVOCATIONS.map((h) => (
-                        <button
-                          key={h.id}
-                          type="button"
-                          onClick={() => setSelectedHeader(h.id)}
-                          className={`px-2 py-0.5 rounded text-[11px] font-medium transition-all ${selectedHeader === h.id ? 'bg-purple-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
-                        >
-                          {h.label}
-                        </button>
-                      ))}
+                  {/* Row 3: Community Header + Section Order */}
+                  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 border-t border-gray-100">
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="text-[11px] font-medium text-muted-foreground">Community Header</span>
+                      <div className="flex flex-wrap justify-center gap-1">
+                        {HEADER_INVOCATIONS.map((h) => (
+                          <button
+                            key={h.id}
+                            type="button"
+                            onClick={() => setSelectedHeader(h.id)}
+                            className={`px-2 py-0.5 rounded text-[11px] font-medium transition-all ${selectedHeader === h.id ? 'bg-purple-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300'}`}
+                          >
+                            {h.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="text-[11px] font-medium text-muted-foreground">Section Order</span>
+                      <div className="flex flex-wrap justify-center gap-1">
+                        {sectionOrder.map((sec, idx) => (
+                          <div
+                            key={sec}
+                            className="inline-flex items-center rounded border border-purple-200 bg-white text-[11px] text-gray-700 overflow-hidden"
+                          >
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => moveSection(idx, -1)}
+                              aria-label={`Move ${SECTION_LABELS[sec]} earlier`}
+                              className="px-1 py-0.5 hover:bg-purple-50 disabled:opacity-30"
+                            >
+                              <ChevronLeft size={11} />
+                            </button>
+                            <span className="px-1 font-medium">{SECTION_LABELS[sec]}</span>
+                            <button
+                              type="button"
+                              disabled={idx === sectionOrder.length - 1}
+                              onClick={() => moveSection(idx, 1)}
+                              aria-label={`Move ${SECTION_LABELS[sec]} later`}
+                              className="px-1 py-0.5 hover:bg-purple-50 disabled:opacity-30"
+                            >
+                              <ChevronRight size={11} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1195,6 +1589,9 @@ export default function BiodataApp({ children }) {
                           language={selectedLanguage}
                           showPhotoOnPage1={showPhotoOnPage1}
                           photoShape={photoShape}
+                          privacyMode={privacyMode}
+                          fontScale={currentFontScale}
+                          sectionOrder={sectionOrder}
                         />
                       </ScaledPreview>
                     </div>
@@ -1215,14 +1612,24 @@ export default function BiodataApp({ children }) {
                 {/* Mobile Preview Export Buttons */}
                 {showMobilePreview && (
                   <div className="lg:hidden mt-4 space-y-2 print:hidden">
-                    <Button
-                      className="w-full font-semibold h-11 text-white gradient-primary hover:opacity-90"
-                      onClick={downloadPDF}
-                      disabled={isExporting}
-                    >
-                      <Download size={16} className="mr-2" />
-                      {isExporting ? 'Generating...' : 'Download Free PDF'}
-                    </Button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button
+                        className="font-semibold h-11 text-white gradient-primary hover:opacity-90"
+                        onClick={downloadPDF}
+                        disabled={isExporting}
+                      >
+                        <Download size={15} className="mr-1.5" />
+                        {isExporting ? 'Working...' : 'PDF'}
+                      </Button>
+                      <Button
+                        variant="outline"
+                        className="font-semibold h-11 border-blue-200 text-blue-700"
+                        onClick={downloadDOCX}
+                        disabled={isExporting}
+                      >
+                        <FileType2 size={15} className="mr-1.5" /> Word (.docx)
+                      </Button>
+                    </div>
                     <div className="grid grid-cols-3 gap-2">
                       <Button variant="outline" size="sm" onClick={downloadImage} disabled={isExporting}>
                         <ImageIcon size={14} className="mr-1" /> PNG
