@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -132,6 +133,20 @@ const BLOOD_GROUP_OPTIONS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 const FAMILY_TYPE_OPTIONS = ['Joint Family', 'Nuclear Family'];
 const RELIGION_OPTIONS = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Buddhist', 'Jain', 'Other'];
 const GENDER_OPTIONS = ['Male', 'Female'];
+const MANGLIK_OPTIONS = ['Non-Manglik', 'Manglik', 'Anshik Manglik', 'Not Sure'];
+const RASHI_OPTIONS = [
+  'Mesh (Aries)', 'Vrishabh (Taurus)', 'Mithun (Gemini)', 'Kark (Cancer)',
+  'Singh (Leo)', 'Kanya (Virgo)', 'Tula (Libra)', 'Vrishchik (Scorpio)',
+  'Dhanu (Sagittarius)', 'Makar (Capricorn)', 'Kumbh (Aquarius)', 'Meen (Pisces)'
+];
+const HEADER_INVOCATIONS = [
+  { id: 'ganesh', label: 'Shri Ganeshay Namah', text: '|| श्री गणेशाय नमः ||' },
+  { id: 'om', label: 'Om', text: '|| ॐ ||' },
+  { id: 'bismillah', label: 'Bismillah', text: 'Bismillah-ir-Rahman-ir-Rahim' },
+  { id: 'ikonkar', label: 'Ik Onkar', text: 'ੴ ਸਤਿ ਨਾਮੁ' },
+  { id: 'blessings', label: 'With God\'s Grace', text: 'With the Blessings of Almighty' },
+  { id: 'none', label: 'None', text: '' },
+];
 
 const DIVIDER_ICONS = [
   { id: 'flower', symbol: '✿', label: 'Flower' },
@@ -147,6 +162,7 @@ const DEFAULT_FORM_DATA = {
   fullName: '',
   gender: '',
   dateOfBirth: '',
+  timeOfBirth: '',
   placeOfBirth: '',
   age: '',
   height: '',
@@ -158,11 +174,15 @@ const DEFAULT_FORM_DATA = {
   caste: '',
   subCaste: '',
   gotra: '',
+  rashi: '',
+  nakshatra: '',
+  manglik: '',
   motherTongue: '',
   education: '',
   college: '',
   occupation: '',
   company: '',
+  annualIncome: '',
   workLocation: '',
   totalEXP: '',
   fatherName: '',
@@ -173,6 +193,7 @@ const DEFAULT_FORM_DATA = {
   sisters: '',
   familyType: '',
   aboutMe: '',
+  partnerExpectations: '',
   hobbies: '',
   contactNumber: '',
   email: '',
@@ -465,13 +486,15 @@ const DetailRow = ({ label, value, theme }) => {
 // PAGE 1: INFORMATION TEMPLATE
 // ============================================================
 
-const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
+const BiodataPage1 = ({ formData, theme, dividerSymbol, headerText }) => {
   const hasPersonalDetails = formData.height || formData.weight || formData.complexion ||
     formData.bloodGroup || formData.religion || formData.caste ||
-    formData.motherTongue || formData.gotra || formData.subCaste || formData.placeOfBirth || formData.dateOfBirth || formData.age;
+    formData.motherTongue || formData.gotra || formData.subCaste || formData.placeOfBirth ||
+    formData.dateOfBirth || formData.timeOfBirth || formData.rashi || formData.nakshatra ||
+    formData.manglik || formData.age;
 
   const hasCareerDetails = formData.education || formData.college || formData.occupation ||
-    formData.company || formData.totalEXP || formData.workLocation;
+    formData.company || formData.annualIncome || formData.totalEXP || formData.workLocation;
 
   const hasFamilyDetails = formData.fatherName || formData.motherName ||
     formData.brothers || formData.sisters || formData.familyType;
@@ -516,11 +539,13 @@ const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
 
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: formData.aboutMe ? '8px' : '2px' }}>
-            <p style={{ fontSize: '11px', marginBottom: '4px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
-              || &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; ||
-            </p>
+            {headerText ? (
+              <p style={{ fontSize: '11px', marginBottom: '4px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
+                {headerText}
+              </p>
+            ) : null}
             <OrnamentalDivider theme={theme} symbol={dividerSymbol} />
-            <h1 style={{
+            <p style={{
               fontSize: '24px',
               fontWeight: 700,
               letterSpacing: '0.04em',
@@ -529,7 +554,7 @@ const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
               fontFamily: 'var(--font-cormorant), Georgia, serif',
             }}>
               {formData.fullName || 'Your Full Name'}
-            </h1>
+            </p>
             {formData.aboutMe && (
               <p style={{
                 fontSize: '10.5px',
@@ -559,6 +584,7 @@ const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
                       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <tbody>
                           <DetailRow label="Date of Birth" value={formData.dateOfBirth} theme={theme} />
+                          <DetailRow label="Time of Birth" value={formData.timeOfBirth} theme={theme} />
                           <DetailRow label="Place of Birth" value={formData.placeOfBirth} theme={theme} />
                           <DetailRow label="Age" value={formData.age ? `${formData.age} years` : ''} theme={theme} />
                           <DetailRow label="Gender" value={formData.gender} theme={theme} />
@@ -571,6 +597,9 @@ const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
                           <DetailRow label="Caste" value={formData.caste} theme={theme} />
                           <DetailRow label="Sub-Caste" value={formData.subCaste} theme={theme} />
                           <DetailRow label="Gotra" value={formData.gotra} theme={theme} />
+                          <DetailRow label="Rashi" value={formData.rashi} theme={theme} />
+                          <DetailRow label="Nakshatra" value={formData.nakshatra} theme={theme} />
+                          <DetailRow label="Manglik" value={formData.manglik} theme={theme} />
                           <DetailRow label="Mother Tongue" value={formData.motherTongue} theme={theme} />
                           {((formData.customFields || {}).personal || []).filter(f => f.label && f.value).map((f, i) => (
                             <DetailRow key={`cp${i}`} label={f.label} value={f.value} theme={theme} />
@@ -592,8 +621,9 @@ const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
                           <DetailRow label="College" value={formData.college} theme={theme} />
                           <DetailRow label="Occupation" value={formData.occupation} theme={theme} />
                           <DetailRow label="Company" value={formData.company} theme={theme} />
+                          <DetailRow label="Annual Income" value={formData.annualIncome} theme={theme} />
                           <DetailRow label="Work Location" value={formData.workLocation} theme={theme} />
-                          <DetailRow label="Total Work Experience" value={formData.totalEXP} theme={theme} />
+                          <DetailRow label="Work Experience" value={formData.totalEXP} theme={theme} />
                           {((formData.customFields || {}).career || []).filter(f => f.label && f.value).map((f, i) => (
                             <DetailRow key={`cc${i}`} label={f.label} value={f.value} theme={theme} />
                           ))}
@@ -621,6 +651,29 @@ const BiodataPage1 = ({ formData, theme, dividerSymbol }) => {
                         fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
                       }}>
                         {formData.hobbies.split(',').map(h => h.trim()).filter(Boolean).join('  |  ')}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Partner Expectations */}
+                  {formData.partnerExpectations && (
+                    <div style={{ marginTop: '10px' }}>
+                      <p style={{
+                        fontSize: '9.5px',
+                        fontWeight: 700,
+                        letterSpacing: '0.2em',
+                        textTransform: 'uppercase',
+                        color: theme.heading,
+                        marginBottom: '5px',
+                        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+                      }}>Partner Preferences</p>
+                      <p style={{
+                        fontSize: '10.5px',
+                        color: theme.value,
+                        lineHeight: 1.6,
+                        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+                      }}>
+                        {formData.partnerExpectations}
                       </p>
                     </div>
                   )}
@@ -751,9 +804,9 @@ const BiodataPage2 = ({ formData }) => {
 // TEMPLATE 2: ELEGANT — Centered decorative header band
 // ============================================================
 
-const BiodataPage1Elegant = ({ formData, theme, dividerSymbol }) => {
-  const hasPersonal = formData.height || formData.weight || formData.complexion || formData.bloodGroup || formData.religion || formData.caste || formData.motherTongue || formData.gotra || formData.subCaste || formData.placeOfBirth || formData.dateOfBirth || formData.age;
-  const hasCareer = formData.education || formData.college || formData.occupation || formData.company || formData.totalEXP || formData.workLocation;
+const BiodataPage1Elegant = ({ formData, theme, dividerSymbol, headerText }) => {
+  const hasPersonal = formData.height || formData.weight || formData.complexion || formData.bloodGroup || formData.religion || formData.caste || formData.motherTongue || formData.gotra || formData.subCaste || formData.placeOfBirth || formData.dateOfBirth || formData.timeOfBirth || formData.rashi || formData.nakshatra || formData.manglik || formData.age;
+  const hasCareer = formData.education || formData.college || formData.occupation || formData.company || formData.annualIncome || formData.totalEXP || formData.workLocation;
   const hasFamily = formData.fatherName || formData.motherName || formData.brothers || formData.sisters || formData.familyType;
   const hasContact = formData.contactNumber || formData.email || formData.address;
 
@@ -774,17 +827,19 @@ const BiodataPage1Elegant = ({ formData, theme, dividerSymbol }) => {
 
       {/* Header area */}
       <div style={{ textAlign: 'center', padding: '20px 24px 16px', borderBottom: `1px solid ${theme.borderInner}` }}>
-        <p style={{ fontSize: '11px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.08em', marginBottom: '6px' }}>
-          || &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; ||
-        </p>
+        {headerText ? (
+          <p style={{ fontSize: '11px', color: theme.accent, fontFamily: 'Georgia, serif', letterSpacing: '0.08em', marginBottom: '6px' }}>
+            {headerText}
+          </p>
+        ) : null}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', margin: '4px 0' }}>
           <div style={{ width: '40px', height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent})` }} />
           {dividerSymbol && <span style={{ color: theme.accent, fontSize: '14px' }}>{dividerSymbol}</span>}
           <div style={{ width: '40px', height: '1px', background: `linear-gradient(to left, transparent, ${theme.accent})` }} />
         </div>
-        <h1 style={{ fontSize: '28px', fontWeight: 700, color: theme.name, margin: '6px 0 0', fontFamily: 'var(--font-cormorant), Georgia, serif', letterSpacing: '0.03em' }}>
+        <p style={{ fontSize: '28px', fontWeight: 700, color: theme.name, margin: '6px 0 0', fontFamily: 'var(--font-cormorant), Georgia, serif', letterSpacing: '0.03em' }}>
           {formData.fullName || 'Your Full Name'}
-        </h1>
+        </p>
         {formData.aboutMe && (
           <p style={{ fontSize: '10px', color: theme.subtext, marginTop: '8px', lineHeight: 1.7, maxWidth: '400px', margin: '8px auto 0', fontStyle: 'italic' }}>{formData.aboutMe}</p>
         )}
@@ -801,20 +856,24 @@ const BiodataPage1Elegant = ({ formData, theme, dividerSymbol }) => {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 24px' }}>
               <div>
                 <ElegantRow label="Date of Birth" value={formData.dateOfBirth} />
+                <ElegantRow label="Time of Birth" value={formData.timeOfBirth} />
                 <ElegantRow label="Place of Birth" value={formData.placeOfBirth} />
                 <ElegantRow label="Age" value={formData.age ? `${formData.age} years` : ''} />
                 <ElegantRow label="Gender" value={formData.gender} />
                 <ElegantRow label="Height" value={formData.height} />
                 <ElegantRow label="Weight" value={formData.weight ? `${formData.weight} kg` : ''} />
                 <ElegantRow label="Complexion" value={formData.complexion} />
+                <ElegantRow label="Blood Group" value={formData.bloodGroup} />
               </div>
               <div>
-                <ElegantRow label="Blood Group" value={formData.bloodGroup} />
                 <ElegantRow label="Marital Status" value={formData.maritalStatus} />
                 <ElegantRow label="Religion" value={formData.religion} />
                 <ElegantRow label="Caste" value={formData.caste} />
                 <ElegantRow label="Sub-Caste" value={formData.subCaste} />
                 <ElegantRow label="Gotra" value={formData.gotra} />
+                <ElegantRow label="Rashi" value={formData.rashi} />
+                <ElegantRow label="Nakshatra" value={formData.nakshatra} />
+                <ElegantRow label="Manglik" value={formData.manglik} />
                 <ElegantRow label="Mother Tongue" value={formData.motherTongue} />
               </div>
             </div>
@@ -842,6 +901,7 @@ const BiodataPage1Elegant = ({ formData, theme, dividerSymbol }) => {
                 <ElegantRow label="Education" value={formData.education} />
                 <ElegantRow label="College" value={formData.college} />
                 <ElegantRow label="Occupation" value={formData.occupation} />
+                <ElegantRow label="Annual Income" value={formData.annualIncome} />
               </div>
               <div>
                 <ElegantRow label="Company" value={formData.company} />
@@ -915,6 +975,13 @@ const BiodataPage1Elegant = ({ formData, theme, dividerSymbol }) => {
             <p style={{ fontSize: '10px', color: theme.value, marginTop: '4px' }}>{formData.hobbies.split(',').map(h => h.trim()).filter(Boolean).join('  ·  ')}</p>
           </div>
         )}
+
+        {formData.partnerExpectations && (
+          <div style={{ textAlign: 'center', marginTop: '4px' }}>
+            <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: theme.heading }}>Partner Preferences</span>
+            <p style={{ fontSize: '10px', color: theme.value, marginTop: '4px', lineHeight: 1.5 }}>{formData.partnerExpectations}</p>
+          </div>
+        )}
       </div>
 
       {/* Bottom band */}
@@ -941,7 +1008,7 @@ const TEMPLATE_COMPONENTS = {
 // MAIN PAGE COMPONENT
 // ============================================================
 
-export default function BiodataApp() {
+export default function BiodataApp({ children }) {
   const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
   const [activeTab, setActiveTab] = useState('personal');
   const [showMobilePreview, setShowMobilePreview] = useState(false);
@@ -950,14 +1017,16 @@ export default function BiodataApp() {
   const [selectedTheme, setSelectedTheme] = useState('classic');
   const [selectedIcon, setSelectedIcon] = useState('flower');
   const [selectedTemplate, setSelectedTemplate] = useState('classic');
+  const [selectedHeader, setSelectedHeader] = useState('ganesh');
   const fileInputRef = useRef(null);
   const previewScrollRef = useRef(null);
 
-  const currentTheme = BIODATA_THEMES[selectedTheme];
+  const currentTheme = BIODATA_THEMES[selectedTheme] || BIODATA_THEMES.classic;
   const currentDividerSymbol = DIVIDER_ICONS.find(i => i.id === selectedIcon)?.symbol || '';
+  const currentHeaderText = HEADER_INVOCATIONS.find(h => h.id === selectedHeader)?.text ?? '|| श्री गणेशाय नमः ||';
   const TemplateComponent = TEMPLATE_COMPONENTS[selectedTemplate] || BiodataPage1;
 
-  // Load from localStorage on mount
+  // Load from localStorage and optional URL query params on mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem('biodataFormData_v2');
@@ -967,6 +1036,24 @@ export default function BiodataApp() {
       }
     } catch (e) {
       console.error('Failed to load saved data:', e);
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const themeParam = params.get('theme');
+      const templateParam = params.get('template');
+      const headerParam = params.get('header');
+      if (themeParam && BIODATA_THEMES[themeParam]) {
+        setSelectedTheme(themeParam);
+      }
+      if (templateParam && TEMPLATE_COMPONENTS[templateParam]) {
+        setSelectedTemplate(templateParam);
+      }
+      if (headerParam && HEADER_INVOCATIONS.some(h => h.id === headerParam)) {
+        setSelectedHeader(headerParam);
+      }
+    } catch (e) {
+      // Ignore query param parsing issues
     }
   }, []);
 
@@ -1143,8 +1230,8 @@ export default function BiodataApp() {
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
               <FileText size={18} className="text-white" />
             </div>
@@ -1152,7 +1239,21 @@ export default function BiodataApp() {
               <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
               <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Creator</p>
             </div>
-          </div>
+          </Link>
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-5 text-sm font-medium text-gray-600">
+            <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 transition-colors">
+              How to Create
+            </Link>
+            <Link href="/marriage-biodata-samples" className="hover:text-purple-700 transition-colors">
+              Samples
+            </Link>
+            <Link href="/biodata-kaise-banaye" className="hover:text-purple-700 transition-colors">
+              Hindi Guide
+            </Link>
+            <Link href="/marriage-biodata-format" className="hover:text-purple-700 transition-colors">
+              Formats
+            </Link>
+          </nav>
           <div className="flex items-center gap-2">
             {autoSaved && (
               <span className="text-xs text-green-600 flex items-center gap-1 animate-fade-in">
@@ -1192,8 +1293,19 @@ export default function BiodataApp() {
       </div>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-6">
-        <div className="flex gap-6 items-start">
+      <main>
+        <div className="max-w-7xl mx-auto px-4 pt-5 pb-8">
+          {/* Visible SEO Hero Heading */}
+          <div className="text-center mb-5 max-w-3xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text">
+              Free Shaadi Biodata Maker Online — Create &amp; Download PDF
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
+              Make a clean, modern Indian marriage biodata in 2 minutes. No signup, no watermark, 100% private — your details stay in your browser.
+            </p>
+          </div>
+
+          <div className="flex gap-6 items-start">
           {/* Form Panel */}
           <div className={`w-full lg:w-[420px] xl:w-[460px] shrink-0 ${showMobilePreview ? 'hidden lg:block' : ''}`}>
             <div className="bg-white rounded-xl shadow-sm border overflow-hidden border-border/60">
@@ -1223,12 +1335,13 @@ export default function BiodataApp() {
                   {/* Personal Tab */}
                   <TabsContent value="personal" className="mt-0 space-y-4">
                     <FormField label="Full Name" field="fullName" placeholder="Enter your full name" value={formData.fullName} onChange={updateField} />
-                    <div>
-                      <FormField label="Place of Birth" field="placeOfBirth" placeholder="New Delhi" value={formData.placeOfBirth} onChange={updateField} />
+                    <div className="grid grid-cols-2 gap-3">
+                      <FormField label="Date of Birth" field="dateOfBirth" placeholder="DD/MM/YYYY" value={formData.dateOfBirth} onChange={updateField} />
+                      <FormField label="Time of Birth" field="timeOfBirth" placeholder="e.g., 10:30 AM" value={formData.timeOfBirth} onChange={updateField} />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
+                      <FormField label="Place of Birth" field="placeOfBirth" placeholder="New Delhi" value={formData.placeOfBirth} onChange={updateField} />
                       <FormSelectField label="Gender" field="gender" options={GENDER_OPTIONS} placeholder="Select" value={formData.gender} onChange={updateField} />
-                      <FormField label="Date of Birth" field="dateOfBirth" placeholder="DD/MM/YYYY" value={formData.dateOfBirth} onChange={updateField} />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <FormField label="Age" field="age" placeholder="e.g., 26" value={formData.age} onChange={updateField} />
@@ -1252,6 +1365,11 @@ export default function BiodataApp() {
                       <FormField label="Gotra" field="gotra" placeholder="Optional" value={formData.gotra} onChange={updateField} />
                       <FormField label="Mother Tongue" field="motherTongue" placeholder="e.g., Hindi" value={formData.motherTongue} onChange={updateField} />
                     </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <FormSelectField label="Rashi (Optional)" field="rashi" options={RASHI_OPTIONS} placeholder="Select" value={formData.rashi} onChange={updateField} />
+                      <FormField label="Nakshatra (Optional)" field="nakshatra" placeholder="e.g., Rohini" value={formData.nakshatra} onChange={updateField} />
+                    </div>
+                    <FormSelectField label="Manglik (Optional)" field="manglik" options={MANGLIK_OPTIONS} placeholder="Select" value={formData.manglik} onChange={updateField} />
                     <CustomFieldsEditor
                       section="personal"
                       fields={(formData.customFields || {}).personal || []}
@@ -1271,8 +1389,11 @@ export default function BiodataApp() {
                     <FormField label="College / University" field="college" placeholder="e.g., IIT Delhi" value={formData.college} onChange={updateField} />
                     <FormField label="Occupation" field="occupation" placeholder="e.g., Software Engineer" value={formData.occupation} onChange={updateField} />
                     <FormField label="Company / Organization" field="company" placeholder="e.g., Google India" value={formData.company} onChange={updateField} />
+                    <div className="grid grid-cols-2 gap-3">
+                      <FormField label="Annual Income (Optional)" field="annualIncome" placeholder="e.g., ₹15-18 LPA" value={formData.annualIncome} onChange={updateField} />
+                      <FormField label="Work Experience" field="totalEXP" placeholder="e.g., 4 years" value={formData.totalEXP} onChange={updateField} />
+                    </div>
                     <FormField label="Work Location" field="workLocation" placeholder="e.g., Bengaluru" value={formData.workLocation} onChange={updateField} />
-                    <FormField label="Work Work Experience" field="totalEXP" placeholder="e.g., 4" value={formData.totalEXP} onChange={updateField} />
                     <Separator className="bg-purple-100" />
                     <FormField label="Interests / Hobbies" field="hobbies" placeholder="e.g., Reading, Traveling, Photography (comma separated)" value={formData.hobbies} onChange={updateField} />
                   </TabsContent>
@@ -1312,8 +1433,16 @@ export default function BiodataApp() {
                       label="About Me"
                       field="aboutMe"
                       placeholder="Write a brief description about yourself, your values, and what makes you unique..."
-                      rows={4}
+                      rows={3}
                       value={formData.aboutMe}
+                      onChange={updateField}
+                    />
+                    <FormTextareaField
+                      label="Partner Preferences (Optional)"
+                      field="partnerExpectations"
+                      placeholder="e.g., Looking for an understanding, well-educated partner with strong family values..."
+                      rows={2}
+                      value={formData.partnerExpectations}
                       onChange={updateField}
                     />
                     <Separator className="bg-purple-100" />
@@ -1323,7 +1452,7 @@ export default function BiodataApp() {
                     <FormTextareaField
                       label="Address"
                       field="address"
-                      placeholder="Your residential address..."
+                      placeholder="Your city & area (e.g., Indiranagar, Bengaluru)"
                       rows={2}
                       value={formData.address}
                       onChange={updateField}
@@ -1454,6 +1583,22 @@ export default function BiodataApp() {
                 </div>
               </div>
 
+              {/* Header Invocation Selector */}
+              <div className="mb-3 flex flex-col items-center gap-1.5">
+                <span className="text-xs font-medium text-muted-foreground">Header Blessing</span>
+                <div className="flex flex-wrap justify-center gap-1.5">
+                  {HEADER_INVOCATIONS.map((h) => (
+                    <button
+                      key={h.id}
+                      onClick={() => setSelectedHeader(h.id)}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${selectedHeader === h.id ? 'bg-purple-600 text-white shadow-sm' : 'bg-white border border-gray-200 text-gray-600 hover:border-purple-300 hover:text-purple-700'}`}
+                    >
+                      {h.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Icon Selector */}
               <div className="mb-3 flex flex-col items-center gap-1.5">
                 <span className="text-xs font-medium text-muted-foreground">Divider Icon</span>
@@ -1480,7 +1625,7 @@ export default function BiodataApp() {
                   <div>
                     <p className="text-[10px] text-muted-foreground mb-1 font-medium">Page 1 — Information</p>
                     <ScaledPreview>
-                      <TemplateComponent formData={formData} theme={currentTheme} dividerSymbol={currentDividerSymbol} />
+                      <TemplateComponent formData={formData} theme={currentTheme} dividerSymbol={currentDividerSymbol} headerText={currentHeaderText} />
                     </ScaledPreview>
                   </div>
 
@@ -1519,12 +1664,33 @@ export default function BiodataApp() {
               )}
             </div>
           </div>
+          </div>
         </div>
+
+        {/* Server-rendered informational SEO content inside main, before footer */}
+        {children}
       </main>
 
       {/* Footer */}
-      <footer className="border-t mt-8 py-6 px-4 bg-white/60">
-        <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
+      <footer className="border-t py-8 px-4 bg-white/80">
+        <div className="max-w-5xl mx-auto flex flex-col items-center gap-4">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+            <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 hover:underline">
+              How to Create Marriage Biodata
+            </Link>
+            <Link href="/biodata-kaise-banaye" className="hover:text-purple-700 hover:underline">
+              Biodata Kaise Banaye (Hindi)
+            </Link>
+            <Link href="/marriage-biodata-samples" className="hover:text-purple-700 hover:underline">
+              Biodata Samples
+            </Link>
+            <Link href="/marriage-biodata-format" className="hover:text-purple-700 hover:underline">
+              Biodata Formats
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-purple-700 hover:underline">
+              Privacy Policy
+            </Link>
+          </div>
           <a
             href="https://forms.gle/FqdEvsViAW3dT5nT6"
             target="_blank"
@@ -1532,12 +1698,10 @@ export default function BiodataApp() {
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-purple-700 bg-purple-50 border border-purple-200 rounded-full hover:bg-purple-100 transition-colors"
           >
             <Edit3 size={14} />
-            Feedback & Issue Report
+            Feedback &amp; Issue Report
           </a>
           <p className="text-xs text-muted-foreground text-center">
             Made with &#10084; | FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Shaadi Biodata Maker Online
-            {' · '}
-            <a href="/privacy-policy" className="hover:underline">Privacy Policy</a>
           </p>
         </div>
       </footer>

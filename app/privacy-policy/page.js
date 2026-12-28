@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <article className="prose prose-gray max-w-none">
           <h1 className="text-3xl font-bold font-playfair mb-2 gradient-text">Privacy Policy</h1>
-          <p className="text-sm text-muted-foreground mb-8">Last updated: May 24, 2025</p>
+          <p className="text-sm text-muted-foreground mb-8">Last updated: December 28, 2026</p>
 
           <div className="space-y-8 text-muted-foreground leading-relaxed">
             <section>

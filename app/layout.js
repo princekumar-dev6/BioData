@@ -17,18 +17,15 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata = {
   title: {
-    default: 'Free Shaadi Biodata Maker Online | Create & Download PDF Biodata',
+    default: 'Free Shaadi Biodata Maker Online | Create Marriage Biodata PDF Free',
     template: '%s | FreeShaadiBiodata',
   },
-  description: 'Create beautiful bio data for marriage in minutes. Free online shaadi biodata maker with modern templates, photo upload, and instant PDF download. Best biodata maker for Hindu, Marathi, Hindi marriage. No signup required.',
-  keywords: 'free shaadi biodata, free biodata maker, marriage biodata maker, biodata for marriage, shaadi biodata maker, online biodata maker, marriage biodata format, shaadi biodata, matrimonial biodata, biodata maker online free, free marriage biodata maker pdf, Hindu marriage biodata format, simple biodata format, modern biodata design for marriage, biodata for boy, biodata for girl, Indian marriage biodata template, biodata download pdf free, shaadi biodata format, marriage biodata pdf download, free biodata creator, biodata banane wala app',
+  description: 'Create a beautiful marriage biodata online for free in 2 minutes. Modern Indian shaadi biodata templates with horoscope fields, photo upload, live preview, and instant watermark-free PDF download. No signup required.',
+  keywords: 'free shaadi biodata, how to create free bio data, free biodata maker, marriage biodata maker, biodata for marriage, online biodata maker free, marriage biodata format pdf, Hindu marriage biodata format, simple biodata format, modern biodata design for marriage, biodata for boy, biodata for girl, shaadi biodata kaise banaye',
   metadataBase: new URL('https://www.freeshaadibiodata.in'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
-    title: 'Free Shaadi Biodata Maker Online | Create & Download PDF Biodata',
-    description: 'Create stunning matrimonial biodata for marriage in minutes. Modern templates with photo upload and instant PDF download. No signup required.',
+    title: 'Free Shaadi Biodata Maker Online | Create Marriage Biodata PDF Free',
+    description: 'Create stunning matrimonial biodata for marriage in minutes. Modern templates with horoscope fields, photo upload, and instant PDF download. No signup required.',
     type: 'website',
     locale: 'en_IN',
     url: '/',
@@ -45,7 +42,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Shaadi Biodata Maker Online | PDF Download',
+    title: 'Free Shaadi Biodata Maker Online | Free PDF Download',
     description: 'Create beautiful shaadi biodata in minutes. Free online maker with modern templates and instant PDF download.',
     images: ['https://www.freeshaadibiodata.in/og-image.jpg'],
   },
@@ -63,67 +60,12 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = {
+  const websiteJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'WebSite',
     name: 'FreeShaadiBiodata',
-    description: 'Free online shaadi biodata maker. Create beautiful bio data for marriage with modern templates, photo upload, and instant PDF download.',
+    alternateName: 'Free Shaadi Biodata Maker',
     url: 'https://www.freeshaadibiodata.in',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'INR',
-    },
-
-  };
-
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Is FreeShaadiBiodata really free?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, FreeShaadiBiodata is 100% free. No hidden charges, no watermarks on your PDF, and no signup or registration required. Create unlimited biodata downloads.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I download my biodata as PDF?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, you can download your completed biodata as a high-quality PDF file instantly. The PDF includes your information page and photo gallery page.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Is my personal data safe?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Absolutely. Your data never leaves your browser. We do not store any personal information on servers. Everything is processed locally on your device.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What details can I include in my marriage biodata?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'You can include personal details (name, age, height, complexion, religion, caste, gotra), education & career information, family details (parents, siblings), contact information, about me section, hobbies, and up to 4 photos.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Does it work for all communities?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, our biodata format works for all communities. It includes fields for religion, caste, sub-caste, gotra, and mother tongue.',
-        },
-      },
-    ],
   };
 
   return (
@@ -149,11 +91,7 @@ export default function RootLayout({ children }) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className={`${jakarta.className} min-h-screen`}>

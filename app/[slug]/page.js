@@ -3,102 +3,452 @@ import { notFound } from 'next/navigation';
 
 const SEO_PAGES = {
   'marriage-biodata-format': {
-    h1: 'Marriage Biodata Format',
-    title: 'Marriage Biodata Format 2026 | Free Download PDF & Word',
-    description: 'Get the best marriage biodata format with modern design. Create your matrimonial biodata online for free with photo, personal details, family info and download as PDF instantly.',
-    keywords: 'marriage biodata format, biodata format for marriage, marriage biodata format pdf, marriage biodata format word, matrimonial biodata format',
-    content: `Looking for the perfect marriage biodata format? FreeShaadiBiodata offers a professionally designed biodata format that includes all essential sections — personal details, education & career, family information, contact details, and photo gallery. Our format is accepted across all matrimonial platforms and is perfect for sharing with family and matchmakers.`,
-    features: [
-      'Clean, modern design accepted everywhere',
-      'Includes personal, career, family & contact sections',
-      'Photo gallery page with up to 4 photos',
-      'Instant PDF download — no watermark',
-      'Works on mobile and desktop',
+    h1: 'Marriage Biodata Format (Free PDF Maker)',
+    title: 'Marriage Biodata Format 2026 (Free PDF Sample)',
+    description:
+      'Explore the standard Indian marriage biodata format with filled examples, section checklist, and free online PDF maker. Create and download a clean A4 biodata PDF in 2 minutes — no signup or watermark.',
+    keywords:
+      'marriage biodata format, biodata format for marriage, marriage biodata format pdf, indian matrimonial biodata format, free shaadi biodata format',
+    ctaHref: '/?template=classic&theme=classic',
+    ctaLabel: 'Create Using Standard Format →',
+    intro:
+      'A well-structured Indian marriage biodata format presents your personal, horoscope, education, career, and family details clearly on a single A4 page (with an optional photo gallery page). Below is the complete section-by-section format accepted across families, matchmakers, WhatsApp groups, and portals like Shaadi.com and Jeevansathi.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'Rohan Sharma',
+      subtitle: 'Software Engineer · Bengaluru',
+      accent: '#6B2D3A',
+      bg: '#FDFBF7',
+      border: '#C9A96E',
+      rows: [
+        ['Date & Time of Birth', '14 Aug 1997, 07:45 AM'],
+        ['Height / Marital Status', '5\'10" · Never Married'],
+        ['Religion / Caste / Gotra', 'Hindu · Brahmin · Bharadwaj'],
+        ['Education', 'B.Tech (Computer Science), NIT Jaipur'],
+        ['Occupation & Income', 'Senior Software Engineer, Bengaluru · ₹22 LPA'],
+        ['Family', 'Father: Retd. Bank Manager · Mother: Homemaker · 1 Younger Sister (Unmarried)'],
+        ['Contact', '+91 98XXX XXXXX (Father) · Jaipur / Bengaluru'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Personal & Birth Details',
+        detail: 'Include Full Name, Date of Birth, Time & Place of Birth (if horoscope matching applies), Height, Marital Status, Mother Tongue, and Religion/Caste.',
+      },
+      {
+        heading: 'Education & Career Summary',
+        detail: 'List your highest degree, college/university, current role, organization or family business, work city, and optionally an honest salary range.',
+      },
+      {
+        heading: 'Family Background',
+        detail: 'Families read this carefully: mention parents\' names and occupations, siblings (with married/unmarried status), family type, and native city.',
+      },
+      {
+        heading: 'Contact & Recent Photos',
+        detail: 'Share a parent or personal phone number and city/area (avoid full street address or PIN code for privacy). Attach 1–4 recent, well-lit solo photos.',
+      },
+    ],
+    tips: [
+      'Keep information concise so everything fits cleanly on Page 1, with photos on Page 2.',
+      'Export as PDF instead of Word/DOCX so fonts, borders, and alignment never break on WhatsApp or iPhones.',
+      'Proofread spellings of names, degrees, and phone numbers before sharing with relatives.',
+      'Avoid vague hobbies like "music, movies" — write specific interests such as "badminton, trekking, classical music".',
+    ],
+    faqs: [
+      {
+        q: 'How many pages should a standard marriage biodata format be?',
+        a: 'One A4 page for your personal, career, family, and contact details is ideal. If you want to include 2 to 4 full-size photographs, a dedicated second photo gallery page keeps the layout clean and easy to read on phones.',
+      },
+      {
+        q: 'Why is PDF better than a Word file for marriage biodata?',
+        a: 'Word (.docx) files often lose custom fonts, borders, and alignment when opened on Android or iPhone via WhatsApp. A PDF preserves the exact design across every phone, laptop, and A4 color printer.',
+      },
+      {
+        q: 'Can I leave out fields like income, complexion, or gotra?',
+        a: 'Yes. In FreeShaadiBiodata, every single field is optional — any field you leave blank is automatically hidden from the final PDF.',
+      },
     ],
   },
+
   'hindu-biodata-format': {
     h1: 'Hindu Marriage Biodata Format',
-    title: 'Hindu Marriage Biodata Format | Free Online Biodata Maker',
-    description: 'Create Hindu marriage biodata with traditional design including Gotra, Caste, Religion details. Free online maker with Ganesh ji header and instant PDF download.',
-    keywords: 'Hindu marriage biodata format, Hindu biodata for marriage, Hindu matrimonial biodata, biodata format for Hindu marriage, shaadi biodata Hindu',
-    content: `Create a beautiful Hindu marriage biodata with our traditional yet modern format. Our biodata template includes all fields important for Hindu matrimonial profiles — Religion, Caste, Sub-Caste, Gotra, Mother Tongue, and more. The elegant design features a traditional "Shri Ganeshay Namah" header with ornamental borders.`,
-    features: [
-      'Traditional "|| श्री गणेशाय नमः ||" header',
-      'Fields for Gotra, Caste, Sub-Caste, Religion',
-      'Elegant gold & maroon color scheme',
-      'Personal, Career, and Family details sections',
-      'Free PDF download with no signup',
+    title: 'Hindu Marriage Biodata Format (Gotra & Rashi PDF)',
+    description:
+      'Create a traditional Hindu marriage biodata PDF with Shri Ganeshay Namah or Om header, Gotra, Rashi, Nakshatra, Manglik, and family details. 100% free online maker with instant download.',
+    keywords:
+      'Hindu marriage biodata format, Hindu biodata for marriage, vivah biodata format, Hindu matrimonial biodata pdf, biodata with gotra rashi manglik',
+    ctaHref: '/?template=classic&theme=classic&header=ganesh',
+    ctaLabel: 'Create Hindu Biodata PDF →',
+    intro:
+      'A Hindu marriage biodata (Vivah Parichay Patra) typically combines traditional auspicious elements — such as a "|| श्री गणेशाय नमः ||" or "|| ॐ ||" header and Kundli matching fields — with modern education and career details. Our free maker includes dedicated fields for Date/Time/Place of Birth, Gotra, Rashi, Nakshatra, and Manglik status.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'Ananya Verma',
+      subtitle: 'Product Designer · Pune',
+      accent: '#9A3412',
+      bg: '#FFFBF5',
+      border: '#D97706',
+      rows: [
+        ['Date, Time & Place of Birth', '22 Nov 1998 · 04:15 PM · Lucknow, UP'],
+        ['Rashi / Nakshatra / Manglik', 'Dhanu (Sagittarius) · Moola · Non-Manglik'],
+        ['Caste / Gotra / Mother Tongue', 'Hindu · Kayastha · Kashyap · Hindi'],
+        ['Height / Complexion', '5\'4" · Fair'],
+        ['Education & Career', 'B.Des (NIFT) · Senior Product Designer, Pune'],
+        ['Family Details', 'Father: Chief Engineer (Govt.) · Mother: School Principal · 1 Elder Brother (Married)'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Auspicious Header Invocation',
+        detail: 'Start with "|| श्री गणेशाय नमः ||" or "|| ॐ ||" at the top center. You can switch headers with one click in our preview panel.',
+      },
+      {
+        heading: 'Kundli & Horoscope Fields',
+        detail: 'For families who match Janam Kundli, exact Time of Birth, Place of Birth, Gotra, Rashi, Nakshatra, and Manglik status (Yes / No / Anshik) are essential.',
+      },
+      {
+        heading: 'Community & Family Lineage',
+        detail: 'Include Caste, Sub-Caste, Mother Tongue, native place (via custom fields if desired), and parents\' occupations.',
+      },
+      {
+        heading: 'Education, Career & Lifestyle',
+        detail: 'Clearly highlight academic qualifications, current city, profession, dietary preference (using a custom field like "Diet: Vegetarian"), and hobbies.',
+      },
+    ],
+    tips: [
+      'Double-check Time of Birth (AM vs PM) and exact city of birth — pandits need both for accurate Kundli milan.',
+      'If your family does not follow Manglik or Gotra matching, simply leave those fields empty and they will not appear.',
+      'Use Classic Gold or Sunset Warm color themes for a traditional Hindu matrimonial feel.',
+      'You can also add custom fields like "Maternal Uncle (Mama)", "Native Place", or "Kuldevi" in the Family tab.',
+    ],
+    faqs: [
+      {
+        q: 'Does this Hindu biodata maker include Gotra, Rashi, Nakshatra, and Manglik fields?',
+        a: 'Yes. All four horoscope fields plus Date, Time, and Place of Birth are built right into the Personal tab, and you can also add extra custom fields like Nadi, Gan, or Kuldevi.',
+      },
+      {
+        q: 'Can I choose between Shri Ganeshay Namah and Om at the top?',
+        a: 'Yes. Use the Header Blessing selector above the live preview to pick Shri Ganeshay Namah, Om, or hide the header completely.',
+      },
+      {
+        q: 'Is my Kundli and birth information stored on your server?',
+        a: 'No. Everything stays strictly inside your own browser and is never uploaded to any database.',
+      },
     ],
   },
+
   'biodata-for-boy': {
-    h1: 'Marriage Biodata for Boy',
-    title: 'Biodata for Boy | Marriage Biodata Format for Groom PDF',
-    description: 'Create impressive marriage biodata for boy/groom. Professional biodata format highlighting education, career, family background. Free PDF download with modern design.',
-    keywords: 'biodata for boy, marriage biodata for boy, groom biodata format, boy biodata for marriage pdf, marriage biodata format for boy',
-    content: `Make a strong first impression with a professionally designed marriage biodata for boy. Our format helps showcase your education, career achievements, family values, and personality in an organized and elegant layout. Perfect for sharing with prospective families through matrimonial channels.`,
-    features: [
-      'Professional layout highlighting career & education',
-      'Sections for work experience and company details',
-      'Family background with father/mother occupation',
-      'Upload up to 4 photos for photo page',
-      'Modern design that stands out',
+    h1: 'Marriage Biodata for Boy (Groom Format)',
+    title: 'Marriage Biodata for Boy (Free Groom PDF Format)',
+    description:
+      'Create an impressive marriage biodata for boy/groom highlighting career, education, income, family background, and photos. View a realistic groom sample and download a free PDF instantly.',
+    keywords:
+      'biodata for boy, marriage biodata for boy, groom biodata format, boy biodata for marriage pdf, ladke ka biodata format',
+    ctaHref: '/?template=classic&theme=royal',
+    ctaLabel: 'Create Groom Biodata Free →',
+    intro:
+      'A strong marriage biodata for a boy (groom) builds trust quickly by presenting education, career stability, family values, and personality in a clean, uncluttered format. Prospective bride families usually look closely at occupation, work city, parents\' background, and recent formal photographs.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'Siddharth Mehta',
+      subtitle: 'Chartered Accountant · Mumbai',
+      accent: '#1E3A5F',
+      bg: '#F8FAFC',
+      border: '#1E3A5F',
+      rows: [
+        ['DOB / Age / Height', '05 Mar 1996 · 30 yrs · 5\'11"'],
+        ['Religion / Community', 'Jain (Shwetambar) · Gujarati'],
+        ['Qualification', 'Chartered Accountant (ICAI), B.Com (NM College)'],
+        ['Profession & Income', 'Manager, Big 4 Advisory, Mumbai · ₹24 LPA'],
+        ['Family', 'Father: Textile Business · Mother: Homemaker · 1 Elder Sister (Married, settled in Pune)'],
+        ['About & Preferences', 'Family-oriented, enjoys marathon running & travel. Seeking a warm, educated partner.'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Career & Financial Clarity',
+        detail: 'Clearly mention your degree, college, job title, company (or family business details), work location, and an honest annual income range if comfortable.',
+      },
+      {
+        heading: 'Family & Residence Details',
+        detail: 'Include father\'s and mother\'s occupations, married/unmarried status of siblings, joint/nuclear family structure, and optionally home ownership or native city via custom fields.',
+      },
+      {
+        heading: 'Warm About Me & Partner Preferences',
+        detail: 'Two or three honest sentences about your lifestyle, values, and what you appreciate in a life partner make your profile far more memorable than a list of numbers.',
+      },
+      {
+        heading: 'Best Photos for a Groom Biodata',
+        detail: 'Upload 2–3 recent solo photos: one clean smart-casual or formal portrait, one traditional kurta/ethnic wear photo, and optionally one natural outdoor smile. Avoid sunglasses or group photos.',
+      },
+    ],
+    tips: [
+      'Royal Navy and Classic Gold themes look crisp and professional for groom profiles.',
+      'Be honest about height, age, and salary range — accuracy prevents awkwardness later.',
+      'Include a parent\'s contact number alongside or instead of your personal number if parents handle initial calls.',
+      'Use the Custom Fields option in the Family tab to add Native Place or Maternal Family details if expected in your community.',
+    ],
+    faqs: [
+      {
+        q: 'Should a boy\'s marriage biodata include annual salary or package?',
+        a: 'It is completely optional, though many Indian families find a realistic range (for example, "₹15–18 LPA" or "Well-settled business") helpful during initial shortlisting.',
+      },
+      {
+        q: 'What template works best for a groom biodata?',
+        a: 'Our Classic layout with the Royal Navy or Classic Gold theme gives a balanced, dignified two-column look that highlights Career right next to Personal Details.',
+      },
+      {
+        q: 'How many photos should a groom attach?',
+        a: 'Two to three clear, recent solo photographs (one formal, one ethnic/casual) work best. Our maker places them cleanly on Page 2 so Page 1 stays neat.',
+      },
     ],
   },
+
   'biodata-for-girl': {
-    h1: 'Marriage Biodata for Girl',
-    title: 'Biodata for Girl | Marriage Biodata Format for Bride PDF',
-    description: 'Create elegant marriage biodata for girl/bride. Beautiful biodata format with personal details, education, family info and photos. Free instant PDF download.',
-    keywords: 'biodata for girl, marriage biodata for girl, bride biodata format, girl biodata for marriage pdf, marriage biodata format for girl',
-    content: `Create an elegant and beautiful marriage biodata for girl that reflects your personality and achievements. Our carefully designed template presents personal details, educational background, career, and family information in a graceful format that leaves a lasting impression on prospective families.`,
-    features: [
-      'Elegant design with traditional touch',
-      'Highlight education and career achievements',
-      'Personal interests and hobbies section',
-      'Beautiful photo gallery page',
-      'Instant PDF — share digitally or print',
+    h1: 'Marriage Biodata for Girl (Bride Format)',
+    title: 'Marriage Biodata for Girl (Free Bride PDF Format)',
+    description:
+      'Create a graceful marriage biodata for girl/bride online for free. Includes bride biodata sample, privacy tips for phone & photos, Rose & Elegant themes, and instant PDF download.',
+    keywords:
+      'biodata for girl, marriage biodata for girl, bride biodata format, girl biodata for marriage pdf, ladki ka biodata format',
+    ctaHref: '/?template=elegant&theme=rose',
+    ctaLabel: 'Create Bride Biodata Free →',
+    intro:
+      'A thoughtful marriage biodata for a girl (bride) highlights her education, career or personal aspirations, warmth, hobbies, and family background with elegance and privacy. Because biodata PDFs are frequently forwarded on WhatsApp, keeping personal details clear yet privacy-conscious is especially important.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'Priya Nair',
+      subtitle: 'Pediatric Dentist (MDS) · Kochi / Bengaluru',
+      accent: '#831843',
+      bg: '#FFF9FB',
+      border: '#E8A0BF',
+      rows: [
+        ['DOB / Age / Height', '19 Jan 1999 · 27 yrs · 5\'5"'],
+        ['Religion / Mother Tongue', 'Hindu · Nair · Malayalam'],
+        ['Education', 'MDS (Pediatric Dentistry), Manipal University'],
+        ['Career', 'Consultant Dentist, Bengaluru'],
+        ['Interests', 'Bharatanatyam, Baking, Reading, Nature Travel'],
+        ['Family', 'Father: Retd. Naval Officer · Mother: Professor · 1 Younger Brother (B.Tech)'],
+        ['Contact', '+91 94XXX XXXXX (Parents) · Kochi, Kerala'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Education, Skills & Career',
+        detail: 'Highlight degrees, college/university, and current profession or creative pursuits. Even if taking a career break or preferring homemaking, mention academic qualifications and skills proudly.',
+      },
+      {
+        heading: 'Personality, Hobbies & Values',
+        detail: 'A short About Me note and specific hobbies (music, dance, cooking, fitness, reading, travel) help prospective families understand your personality beyond basic stats.',
+      },
+      {
+        heading: 'Privacy-Safe Contact Info',
+        detail: 'List a parent\'s mobile number and your city/locality rather than your full house address or personal phone number when first circulating the PDF.',
+      },
+      {
+        heading: 'Graceful Photo Selection',
+        detail: 'Choose 1–3 natural, well-lit photos in traditional attire (saree/suit) and smart casuals. Remember: our tool processes photos strictly inside your browser — nothing is uploaded to any server.',
+      },
+    ],
+    tips: [
+      'Try the Elegant template with Rose Elegance, Emerald Charm, or Classic Gold for a refined bride biodata.',
+      'Fields like Weight or Complexion are completely optional — leave them blank if you prefer not to list them.',
+      'Your photos never leave your device, making FreeShaadiBiodata far safer than online apps that store uploaded pictures on cloud servers.',
+    ],
+    faqs: [
+      {
+        q: 'Are photos uploaded for a girl\'s biodata stored anywhere online?',
+        a: 'No. FreeShaadiBiodata runs 100% client-side in your browser. Your photos and family phone numbers are never transmitted to or stored on any server.',
+      },
+      {
+        q: 'Can I skip complexion or weight fields on a bride biodata?',
+        a: 'Yes. Every field is optional — if you leave complexion, weight, or income blank, those rows are automatically omitted from the PDF.',
+      },
+      {
+        q: 'Which template is most popular for a marriage biodata for girl?',
+        a: 'The Elegant template paired with the Rose Elegance or Classic Gold color theme is the most popular choice for bride profiles.',
+      },
     ],
   },
+
   'simple-biodata-format': {
     h1: 'Simple Biodata Format for Marriage',
-    title: 'Simple Biodata Format for Marriage | Clean & Easy PDF Download',
-    description: 'Get a simple and clean biodata format for marriage. Easy to fill, professionally designed with all essential details. Create and download PDF in minutes for free.',
-    keywords: 'simple biodata format, simple biodata format for marriage, simple marriage biodata, easy biodata maker, clean biodata format pdf',
-    content: `Not everyone wants a flashy biodata. Our simple biodata format for marriage is clean, easy to read, and focuses on what matters — your details presented clearly and professionally. Just fill in your information, preview in real-time, and download a beautifully formatted PDF in minutes.`,
-    features: [
-      'Clean, clutter-free layout',
-      'Only fill what you want — optional fields',
-      'Real-time preview as you type',
-      'Professional typography and spacing',
-      'Download as PDF in one click',
+    title: 'Simple Biodata Format for Marriage (Free PDF)',
+    description:
+      'Prefer a neat, clutter-free marriage biodata? Create a simple biodata format for marriage with clean typography, balanced white space, and instant watermark-free PDF download.',
+    keywords:
+      'simple biodata format, simple biodata format for marriage, minimal marriage biodata, clean biodata format pdf, easy biodata maker free',
+    ctaHref: '/?template=classic&theme=midnight&header=none',
+    ctaLabel: 'Create Simple Biodata →',
+    intro:
+      'Not every family wants heavy floral borders or flashy graphics. A simple biodata format for marriage focuses on crisp typography, generous spacing, and effortless readability on mobile screens — ideal for modern professionals, inter-community matches, and families who prefer understated elegance.',
+    sample: {
+      header: '',
+      name: 'Kabir Malhotra',
+      subtitle: 'Product Manager · Gurugram',
+      accent: '#312E81',
+      bg: '#FAFAFF',
+      border: '#6366F1',
+      rows: [
+        ['Date of Birth / Height', '11 Jun 1997 · 5\'9"'],
+        ['Location / Mother Tongue', 'Gurugram, Haryana · Punjabi / Hindi'],
+        ['Education', 'MBA (ISB Hyderabad), B.E. (DTU Delhi)'],
+        ['Occupation', 'Senior Product Manager, Fintech · Gurugram'],
+        ['Family', 'Father: Architect · Mother: Interior Designer · Only Child'],
+        ['Contact', '+91 98XXX XXXXX · Gurugram'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Only Fill Essential Fields',
+        detail: 'A minimalist biodata works best with 12–16 core fields: Name, DOB, Height, City, Education, Occupation, Parents, Siblings, About Me, and Contact.',
+      },
+      {
+        heading: 'Optional Header & Subtle Dividers',
+        detail: 'Set Header Blessing to "None" and Divider Icon to a subtle dot or line for a clean contemporary sheet.',
+      },
+      {
+        heading: 'Single-Page Readability',
+        detail: 'Skip unnecessary filler so relatives can read your entire profile in 20 seconds without zooming in on WhatsApp.',
+      },
+    ],
+    tips: [
+      'Select "None" in Header Blessing and pick Royal Navy or Midnight Purple for an ultra-clean minimal aesthetic.',
+      'Stick to concise 1-line values so columns stay aligned and airy.',
+      'Even 1 sharp portrait photo on Page 2 (or no photo for initial sharing) pairs great with a minimal format.',
+    ],
+    faqs: [
+      {
+        q: 'Can I remove the religious header for a plain, simple biodata?',
+        a: 'Yes. Select "None" under Header Blessing in the preview controls to remove the top invocation completely.',
+      },
+      {
+        q: 'Does a simple biodata work for Muslim, Christian, Sikh, or interfaith marriages?',
+        a: 'Yes. You can either choose a community blessing (Bismillah, Ik Onkar, With God\'s Grace) or choose "None" for a universal modern format.',
+      },
     ],
   },
+
   'modern-biodata-design': {
     h1: 'Modern Biodata Design for Marriage',
-    title: 'Modern Biodata Design for Marriage | Stylish Templates Free',
-    description: 'Stand out with a modern biodata design for marriage. Contemporary styling with elegant borders, professional layout, and beautiful photo integration. Free PDF download.',
-    keywords: 'modern biodata design, modern biodata for marriage, stylish biodata format, contemporary marriage biodata, designer biodata template',
-    content: `Make your marriage biodata stand out with our modern design that combines contemporary aesthetics with traditional values. Featuring elegant gold accents, professional typography, ornamental dividers, and a beautiful photo gallery page — our design makes a memorable first impression.`,
-    features: [
-      'Contemporary design with gold accents',
-      'Ornamental dividers and corner decorations',
-      'Professional Playfair Display typography',
-      'Separate photo gallery page',
-      'Responsive — looks great printed or on screen',
+    title: 'Modern Biodata Design for Marriage (Free PDF)',
+    description:
+      'Create a stylish modern biodata design for marriage with editorial serif typography, curated color palettes, customizable dividers, and a 2x2 photo gallery page. Download free PDF.',
+    keywords:
+      'modern biodata design, modern biodata for marriage, stylish biodata format, designer marriage biodata template, creative shaadi biodata pdf',
+    ctaHref: '/?template=elegant&theme=emerald',
+    ctaLabel: 'Try Modern Biodata Design →',
+    intro:
+      'A modern biodata design blends Indian matrimonial etiquette with contemporary editorial styling — refined Cormorant Garamond headings, clean Plus Jakarta Sans body text, curated color palettes (Emerald Charm, Rose Elegance, Royal Navy, Midnight Purple), and a separate magazine-style photo gallery page.',
+    sample: {
+      header: '|| ॐ ||',
+      name: 'Meera & Dev Sample — Modern Layout',
+      subtitle: 'Elegant Centered Header · Curated Color Palette',
+      accent: '#065F46',
+      bg: '#F7FDFA',
+      border: '#059669',
+      rows: [
+        ['Layout Styles', 'Classic Double-Border Frame & Elegant Centered Band'],
+        ['Color Palettes', 'Classic Gold, Royal Navy, Rose Elegance, Midnight Purple, Emerald Charm, Sunset Warm'],
+        ['Typography', 'Cormorant Garamond Display Headings + Plus Jakarta Sans Body'],
+        ['Customization', '6 Header Blessings · 7 Ornamental Dividers · Unlimited Custom Fields'],
+        ['Photo Presentation', 'Dedicated Page 2 A4 Gallery (up to 4 high-resolution photos)'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'Editorial Typography & Spacing',
+        detail: 'Unlike cramped Word tables, balanced margins and clear label/value contrast make your biodata feel custom-designed.',
+      },
+      {
+        heading: '6 Curated Color Themes',
+        detail: 'Switch instantly between Classic Gold, Royal Navy, Rose Elegance, Midnight Purple, Emerald Charm, and Sunset Warm to match your personality.',
+      },
+      {
+        heading: 'Separate High-Res Photo Page',
+        detail: 'Instead of squeezing a tiny passport thumbnail into a corner, Page 2 showcases up to 4 full photos cleanly without distorting aspect ratios.',
+      },
+    ],
+    tips: [
+      'Generate 2 versions (for example, Classic Gold for traditional relatives and Emerald/Royal Elegant for younger families) — it is free and takes 10 seconds.',
+      'Pair the Elegant template with a crisp About Me summary to create an editorial profile look.',
+      'Pick a divider icon (✿, ✦, ◆, ❖, ❧) that complements your chosen color palette.',
+    ],
+    faqs: [
+      {
+        q: 'Are all modern templates and themes really free without a watermark?',
+        a: 'Yes. Every layout, color theme, divider icon, and header style is 100% free with zero watermarks or branding stamped on your PDF.',
+      },
+      {
+        q: 'Will my modern biodata look good both on WhatsApp and when printed?',
+        a: 'Yes. Every template is designed at exact A4 proportions (595×842pt) and exported at high DPI so text and borders stay razor-sharp on phones and A4 color prints.',
+      },
     ],
   },
 
   'marathi-biodata-format': {
-    h1: 'Marathi Marriage Biodata Format',
-    title: 'Marathi Biodata Format for Marriage | Free PDF Download',
-    description: 'Create Marathi marriage biodata (लग्नाचा बायोडाटा) with traditional format. Includes all details for Maharashtrian matrimonial profile. Free online maker with PDF download.',
-    keywords: 'Marathi biodata format, Marathi marriage biodata, लग्नाचा बायोडाटा, Maharashtrian biodata, Marathi matrimonial biodata format',
-    content: `Create a professionally designed Marathi marriage biodata perfect for Maharashtrian families. Our format includes all essential fields — personal details, Gotra, Caste, Sub-Caste, education, career, and family information. The elegant traditional design with modern aesthetics is perfect for sharing with prospective families.`,
-    features: [
-      'Traditional format suitable for Maharashtrian families',
-      'Includes Gotra, Caste, Sub-Caste fields',
-      'Complete family and contact information',
-      'Elegant design with ornamental borders',
-      'Instant PDF download — free forever',
+    h1: 'Marathi Marriage Biodata Format (लग्नाचा बायोडाटा)',
+    title: 'Marathi Biodata Format PDF (लग्नाचा बायोडाटा)',
+    description:
+      'Create a traditional Marathi marriage biodata (लग्नाचा बायोडाटा) PDF for free. Supports typing in Marathi (Devanagari) or English, plus Gotra, Kuldaivat, Mama details, and Ganesh header.',
+    keywords:
+      'Marathi biodata format, Marathi marriage biodata, लग्नाचा बायोडाटा, Maharashtrian biodata format pdf, free marathi biodata maker',
+    ctaHref: '/?template=classic&theme=sunset&header=ganesh',
+    ctaLabel: 'Create Marathi Biodata Free →',
+    intro:
+      'Maharashtrian matrimonial biodatas (लग्नाचा बायोडाटा) follow a respected tradition: starting with "|| श्री गणेशाय नमः ||", including Janma Tarikh, Janma Vel, Rashi, Nakshatra, Gotra, and family details including Mama (maternal uncle) and Kuldaivat. You can fill our form in English or type directly in Marathi Unicode (मराठी) — and add Mama, Kuldaivat, or Native Place using Custom Fields.',
+    sample: {
+      header: '|| श्री गणेशाय नमः ||',
+      name: 'Aditya Deshmukh (आदित्य देशमुख)',
+      subtitle: 'Mechanical Engineer · Pune, Maharashtra',
+      accent: '#9A3412',
+      bg: '#FFFBF5',
+      border: '#D97706',
+      rows: [
+        ['जन्म तारीख व वेळ (DOB & Time)', '08 Oct 1996 · 06:20 AM · Satara'],
+        ['रास / नक्षत्र / गोत्र', 'Singh (सिंह) · Magha · Kashyap'],
+        ['जात / मातृभाषा', 'Hindu Maratha (96 Kuli) · Marathi'],
+        ['शिक्षण व नोकरी', 'B.E. Mechanical (COEP Pune) · Senior Engineer, Pune'],
+        ['कौटुंबिक माहिती (Family)', 'Father: Retd. Govt. Officer · Mother: Homemaker · 1 Sister (Married)'],
+        ['मामा / कुलदैवत (Custom Fields)', 'Mama: Shri Rajesh Kulkarni (Kolhapur) · Kuldaivat: Tuljabhavani'],
+      ],
+    },
+    sectionsGuide: [
+      {
+        heading: 'वैयक्तिक व पत्रिका माहिती (Personal & Patrika)',
+        detail: 'Include Janma Tarikh (DOB), Janma Vel (Time), Janma Thikan (Place), Unchi (Height), Rashi, Nakshatra, Gotra, and Manglik/Nadi/Gan (via custom fields).',
+      },
+      {
+        heading: 'शिक्षण व नोकरी / व्यवसाय (Education & Career)',
+        detail: 'List your degree, college (e.g., COEP, VJTI, Mumbai/Pune University), company name, work city, and optional package.',
+      },
+      {
+        heading: 'कौटुंबिक व मामाकडील माहिती (Family & Maternal Details)',
+        detail: 'Maharashtrian families commonly look for Mama (मामा) and Kuldaivat (कुलदैवत). Click "Add Custom Field" in the Family tab to include both neatly.',
+      },
+      {
+        heading: 'English or Marathi (Devanagari) Typing',
+        detail: 'Every text box supports Marathi Unicode typing (using Google Input Tools or your phone\'s Marathi keyboard), as well as standard English.',
+      },
+    ],
+    tips: [
+      'Use the Sunset Warm or Classic Gold theme with the "|| श्री गणेशाय नमः ||" header for an authentic Maharashtrian look.',
+      'Add custom fields for "Kuldaivat", "Native Place (मूळ गाव)", "Nadi / Gan", and "Mama (Maternal Uncle)" — they render cleanly right inside your PDF.',
+      'Many Pune & Mumbai IT families keep a clean English Marathi-community biodata for easy sharing across India and NRIs.',
+    ],
+    faqs: [
+      {
+        q: 'Can I include Mama (मामा), Kuldaivat (कुलदैवत), and Nadi/Gan in my Marathi biodata?',
+        a: 'Yes! Use the "Add Custom Field" button inside the Personal or Family tab to add Kuldaivat, Mama, Native Place, Nadi, Gan, or Devak — they appear automatically in your PDF.',
+      },
+      {
+        q: 'Can I type in Marathi (मराठी) script in the biodata maker?',
+        a: 'Yes. All text fields support Marathi Devanagari Unicode input from your phone or computer keyboard, alongside English labels.',
+      },
+      {
+        q: 'Is it free to download the Marathi marriage biodata PDF?',
+        a: 'Yes, 100% free with no watermark and no account registration needed.',
+      },
     ],
   },
 };
@@ -111,11 +461,52 @@ export default function SEOPage({ params }) {
     notFound();
   }
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.freeshaadibiodata.in',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: page.h1,
+        item: `https://www.freeshaadibiodata.in/${slug}`,
+      },
+    ],
+  };
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
+
   return (
     <div className="min-h-screen gradient-bg">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
@@ -125,130 +516,200 @@ export default function SEOPage({ params }) {
               <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Creator</p>
             </div>
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 text-white gradient-primary hover:opacity-90 transition-opacity"
-          >
-            Create Biodata →
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+              How to Create
+            </Link>
+            <Link href="/marriage-biodata-samples" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+              Samples
+            </Link>
+            <Link
+              href={page.ctaHref}
+              className="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 text-white gradient-primary hover:opacity-90 transition-opacity"
+            >
+              Create Biodata →
+            </Link>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 py-12">
-        <article>
-          <h1 className="text-3xl md:text-4xl font-bold font-playfair mb-4 gradient-text">
-            {page.h1}
-          </h1>
+      <main className="max-w-4xl mx-auto px-4 py-10">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground mb-5 flex items-center gap-2">
+          <Link href="/" className="hover:text-purple-700 hover:underline">Home</Link>
+          <span>/</span>
+          <span className="text-foreground font-medium">{page.h1}</span>
+        </nav>
 
-          <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-            {page.content}
-          </p>
-
-          {/* CTA */}
-          <div className="rounded-xl p-6 mb-8 border bg-purple-50/50 border-purple-200">
-            <h2 className="text-xl font-bold mb-2 gradient-text">
-              Create Your {page.h1} Now — Free!
-            </h2>
-            <p className="text-sm text-muted-foreground mb-4">
-              No signup required. Fill in your details, preview instantly, and download as PDF.
+        <article className="space-y-10">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-bold font-playfair mb-4 gradient-text">
+              {page.h1}
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              {page.intro}
             </p>
+          </div>
+
+          {/* CTA Banner */}
+          <div className="rounded-xl p-6 border bg-white shadow-sm border-purple-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold gradient-text">
+                Build Your {page.h1} Online — Free
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Pre-configured theme ready to edit. Instant PDF download, zero watermark, 100% browser-private.
+              </p>
+            </div>
             <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-md text-sm font-semibold h-11 px-6 text-white gradient-primary hover:opacity-90 transition-opacity"
+              href={page.ctaHref}
+              className="inline-flex items-center justify-center rounded-md text-sm font-semibold h-11 px-6 text-white gradient-primary hover:opacity-90 transition-opacity shrink-0"
             >
-              Start Creating Biodata →
+              {page.ctaLabel}
             </Link>
           </div>
 
-          {/* Features */}
-          <h2 className="text-xl font-bold mb-4 text-foreground">
-            What You Get
-          </h2>
-          <ul className="space-y-3 mb-8">
-            {page.features.map((feature, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="mt-1 w-5 h-5 rounded-full flex items-center justify-center text-white text-xs flex-shrink-0 gradient-primary">✓</span>
-                <span className="text-muted-foreground">{feature}</span>
-              </li>
-            ))}
-          </ul>
-
-          {/* How It Works */}
-          <h2 className="text-xl font-bold mb-4 text-foreground">
-            How to Create Your Biodata
-          </h2>
-          <div className="grid md:grid-cols-3 gap-4 mb-8">
-            {[
-              { step: '1', title: 'Fill Details', desc: 'Enter your personal, career, and family information in the easy form.' },
-              { step: '2', title: 'Preview Live', desc: 'See your biodata update in real-time as you type. Add photos.' },
-              { step: '3', title: 'Download PDF', desc: 'Click download to get your beautifully formatted biodata as PDF.' },
-            ].map((item) => (
-              <div key={item.step} className="rounded-lg border border-border p-4 bg-white">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold mb-2 gradient-primary">
-                  {item.step}
-                </div>
-                <h3 className="font-semibold mb-1">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
+          {/* Visual Sample Preview Card */}
+          <section>
+            <h2 className="text-xl font-bold mb-4 text-foreground">
+              Sample {page.h1} Preview
+            </h2>
+            <div
+              className="rounded-xl p-6 sm:p-8 shadow-md border-2"
+              style={{
+                backgroundColor: page.sample.bg,
+                borderColor: page.sample.border,
+              }}
+            >
+              <div className="text-center pb-4 mb-4 border-b" style={{ borderColor: `${page.sample.border}66` }}>
+                {page.sample.header && (
+                  <p className="text-xs tracking-wider mb-1 font-serif" style={{ color: page.sample.accent }}>
+                    {page.sample.header}
+                  </p>
+                )}
+                <p className="text-2xl font-bold font-playfair" style={{ color: page.sample.accent }}>
+                  {page.sample.name}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">{page.sample.subtitle}</p>
               </div>
-            ))}
-          </div>
+              <dl className="divide-y divide-gray-200/70 text-sm">
+                {page.sample.rows.map(([label, value]) => (
+                  <div key={label} className="py-2.5 grid sm:grid-cols-3 gap-1 sm:gap-4">
+                    <dt className="font-medium text-gray-600">{label}</dt>
+                    <dd className="sm:col-span-2 text-gray-900">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
 
-          {/* FAQ Section */}
-          <h2 className="text-xl font-bold mb-4 text-foreground">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4 mb-8">
-            <div className="border border-border rounded-lg p-4 bg-white">
-              <h3 className="font-semibold mb-1">Is this biodata maker really free?</h3>
-              <p className="text-sm text-muted-foreground">Yes, completely free. No hidden charges, no watermarks, no signup required. Create and download unlimited biodata PDFs.</p>
+          {/* Section-by-Section Guide */}
+          <section>
+            <h2 className="text-xl font-bold mb-4 text-foreground">
+              Essential Sections to Include
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {page.sectionsGuide.map((sec) => (
+                <div key={sec.heading} className="rounded-xl border border-border bg-white p-5 shadow-sm">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1.5">{sec.heading}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{sec.detail}</p>
+                </div>
+              ))}
             </div>
-            <div className="border border-border rounded-lg p-4 bg-white">
-              <h3 className="font-semibold mb-1">Can I add photos to my biodata?</h3>
-              <p className="text-sm text-muted-foreground">Yes, you can upload up to 4 photos. They appear on a separate photo gallery page in your PDF for a clean presentation.</p>
+          </section>
+
+          {/* Practical Tips */}
+          <section className="rounded-xl border border-purple-100 bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-bold mb-4 text-foreground">
+              Practical Tips for This Format
+            </h2>
+            <ul className="space-y-3">
+              {page.tips.map((tip, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-white text-xs flex-shrink-0 gradient-primary">✓</span>
+                  <span className="text-sm text-muted-foreground leading-relaxed">{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Page-Specific FAQ */}
+          <section>
+            <h2 className="text-xl font-bold mb-4 text-foreground">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-3">
+              {page.faqs.map((faq) => (
+                <div key={faq.q} className="border border-border rounded-lg p-5 bg-white">
+                  <h3 className="font-semibold text-gray-900 mb-1.5">{faq.q}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
             </div>
-            <div className="border border-border rounded-lg p-4 bg-white">
-              <h3 className="font-semibold mb-1">Is my data safe?</h3>
-              <p className="text-sm text-muted-foreground">Your data stays in your browser only. We do not store any personal information on our servers. Everything is processed locally.</p>
-            </div>
-          </div>
+          </section>
 
           {/* Bottom CTA */}
-          <div className="text-center py-8">
+          <div className="text-center py-6 rounded-2xl bg-purple-50/70 border border-purple-200 px-6">
+            <h2 className="text-xl font-bold text-gray-900 mb-2">
+              Ready to Make Your Biodata PDF?
+            </h2>
+            <p className="text-sm text-muted-foreground mb-5">
+              Customize this format in 2 minutes and download a crisp A4 PDF for WhatsApp or printing.
+            </p>
             <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-md text-lg font-semibold h-12 px-8 text-white gradient-primary hover:opacity-90 transition-opacity"
+              href={page.ctaHref}
+              className="inline-flex items-center justify-center rounded-md text-base font-semibold h-12 px-8 text-white gradient-primary hover:opacity-90 transition-opacity"
             >
-              Create Your Free Biodata Now
+              {page.ctaLabel}
             </Link>
-            <p className="text-xs text-muted-foreground mt-2">No signup • No watermark • 100% Free</p>
+            <p className="text-xs text-muted-foreground mt-2.5">No signup • No watermark • 100% Free &amp; Private</p>
           </div>
         </article>
       </main>
 
       {/* Footer */}
-      <footer className="border-t py-8 px-4 bg-white/60">
+      <footer className="border-t py-8 px-4 bg-white/70 mt-10">
         <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 mb-6">
+          <div className="grid sm:grid-cols-3 gap-8 mb-6">
             <div>
               <h3 className="font-bold mb-2 gradient-text">FreeShaadiBiodata</h3>
-              <p className="text-sm text-muted-foreground">
-                Free online marriage biodata maker trusted by thousands. Create, preview, and download your biodata in minutes.
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Free, privacy-first Indian marriage biodata maker. Everything runs locally in your browser with instant PDF download.
               </p>
             </div>
             <div>
-              <h3 className="font-bold mb-2 gradient-text">Biodata Formats</h3>
-              <div className="grid grid-cols-2 gap-1">
-                {Object.entries(SEO_PAGES).filter(([k]) => k !== slug).slice(0, 6).map(([key, val]) => (
-                  <Link key={key} href={`/${key}`} className="text-sm text-muted-foreground hover:underline">
-                    {val.h1}
-                  </Link>
-                ))}
+              <h3 className="font-bold mb-2 text-sm text-gray-900">Guides &amp; Samples</h3>
+              <div className="flex flex-col gap-1.5 text-sm">
+                <Link href="/how-to-create-marriage-biodata" className="text-muted-foreground hover:text-purple-700 hover:underline">
+                  How to Create Marriage Biodata
+                </Link>
+                <Link href="/biodata-kaise-banaye" className="text-muted-foreground hover:text-purple-700 hover:underline">
+                  Biodata Kaise Banaye (Hindi)
+                </Link>
+                <Link href="/marriage-biodata-samples" className="text-muted-foreground hover:text-purple-700 hover:underline">
+                  Marriage Biodata Samples
+                </Link>
+                <Link href="/privacy-policy" className="text-muted-foreground hover:text-purple-700 hover:underline">
+                  Privacy Policy
+                </Link>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-bold mb-2 text-sm text-gray-900">Other Biodata Formats</h3>
+              <div className="flex flex-col gap-1.5 text-sm">
+                {Object.entries(SEO_PAGES)
+                  .filter(([k]) => k !== slug)
+                  .map(([key, val]) => (
+                    <Link key={key} href={`/${key}`} className="text-muted-foreground hover:text-purple-700 hover:underline">
+                      {val.h1}
+                    </Link>
+                  ))}
               </div>
             </div>
           </div>
           <p className="text-xs text-muted-foreground text-center border-t border-border pt-4">
-            FreeShaadiBiodata © {new Date().getFullYear()} | Free Shaadi Biodata Maker Online
+            FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Shaadi Biodata Maker Online
           </p>
         </div>
       </footer>
