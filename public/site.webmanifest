@@ -1,11 +1,11 @@
 {
-  "name": "Free Shaadi Biodata",
-  "short_name": "Shaadi Biodata",
-  "description": "Create beautiful marriage biodata online for free.",
+  "name": "FreeShaadiBiodata — Marriage Biodata & Wedding Invitation Maker",
+  "short_name": "ShaadiBiodata",
+  "description": "Free Indian Marriage Biodata Maker (PDF, Word & PNG in 10 languages) and Animated WhatsApp Wedding, Save-the-Date, Roka, Haldi, Mehendi & Engagement Card Maker.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ff0f5b",
-  "theme_color": "#ff0f5b",
+  "background_color": "#F5F3FF",
+  "theme_color": "#7C3AED",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -16,6 +16,23 @@
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Marriage Biodata Maker",
+      "short_name": "Biodata",
+      "url": "/"
+    },
+    {
+      "name": "Wedding & WhatsApp Invites",
+      "short_name": "Wedding Cards",
+      "url": "/wedding-invitation-maker"
+    },
+    {
+      "name": "64+ Biodata Templates",
+      "short_name": "Templates",
+      "url": "/templates"
     }
   ]
 }

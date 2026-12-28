@@ -145,14 +145,18 @@ export default function Home() {
                   Open Wedding Invite Studio →
                 </Link>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                 {[
-                  { href: '/wedding-invitation-maker', label: 'Wedding / Shaadi', sub: 'Jharokha & Mandala' },
+                  { href: '/wedding-invitation-maker/animated-whatsapp-invite', label: 'Animated Video', sub: '6-sec 9:16 WhatsApp' },
+                  { href: '/wedding-invitation-maker/hindu-wedding-card', label: 'Hindu Shaadi Card', sub: 'Vivah & Lagna Patrika' },
+                  { href: '/wedding-invitation-maker/muslim-nikah-invitation', label: 'Muslim Nikah Card', sub: 'Arabesque & Walima' },
                   { href: '/wedding-invitation-maker/save-the-date', label: 'Save the Date', sub: 'Photo Arch + Video' },
                   { href: '/wedding-invitation-maker/engagement-invitation', label: 'Engagement / Sagai', sub: 'Ring Ceremony' },
                   { href: '/wedding-invitation-maker/roka-ceremony', label: 'Roka Ceremony', sub: 'Shagun & Tilak' },
                   { href: '/wedding-invitation-maker/haldi-ceremony', label: 'Haldi Ceremony', sub: 'Marigold Animation' },
                   { href: '/wedding-invitation-maker/mehendi-ceremony', label: 'Mehendi Card', sub: 'Emerald & Henna' },
+                  { href: '/wedding-invitation-maker/sangeet-cocktail-invite', label: 'Sangeet & Cocktail', sub: 'Midnight Velvet' },
+                  { href: '/wedding-invitation-maker', label: 'All Wedding Cards', sub: 'Open Full Studio' },
                 ].map((item) => (
                   <Link
                     key={item.href}

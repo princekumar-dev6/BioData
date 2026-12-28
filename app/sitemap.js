@@ -11,11 +11,15 @@ export default function sitemap() {
   ];
 
   const inviteCeremonyPages = [
+    'wedding-invitation-maker/animated-whatsapp-invite',
+    'wedding-invitation-maker/hindu-wedding-card',
+    'wedding-invitation-maker/muslim-nikah-invitation',
     'wedding-invitation-maker/save-the-date',
     'wedding-invitation-maker/engagement-invitation',
     'wedding-invitation-maker/roka-ceremony',
     'wedding-invitation-maker/haldi-ceremony',
     'wedding-invitation-maker/mehendi-ceremony',
+    'wedding-invitation-maker/sangeet-cocktail-invite',
   ];
 
   const seoPages = [

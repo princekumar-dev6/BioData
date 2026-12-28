@@ -317,6 +317,307 @@ const CEREMONY_PAGES = {
       },
     ],
   },
+
+  'animated-whatsapp-invite': {
+    eventId: 'wedding',
+    displayName: 'Animated WhatsApp Wedding Invite',
+    themeKey: 'royalMaroon',
+    h1: 'Free Animated WhatsApp Wedding Invitation Video Maker Online',
+    title: 'Free Animated WhatsApp Wedding Invite Maker (9:16 Video No Watermark)',
+    description:
+      'Create free 6-second Animated WhatsApp Wedding, Save-the-Date, Engagement, Roka, Haldi & Mehendi Video Invites online in your browser. Floating petals, gold sparkles & marigold animations — zero watermark, no app download.',
+    keywords:
+      'animated whatsapp wedding invite free, wedding invitation video maker free no watermark, animated shaadi card maker online, whatsapp status wedding video invite india, free animated save the date video maker, digital wedding video invitation india',
+    ctaHref: '/wedding-invitation-maker?event=wedding&template=jharokha&theme=royalMaroon',
+    ctaLabel: 'Create Animated WhatsApp Video Invite →',
+    badge: '6-Second 9:16 Video Export',
+    intro:
+      'Skip expensive freelance video editors and watermarked mobile apps. Our browser-based Animated WhatsApp Invite Studio renders a smooth 6-second 720×1280 vertical (9:16) wedding video right on your phone or laptop — complete with luxury zoom-in reveal, diagonal golden shimmer, and drifting petals, sparkles, or Haldi marigolds. Zero signup, zero watermark, and instant WhatsApp sharing.',
+    highlights: [
+      {
+        heading: '4 Built-In Festive Particle Animations',
+        detail: 'Pick Floating Rose Petals (Shaadi/Roka), Gold Sparkles (Save-the-Date/Engagement), Falling Haldi Marigolds, or Emerald Floral Confetti (Mehendi).',
+      },
+      {
+        heading: 'Sized Perfectly for WhatsApp & Status',
+        detail: '9:16 full-screen vertical video (720×1280, 30fps) fills every smartphone screen cleanly and stays lightweight for instant forwarding in family WhatsApp groups.',
+      },
+      {
+        heading: '100% Browser-Private Video Rendering',
+        detail: 'Your couple photos, family names, and venue details never touch an external server — everything renders locally via HTML5 Canvas & MediaRecorder.',
+      },
+      {
+        heading: 'Also Download Matching HD PNG & PDF',
+        detail: 'Download the animated video for younger friends & Status, plus the 1080×1920 HD PNG and Print PDF from the exact same design for elders.',
+      },
+    ],
+    wordingSamples: [
+      {
+        label: 'Caption to Send With Animated Video Invite',
+        text: '✨ Please tap the video above to open our Wedding Invitation! ✨\n\nWith the blessings of our elders, we joyfully invite you and your family to celebrate the wedding of\nAnanya & Rohan\n\n📅 Sunday, 22nd November 2026 | ⏰ 7:00 PM onwards\n📍 The Royal Heritage Palace, Jaipur\n\nWe eagerly await your warm presence and blessings! 🙏',
+      },
+      {
+        label: 'Hinglish Caption for Family WhatsApp Groups',
+        text: '🙏 || श्री गणेशाय नमः || 🙏\n\nBade harsh ke saath aapko Ananya aur Rohan ke shubh vivah mein sa-parivar aamantrit karte hain.\n\nUpar diya gaya animated video card dekhein aur 22 November 2026 ko Jaipur mein padhar kar apna aashirwad dein! ✨🌸',
+      },
+    ],
+    tips: [
+      'Send the Animated Video alongside a short 3-line text caption containing the Date, Time, and Google Maps link so guests can tap directions easily.',
+      'Use Royal Jharokha + Floating Petals for traditional weddings, or Editorial Arch + Couple Photo + Gold Sparkles for Save-the-Date videos.',
+      'Export both the Animated Video and HD PNG so relatives on slower mobile networks can still open the image instantaneously.',
+      'Preview the live animation right inside the Studio before clicking Animated Video to pick your favorite motion style.',
+    ],
+    faqs: [
+      {
+        q: 'How long is the generated Animated WhatsApp Wedding Video?',
+        a: 'Each animated invite video is 6 seconds long at 30fps in crisp 720×1280 (9:16 vertical) resolution — short enough to auto-loop cleanly on WhatsApp chats and WhatsApp Status.',
+      },
+      {
+        q: 'Is there any website logo or watermark on the exported wedding video?',
+        a: 'No! Every animated video, HD PNG, and PDF exports 100% watermark-free with zero subscription or hidden charge.',
+      },
+      {
+        q: 'Does the video exporter work on Android, iPhone, Windows, and Mac?',
+        a: 'It works natively in modern Chrome, Edge, Safari, and Firefox browsers with MediaRecorder support, preferring MP4 when supported and falling back to WebM. You can always download HD 1080×1920 PNG and PDF in any browser.',
+      },
+    ],
+  },
+
+  'hindu-wedding-card': {
+    eventId: 'wedding',
+    displayName: 'Hindu Wedding Card / Vivah Nimantran',
+    themeKey: 'royalMaroon',
+    h1: 'Free Hindu Wedding Card & Vivah Nimantran Maker Online',
+    title: 'Free Hindu Wedding Card Maker Online (Vivah Patrika & Lagna Patrika PDF/PNG)',
+    description:
+      'Design traditional Hindu wedding cards (Shubh Vivah Nimantran / Lagna Patrika) online for free with Shri Ganeshay Namah header, Royal Jharokha & Floral Mandala frames, Baraat & Pheras itinerary, and Animated WhatsApp Video.',
+    keywords:
+      'hindu wedding card maker free, shubh vivah invitation card online, vivah nimantran patra maker, digital lagna patrika maker free, hindi shaadi card maker online, marathi lagna patrika maker, gujarati kankotri maker free, royal jharokha wedding card',
+    ctaHref: '/wedding-invitation-maker?event=wedding&template=jharokha&theme=royalMaroon&lang=hi',
+    ctaLabel: 'Create Hindu Wedding Card Free →',
+    badge: 'Shri Ganeshay Namah · 4 Languages',
+    intro:
+      'Honor timeless Indian wedding traditions with a regal digital Hindu Wedding Card (Shubh Vivah Nimantran / Lagna Patrika / Kankotri). Pre-styled with "|| श्री गणेशाय नमः ||", hanging palace lanterns, Royal Jharokha arches, Floral Mandalas, and a clean Baraat, Varmala & Shubh Pheras schedule — available in English, हिंदी (Hindi), मराठी (Marathi), and ગુજરાતી (Gujarati) with instant HD PNG, PDF, and Animated WhatsApp Video download.',
+    highlights: [
+      {
+        heading: 'Royal Jharokha & Floral Mandala Artwork',
+        detail: 'Crisp vector SVG Rajasthani palace arches, hanging lanterns, toran borders, and corner mandalas in Royal Maroon & Saffron Gold.',
+      },
+      {
+        heading: 'Hindi, Marathi, Gujarati & English Labels',
+        detail: 'Switch card labels to हिंदी, मराठी, or ગુજરાતી in one tap, or type full Devanagari / Gujarati text directly into any field.',
+      },
+      {
+        heading: 'Baraat, Varmala, Dinner & Pheras Schedule',
+        detail: 'Add up to 4 auspicious ceremony timings (e.g., Baraat Swagat, Varmala, Preetibhoj, Shubh Pheras) neatly inside the card.',
+      },
+      {
+        heading: 'Complete Matching Wedding Suite',
+        detail: 'Create matching Haldi, Mehendi, Roka, Engagement, and Save-the-Date cards in minutes without retyping bride, groom, or family RSVP details.',
+      },
+    ],
+    wordingSamples: [
+      {
+        label: 'Traditional Hindi Vivah Nimantran (WhatsApp)',
+        text: '|| श्री गणेशाय नमः ||\n\nपरमपिता परमेश्वर की असीम अनुकंपा से\nश्रीमती सुनीता एवं श्री राजेश शर्मा की सुपुत्री\nआयुष्मती अनन्या संग चिरंजीवी रोहन\nके पावन विवाह उत्सव पर आप सपरिवार सादर आमंत्रित हैं।\n\n📅 रविवार, 22 नवंबर 2026 | ⏰ सायं 7:00 बजे से\n📍 द रॉयल हेरिटेज पैलेस, जयपुर\n\nदर्शनाभिलाषी: शर्मा एवं कुलकर्णी परिवार 🙏',
+      },
+      {
+        label: 'Traditional English Hindu Wedding Card Wording',
+        text: '|| Shri Ganeshay Namah ||\n\nMrs. Sunita & Mr. Rajesh Sharma cordially solicit your gracious presence and blessings on the auspicious occasion of the wedding of their beloved daughter\n\nAnanya weds Rohan\n\n📅 Sunday, 22nd November 2026\n⏰ Baraat: 7:00 PM | Varmala & Dinner: 8:30 PM | Pheras: 11:00 PM\n📍 The Royal Heritage Palace & Lawns, JLN Marg, Jaipur\n\nWarm Regards: Sharma & Kulkarni Families',
+      },
+    ],
+    tips: [
+      'Start with an auspicious blessing like "|| श्री गणेशाय नमः ||", "|| वक्रतुण्ड महाकाय ||", or "|| शुभ विवाह ||" at the top of the card.',
+      'List Baraat Welcome and Dinner timings clearly alongside Pheras so guests know both the celebration and ritual start times.',
+      'For Marathi Lagna Patrika or Gujarati Kankotri, select मराठी or ગુજરાતી under Card Labels Language in the Style & Motion tab.',
+      'Export Print PDF for physical family copies and HD PNG / Animated Video for WhatsApp distribution.',
+    ],
+    faqs: [
+      {
+        q: 'Can I make a Hindi Shaadi Card, Marathi Lagna Patrika, or Gujarati Kankotri for free?',
+        a: 'Yes! Switch the Card Labels Language in the Style & Motion tab between English, हिंदी, मराठी, and ગુજરાતી, and type your wedding wording in Devanagari, Gujarati, or English.',
+      },
+      {
+        q: 'Can I include parents\' names, grandparents\' blessings, and Baraat timings?',
+        a: 'Yes! Use the Host / Opening Line for parents\' or grandparents\' names, the Blessing field for Shri Ganeshay Namah, and the Celebration Schedule section for up to 4 ceremony timings.',
+      },
+      {
+        q: 'Is the Hindu Wedding Card PDF print-ready?',
+        a: 'Yes. In addition to 1080×1920 WhatsApp PNG and 6-second Animated Video, you can export a clean high-resolution PDF suitable for sharing or printing.',
+      },
+    ],
+  },
+
+  'muslim-nikah-invitation': {
+    eventId: 'wedding',
+    displayName: 'Muslim Nikah & Walima Invitation',
+    themeKey: 'mehendiEmerald',
+    sampleOverride: {
+      eventTitle: 'Nikah Invitation',
+      blessing: 'Bismillah-ir-Rahman-ir-Rahim',
+      hostLine: 'In the name of Allah, the Most Beneficent & Merciful, Mrs. & Mr. Siddiqui cordially invite you to the Nikah of',
+      brideName: 'Zoya',
+      groomName: 'Ayaan',
+      connector: '&',
+      subtitle: 'Together with their families, request the honour of your presence and duas',
+      eventDate: 'Sunday, 6th December 2026',
+      eventTime: '1:00 PM onwards (Nikah followed by Dawat)',
+      venueName: 'Emerald Royal Banquet & Gardens',
+      venueAddress: 'Banjara Hills, Hyderabad, Telangana',
+      dressCode: 'Traditional Festive / Ethnic',
+      rsvpName: 'Siddiqui & Khan Families',
+      rsvpPhone: '+91 98XXX XXXXX',
+      schedule: [
+        { title: 'Nikah Ceremony', time: '1:30 PM' },
+        { title: 'Dawat-e-Taam (Lunch)', time: '2:30 PM' },
+      ],
+    },
+    h1: 'Free Muslim Nikah & Walima Invitation Card Maker Online',
+    title: 'Free Muslim Nikah & Walima Invitation Card Maker (Islamic Arabesque WhatsApp Video)',
+    description:
+      'Create elegant Muslim Nikah & Dawat-e-Walima invitation cards online for free with Bismillah-ir-Rahman-ir-Rahim, Islamic Arabesque Mihrab arch & geometric star SVG frames, and Animated WhatsApp Video — zero watermark.',
+    keywords:
+      'muslim nikah invitation card maker free, walima invitation card maker online, islamic wedding invitation card free, bismillah wedding card maker, dawat e walima whatsapp invite, muslim shaadi card maker no watermark',
+    ctaHref: '/wedding-invitation-maker?event=wedding&template=arabesque&theme=mehendiEmerald',
+    ctaLabel: 'Create Nikah / Walima Invite →',
+    badge: 'Islamic Arabesque SVG Frame',
+    intro:
+      'Design a graceful, reverent digital Muslim Nikah or Dawat-e-Walima invitation card in 2 minutes. Our dedicated Islamic Arabesque template features a delicate Mihrab arch, eight-pointed geometric stars, and "Bismillah-ir-Rahman-ir-Rahim" styling in Mehendi Emerald, Royal Navy, Ivory Sage, or Midnight Velvet — exportable as a 9:16 Animated WhatsApp Video, HD 1080×1920 PNG, or Print PDF with zero watermark.',
+    highlights: [
+      {
+        heading: 'Dedicated Islamic Arabesque Frame',
+        detail: 'Crafted specifically for Nikah, Manjha, Mehendi, and Walima invitations with a classic Mihrab arch and twin geometric star dividers.',
+      },
+      {
+        heading: 'Emerald, Royal Navy & Midnight Velvet Themes',
+        detail: 'Choose rich Islamic emerald green with antique gold accents, deep royal navy, or serene ivory sage palettes.',
+      },
+      {
+        heading: 'Nikah + Dawat-e-Taam / Walima Schedule',
+        detail: 'Clearly list Nikah, Rukhsati, or Dawat-e-Walima timings along with Masjid or Banquet Hall venue details.',
+      },
+      {
+        heading: '100% Free & Browser-Private',
+        detail: 'No login, no OTP, no watermark — family details and optional photos remain completely private on your device.',
+      },
+    ],
+    wordingSamples: [
+      {
+        label: 'Graceful English Nikah Invitation (WhatsApp)',
+        text: 'Bismillah-ir-Rahman-ir-Rahim\n\nIn the name of Allah, the Most Beneficent and the Most Merciful.\nMrs. & Mr. Siddiqui cordially invite you and your family to grace the auspicious Nikah Ceremony of\n\nZoya & Ayaan\n\n📅 Sunday, 6th December 2026\n⏰ Nikah: 1:30 PM | Dawat-e-Taam: 2:30 PM\n📍 Emerald Royal Banquet, Banjara Hills, Hyderabad\n\nWe warmly request your presence and duas.\nWith regards, Siddiqui & Khan Families',
+      },
+      {
+        label: 'Dawat-e-Walima WhatsApp Invitation',
+        text: 'Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh\n\nBy the grace of Almighty Allah, we joyfully invite you to join us for the Dawat-e-Walima of\nAyaan & Zoya\n\n📅 Monday, 7th December 2026 | ⏰ 7:30 PM onwards\n📍 Imperial Heritage Hall, Hyderabad\n\nYour presence and duas will make this evening truly blessed. 🌙✨',
+      },
+    ],
+    tips: [
+      'Select the Islamic Arabesque frame paired with Mehendi Emerald or Royal Navy for an authentic Nikah or Walima aesthetic.',
+      'Change the Ceremony Heading to "Nikah Invitation", "Dawat-e-Walima", or "Manjha & Mehendi" in one click.',
+      'Include exact Nikah timing before Dawat-e-Taam (Lunch/Dinner) so guests arrive in time for the khutbah and duas.',
+      'For ladies-only Mehendi or segregated seating notes, add a brief line in the Invitation Message or Dress Code box.',
+    ],
+    faqs: [
+      {
+        q: 'Can I make both a Nikah card and a separate Dawat-e-Walima card for free?',
+        a: 'Yes! Customize your Nikah card first and download it, then simply update the Ceremony Heading to "Dawat-e-Walima", adjust the date, time, and venue, and download your matching Walima card and video.',
+      },
+      {
+        q: 'Does the studio have an Islamic / Arabic-style wedding card frame?',
+        a: 'Yes — select our Islamic Arabesque frame, which features a Mihrab arch, geometric stars, and clean gold borders with no idol motifs.',
+      },
+      {
+        q: 'Can I write Bismillah in Arabic or Urdu script on the card?',
+        a: 'Yes! You can paste Arabic or Urdu Unicode text (such as بسم الله الرحمن الرحيم) directly into the Top Blessing field and it renders cleanly in PNG, PDF, and Animated Video exports.',
+      },
+    ],
+  },
+
+  'sangeet-cocktail-invite': {
+    eventId: 'engagement',
+    displayName: 'Sangeet & Cocktail Night',
+    themeKey: 'midnightVelvet',
+    sampleOverride: {
+      eventTitle: 'Sangeet & Cocktail Night',
+      blessing: 'Beats, Glitz & Celebrations',
+      hostLine: 'Put on your dancing shoes! Join us for an unforgettable evening of music, performances & cocktails for',
+      brideName: 'Ananya',
+      groomName: 'Rohan',
+      connector: '&',
+      subtitle: 'Live DJ, family dance performances, signature cocktails & gala dinner',
+      eventDate: 'Saturday, 21st November 2026',
+      eventTime: '7:30 PM onwards',
+      venueName: 'The Velvet Ballroom & Terrace',
+      venueAddress: 'JLN Marg, Jaipur, Rajasthan',
+      dressCode: 'Indo-Western Glam / Shimmer & Velvet',
+      rsvpName: 'Sharma & Kulkarni Families',
+      rsvpPhone: '+91 98XXX XXXXX',
+      schedule: [
+        { title: 'Cocktails & Red Carpet', time: '7:30 PM' },
+        { title: 'Family Dance Performances', time: '8:30 PM' },
+        { title: 'DJ Night & Gala Dinner', time: '10:00 PM' },
+      ],
+    },
+    h1: 'Free Sangeet & Cocktail Night Invitation Card Maker Online',
+    title: 'Free Sangeet & Cocktail Invitation Card Maker (Animated WhatsApp Video & PNG)',
+    description:
+      'Create glamorous Sangeet Night & Cocktail Party invitation cards and Animated Gold Sparkle WhatsApp Videos online for free. Midnight Velvet, Royal Navy & Champagne Rose themes with dress code & DJ itinerary — zero watermark.',
+    keywords:
+      'sangeet invitation card maker free, cocktail night wedding invite maker, animated sangeet whatsapp video invite, sangeet night card template india, digital sangeet invitation no watermark, mehendi sangeet invitation card free',
+    ctaHref: '/wedding-invitation-maker?event=engagement&template=arch&theme=midnightVelvet',
+    ctaLabel: 'Create Sangeet & Cocktail Invite →',
+    badge: 'Glitz, Beats & Sparkles',
+    intro:
+      'Kick off the wedding weekend with high energy! Our free Sangeet & Cocktail Invitation Maker lets you design glamorous evening invites in Midnight Velvet, Royal Navy, or Champagne Rose with Gold Sparkles animation, Indo-Western dress code callouts, and an itinerary for Cocktails, Family Dance Performances, and DJ Night — exported free as an Animated WhatsApp Video, HD 1080×1920 PNG, or PDF.',
+    highlights: [
+      {
+        heading: 'Glamorous Midnight Velvet & Royal Navy Palettes',
+        detail: 'Rich evening-party colors paired with metallic gold borders and shimmering sparkle animations set the tone for Sangeet & Cocktail night.',
+      },
+      {
+        heading: 'Show Off Dress Code & Performance Schedule',
+        detail: 'Highlight "Indo-Western Glam" or "Black & Gold" dress codes plus clear timings for Red Carpet, Dance Performances, and DJ Night.',
+      },
+      {
+        heading: 'Add a Fun Couple Photo in Editorial Arch',
+        detail: 'Drop in your favorite candid couple photo using our built-in Crop & Zoom tool for an unforgettable party invite.',
+      },
+      {
+        heading: 'Instant WhatsApp Group & Status Ready',
+        detail: 'Download the 6-second 9:16 sparkle video or HD PNG and share directly in your friends and cousins WhatsApp groups.',
+      },
+    ],
+    wordingSamples: [
+      {
+        label: 'Fun English Sangeet & Cocktail Invite',
+        text: '🎶 SANGEET & COCKTAIL NIGHT 🥂\n\nPut on your dancing shoes and bring your best moves!\nJoin us to celebrate Ananya & Rohan\n\n📅 Saturday, 21st November 2026\n⏰ 7:30 PM onwards (Dance Performances at 8:30 PM · DJ Night at 10:00 PM)\n📍 The Velvet Ballroom, Jaipur\n✨ Dress Code: Indo-Western Glam / Shimmer\n\nLet’s dance the night away!\n— Sharma & Kulkarni Families',
+      },
+      {
+        label: 'Lively Hinglish Sangeet Message',
+        text: '💃 Shaam-e-Sangeet & Cocktail Night 🥂\n\nNaach-gaane, dhol aur masti ki shaam mein aapka swagat hai!\nAnanya aur Rohan ke Sangeet celebration mein zaroor aayein.\n\n📅 21 November 2026 | ⏰ Shaam 7:30 baje se\n📍 The Velvet Ballroom, Jaipur\n✨ Dress Code: Indo-Western / Party Glam\n\nDance floor par milte hain! 🎶✨',
+      },
+    ],
+    tips: [
+      'Pair the Midnight Velvet or Champagne Rose palette with Gold Sparkles animation for an upscale evening feel.',
+      'Mention the Dance Performances start time clearly so family and friends do not miss the choreographed acts.',
+      'Add a clear Dress Code (e.g., "Indo-Western Glam" or "Cocktail Ethnic") to elevate your Sangeet photos.',
+      'If combining Mehendi and Sangeet on the same evening, list both slots cleanly in the Celebration Schedule section.',
+    ],
+    faqs: [
+      {
+        q: 'Can I create a dark-gold or glamorous evening Sangeet card for free?',
+        a: 'Yes! Select our Midnight Velvet, Royal Navy, or Champagne Rose palette with Gold Sparkles animation and Editorial Arch or Floral Mandala layout — 100% free with zero watermark.',
+      },
+      {
+        q: 'Can I include DJ Night, Cocktails, and Dance Performance timings on one card?',
+        a: 'Yes. The Celebration Schedule block supports up to 4 custom timed entries right inside the vertical 9:16 card.',
+      },
+      {
+        q: 'Can I make matching Haldi, Mehendi, Sangeet, and Wedding cards together?',
+        a: 'Yes! Enter your bride, groom, and family RSVP details once and switch across ceremonies in the Studio to download a cohesive suite of cards and animated videos.',
+      },
+    ],
+  },
 };
 
 export function generateStaticParams() {
@@ -359,8 +660,9 @@ export default function CeremonyInvitePage({ params }) {
   if (!page) notFound();
 
   const eventPreset = INVITE_EVENTS.find((e) => e.id === page.eventId) || INVITE_EVENTS[0];
-  const theme = INVITE_THEMES[eventPreset.defaultTheme] || INVITE_THEMES.royalMaroon;
-  const sample = eventPreset.sample;
+  const displayName = page.displayName || eventPreset.name;
+  const theme = INVITE_THEMES[page.themeKey || eventPreset.defaultTheme] || INVITE_THEMES.royalMaroon;
+  const sample = page.sampleOverride || eventPreset.sample;
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -441,7 +743,7 @@ export default function CeremonyInvitePage({ params }) {
           <span>/</span>
           <Link href="/wedding-invitation-maker" className="hover:text-purple-700 hover:underline">Wedding Invitation Maker</Link>
           <span>/</span>
-          <span className="text-foreground font-medium">{eventPreset.name}</span>
+          <span className="text-foreground font-medium">{displayName}</span>
         </nav>
 
         <article className="space-y-10">
@@ -542,7 +844,7 @@ export default function CeremonyInvitePage({ params }) {
           {/* Key Features / Highlights */}
           <section>
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
-              Why Make Your {eventPreset.name} Invite Here?
+              Why Make Your {displayName} Here?
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {page.highlights.map((item) => (
@@ -558,10 +860,10 @@ export default function CeremonyInvitePage({ params }) {
           <section className="space-y-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
-                Ready-to-Copy {eventPreset.shortName} WhatsApp Invitation Wording
+                Ready-to-Copy {displayName} WhatsApp Wording
               </h2>
               <p className="text-sm text-muted-foreground">
-                Pair your downloaded card or Animated Video with one of these warm WhatsApp messages (English &amp; Hinglish):
+                Pair your downloaded card or Animated Video with one of these warm WhatsApp messages:
               </p>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
@@ -581,7 +883,7 @@ export default function CeremonyInvitePage({ params }) {
           {/* Practical Tips */}
           <section className="rounded-xl border border-purple-100 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-4 text-gray-900">
-              Tips for Designing a Memorable {eventPreset.name} Card
+              Tips for Designing a Memorable {displayName}
             </h2>
             <ul className="space-y-3">
               {page.tips.map((tip, idx) => (
@@ -633,7 +935,7 @@ export default function CeremonyInvitePage({ params }) {
                     href={`/wedding-invitation-maker/${slug}`}
                     className="rounded-xl border border-purple-100 bg-white p-4 hover:border-purple-300 hover:shadow-sm transition-all"
                   >
-                    <h3 className="font-bold text-sm text-gray-900">{preset?.name || slug} Invite →</h3>
+                    <h3 className="font-bold text-sm text-gray-900">{data.displayName || preset?.name || slug} →</h3>
                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{data.description}</p>
                   </Link>
                 );
@@ -644,7 +946,7 @@ export default function CeremonyInvitePage({ params }) {
           {/* Bottom CTA */}
           <div className="text-center py-7 rounded-2xl bg-purple-50/70 border border-purple-200 px-6">
             <h2 className="text-xl font-bold text-gray-900 mb-2">
-              Ready to Create Your {eventPreset.name} Card?
+              Ready to Create Your {displayName}?
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
               Customize couple names, date, venue, photo &amp; animation in 2 minutes — download HD PNG, PDF &amp; Animated WhatsApp Video free.
@@ -669,6 +971,15 @@ export default function CeremonyInvitePage({ params }) {
             <Link href="/wedding-invitation-maker" className="hover:text-purple-700 hover:underline">
               Wedding Invite Studio
             </Link>
+            <Link href="/wedding-invitation-maker/animated-whatsapp-invite" className="hover:text-purple-700 hover:underline">
+              Animated WhatsApp Invite
+            </Link>
+            <Link href="/wedding-invitation-maker/hindu-wedding-card" className="hover:text-purple-700 hover:underline">
+              Hindu Wedding Card
+            </Link>
+            <Link href="/wedding-invitation-maker/muslim-nikah-invitation" className="hover:text-purple-700 hover:underline">
+              Muslim Nikah Invite
+            </Link>
             <Link href="/wedding-invitation-maker/save-the-date" className="hover:text-purple-700 hover:underline">
               Save the Date
             </Link>
@@ -676,13 +987,16 @@ export default function CeremonyInvitePage({ params }) {
               Engagement / Sagai
             </Link>
             <Link href="/wedding-invitation-maker/roka-ceremony" className="hover:text-purple-700 hover:underline">
-              Roka Ceremony
+              Roka
             </Link>
             <Link href="/wedding-invitation-maker/haldi-ceremony" className="hover:text-purple-700 hover:underline">
-              Haldi Ceremony
+              Haldi
             </Link>
             <Link href="/wedding-invitation-maker/mehendi-ceremony" className="hover:text-purple-700 hover:underline">
-              Mehendi Ceremony
+              Mehendi
+            </Link>
+            <Link href="/wedding-invitation-maker/sangeet-cocktail-invite" className="hover:text-purple-700 hover:underline">
+              Sangeet &amp; Cocktail
             </Link>
             <Link href="/" className="hover:text-purple-700 hover:underline">
               Marriage Biodata Maker

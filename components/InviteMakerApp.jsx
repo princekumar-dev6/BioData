@@ -906,11 +906,15 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
         <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-purple-700 hover:underline">Marriage Biodata Maker</Link>
-            <Link href="/wedding-invitation-maker/save-the-date" className="hover:text-purple-700 hover:underline">Save the Date Maker</Link>
-            <Link href="/wedding-invitation-maker/roka-ceremony" className="hover:text-purple-700 hover:underline">Roka Invites</Link>
-            <Link href="/wedding-invitation-maker/haldi-ceremony" className="hover:text-purple-700 hover:underline">Haldi Invites</Link>
-            <Link href="/wedding-invitation-maker/mehendi-ceremony" className="hover:text-purple-700 hover:underline">Mehendi Invites</Link>
-            <Link href="/wedding-invitation-maker/engagement-invitation" className="hover:text-purple-700 hover:underline">Engagement Invites</Link>
+            <Link href="/wedding-invitation-maker/animated-whatsapp-invite" className="hover:text-purple-700 hover:underline">Animated WhatsApp Video</Link>
+            <Link href="/wedding-invitation-maker/hindu-wedding-card" className="hover:text-purple-700 hover:underline">Hindu Wedding Card</Link>
+            <Link href="/wedding-invitation-maker/muslim-nikah-invitation" className="hover:text-purple-700 hover:underline">Muslim Nikah Invite</Link>
+            <Link href="/wedding-invitation-maker/save-the-date" className="hover:text-purple-700 hover:underline">Save the Date</Link>
+            <Link href="/wedding-invitation-maker/engagement-invitation" className="hover:text-purple-700 hover:underline">Engagement / Sagai</Link>
+            <Link href="/wedding-invitation-maker/roka-ceremony" className="hover:text-purple-700 hover:underline">Roka</Link>
+            <Link href="/wedding-invitation-maker/haldi-ceremony" className="hover:text-purple-700 hover:underline">Haldi</Link>
+            <Link href="/wedding-invitation-maker/mehendi-ceremony" className="hover:text-purple-700 hover:underline">Mehendi</Link>
+            <Link href="/wedding-invitation-maker/sangeet-cocktail-invite" className="hover:text-purple-700 hover:underline">Sangeet &amp; Cocktail</Link>
             <Link href="/privacy-policy" className="hover:text-purple-700 hover:underline">Privacy Policy</Link>
           </div>
           <p className="text-xs text-muted-foreground text-center">
