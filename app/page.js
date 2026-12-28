@@ -4,7 +4,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Free Marriage Biodata Maker Online | PDF, Word & PNG Download',
   description:
-    'Create a free marriage biodata online in 2 minutes. 32+ Indian shaadi biodata designs in English, Hindi, Marathi & Gujarati with photo crop, smart bio writer, privacy mask, and instant watermark-free PDF, editable Word (.docx) & PNG download.',
+    'Create a free marriage biodata online in 2 minutes. 64+ Indian shaadi biodata designs in 10 Indian languages (English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Punjabi & Malayalam) with photo crop, smart bio writer, privacy mask, instant PDF, editable Word (.docx) & PNG — plus free Animated WhatsApp Wedding & Ceremony Invites.',
+  keywords:
+    'free marriage biodata maker, how to create free bio data, marriage biodata format pdf, marriage biodata format in word docx, shaadi biodata maker online, indian matrimonial biodata maker, marriage biodata in hindi marathi gujarati bengali tamil telugu kannada punjabi malayalam, free wedding invitation card maker, animated whatsapp wedding invite free, save the date roka haldi mehendi card maker',
   alternates: {
     canonical: '/',
   },
@@ -16,8 +18,8 @@ const HOME_FAQS = [
     a: 'Fill in your personal, horoscope, education, career, family, and contact details in the form above (or click Load Groom/Bride Sample), pick your language, template, and color theme, crop and add up to 4 photos, and click Download PDF, Word (.docx), or PNG Image. Zero signup, zero watermark.',
   },
   {
-    q: 'Can I create my marriage biodata in Hindi, Marathi, or Gujarati?',
-    a: 'Yes! Use the Language switcher above the live preview to switch all section headings and field labels between English, हिंदी (Hindi), मराठी (Marathi), and ગુજરાતી (Gujarati) across PDF, Word (.docx), and PNG exports.',
+    q: 'Which Indian languages are supported in the Marriage Biodata Maker?',
+    a: 'All 10 major Indian languages are built in: English, हिंदी (Hindi), मराठी (Marathi), ગુજરાતી (Gujarati), বাংলা (Bengali), தமிழ் (Tamil), తెలుగు (Telugu), ಕನ್ನಡ (Kannada), ਪੰਜਾਬੀ (Punjabi), and മലയാളം (Malayalam) — working cleanly across PDF, editable Word (.docx), and PNG exports.',
   },
   {
     q: 'Can I hide my phone number and address before sharing in WhatsApp groups?',
@@ -29,11 +31,15 @@ const HOME_FAQS = [
   },
   {
     q: 'Does this marriage biodata maker work for Hindu, Muslim, Sikh, Christian, and Jain families?',
-    a: 'Yes. Switch the top header blessing between Shri Ganeshay Namah, Om, Bismillah, Ik Onkar, Namokar (Jain), With God\'s Grace, or None — and reorder sections or leave any optional field blank.',
+    a: 'Yes. Pick from 8 layouts including Royal Jharokha, Floral Mandala, Islamic Arabesque, and South Indian Temple Gold SVG frames, switch headers between Shri Ganeshay Namah, Om, Bismillah, Ik Onkar, Namokar (Jain), or With God\'s Grace, and leave any optional field blank.',
   },
   {
     q: 'Can I download an editable Microsoft Word (.docx) file as well as PDF and PNG?',
     a: 'Yes! Click Word (.docx) to generate a formatted, fully editable Word document right in your browser, or download a compact A4 PDF or HD PNG image for instant WhatsApp sharing and printing.',
+  },
+  {
+    q: 'Can I also make free Wedding, Save-the-Date, Roka, Haldi, Mehendi & Animated WhatsApp Invites here?',
+    a: 'Yes! Open our dedicated Wedding Invite Studio (/wedding-invitation-maker) to create 9:16 vertical digital cards and 6-second Animated WhatsApp Video Invites with floating petals, gold sparkles, or falling marigolds — 100% free with zero watermark.',
   },
 ];
 
@@ -41,9 +47,9 @@ export default function Home() {
   const webAppJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'FreeShaadiBiodata — Free Marriage Biodata Maker',
+    name: 'FreeShaadiBiodata — Free Marriage Biodata & Wedding Invite Maker',
     description:
-      'Free online Indian marriage biodata maker in 10 Indian languages. 8 layouts (including Jharokha, Mandala, Arabesque & Temple SVG frames), 8 color themes, photo crop, privacy mask, and instant watermark-free PDF, Word (.docx) & PNG download.',
+      'Free online Indian marriage biodata maker in 10 Indian languages (8 layouts including Jharokha, Mandala, Arabesque & Temple SVG frames, 8 color themes, photo crop, privacy mask, PDF, Word .docx & PNG) plus a separate Wedding & Animated WhatsApp Invitation Card Studio.',
     url: 'https://www.freeshaadibiodata.in',
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'Any',
@@ -119,7 +125,7 @@ export default function Home() {
           <div className="max-w-5xl mx-auto px-4 py-14 space-y-14">
 
             {/* Separate Section Showcase: Wedding, Save-the-Date, Roka, Haldi, Mehendi & Animated WhatsApp Invites */}
-            <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 via-rose-50/60 to-purple-50/80 p-6 sm:p-8 shadow-sm">
+            <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 via-rose-50/60 to-purple-50/80 p-5 sm:p-8 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
                 <div className="space-y-1.5 max-w-2xl">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-200">
@@ -178,12 +184,12 @@ export default function Home() {
                   {
                     step: '2',
                     title: 'Pick Language, Design & Photo',
-                    desc: 'Choose English, हिंदी, मराठी, or ગુજરાતી, switch across 4 templates × 8 wedding color themes, pick your community blessing, and add up to 4 photos.',
+                    desc: 'Choose from 10 Indian languages, switch across 8 layouts × 8 wedding color themes (64+ designs including Jharokha, Mandala, Arabesque & Temple SVG frames), and crop up to 4 photos.',
                   },
                   {
                     step: '3',
-                    title: 'Download Free PDF or PNG',
-                    desc: 'Save a compact WhatsApp-ready A4 PDF or HD PNG image, or print directly — 100% free forever with zero watermark and zero signup.',
+                    title: 'Download Free PDF, Word or PNG',
+                    desc: 'Save a compact WhatsApp-ready A4 PDF, editable Microsoft Word (.docx), or HD PNG image, or print directly — 100% free forever with zero watermark and zero signup.',
                   },
                 ].map((item) => (
                   <div key={item.step} className="bg-white rounded-xl border p-5 shadow-sm flex flex-col items-center text-center gap-2">
@@ -198,7 +204,7 @@ export default function Home() {
             </div>
 
             {/* What to Include in a Marriage Biodata */}
-            <div className="bg-white rounded-2xl border p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border p-5 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold mb-3 text-gray-900">
                 What Should Be Included in an Indian Marriage Biodata?
               </h2>
@@ -227,13 +233,17 @@ export default function Home() {
                 <div className="rounded-lg bg-purple-50/50 border border-purple-100 p-4">
                   <h3 className="font-semibold text-purple-900 mb-1.5">4. Photos &amp; Contact</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Parent or personal phone number, city/locality (skip full PIN for privacy), warm About Me, partner expectations, and 1–4 well-lit solo photos.
+                    Parent or personal phone number, city/area (skip full PIN for privacy), warm About Me, partner expectations, and 1–4 well-lit solo photos.
                   </p>
                 </div>
               </div>
-              <div className="mt-5 flex flex-wrap gap-3 text-sm">
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm">
                 <Link href="/templates" className="font-semibold text-purple-700 hover:underline">
-                  Explore 32+ Free Templates →
+                  Explore 64+ Free Templates →
+                </Link>
+                <span className="text-gray-300">|</span>
+                <Link href="/wedding-invitation-maker" className="font-semibold text-amber-800 hover:underline">
+                  Wedding &amp; Animated WhatsApp Invites →
                 </Link>
                 <span className="text-gray-300">|</span>
                 <Link href="/how-to-create-marriage-biodata" className="font-semibold text-purple-700 hover:underline">

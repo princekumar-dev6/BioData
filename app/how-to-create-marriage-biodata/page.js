@@ -3,16 +3,16 @@ import Link from 'next/link';
 export const metadata = {
   title: 'How to Create Free Bio Data for Marriage (2026 Guide)',
   description:
-    'Learn how to create a free bio data for marriage step by step. Complete checklist of personal, horoscope, education, career & family sections, photo guidelines, common mistakes, and free PDF maker.',
+    'Learn how to create a free bio data for marriage step by step in 10 Indian languages. Complete checklist of personal, horoscope, education, career & family sections, photo crop & privacy tips, and free PDF, editable Word (.docx) & PNG maker.',
   keywords:
-    'how to create free bio data, how to create marriage biodata, how to make biodata for marriage free, marriage biodata writing tips, shaadi biodata guide',
+    'how to create free bio data, how to create marriage biodata, how to make biodata for marriage free, marriage biodata writing tips, shaadi biodata guide, marriage biodata format pdf word, biodata maker 10 indian languages, privacy mask biodata',
   alternates: {
     canonical: '/how-to-create-marriage-biodata',
   },
   openGraph: {
     title: 'How to Create Free Bio Data for Marriage Online (2026 Guide)',
     description:
-      'Step-by-step guide on how to write and create a free marriage biodata PDF — includes checklist, photo tips, and mistakes to avoid.',
+      'Step-by-step guide on how to write and create a free marriage biodata PDF, editable Word (.docx) & PNG — includes checklist, photo tips, and mistakes to avoid.',
     type: 'article',
     locale: 'en_IN',
     url: '/how-to-create-marriage-biodata',
@@ -31,7 +31,7 @@ export const metadata = {
 const GUIDE_FAQS = [
   {
     q: 'How can I create a bio data for free on my phone?',
-    a: 'Open FreeShaadiBiodata.in in Chrome or Safari on your phone, enter your details across the 5 tabs (Personal, Career, Family, About, Photos), pick a theme, and tap Download PDF. No app download or login is needed.',
+    a: 'Open FreeShaadiBiodata.in in Chrome or Safari on your phone, enter your details across the 5 tabs (Personal, Career, Family, About, Photos), pick from 10 Indian languages and 64+ designs, and tap Download PDF, Word (.docx), or PNG. No app download or login is needed.',
   },
   {
     q: 'What is the difference between a job resume and a marriage biodata?',
@@ -39,7 +39,7 @@ const GUIDE_FAQS = [
   },
   {
     q: 'Should I put my full home address and personal phone number in a marriage biodata?',
-    a: 'For initial sharing on WhatsApp or family groups, it is safer to mention only your city and area (e.g., "Kothrud, Pune") and a parent\'s contact number. You can share full address details once both families connect.',
+    a: 'For initial sharing on WhatsApp or family groups, it is safer to enable our built-in Privacy Mask Mode or mention only your city and area (e.g., "Kothrud, Pune") and a parent\'s contact number. You can share full address details once both families connect.',
   },
   {
     q: 'How long should a marriage biodata be?',
@@ -120,33 +120,33 @@ export default function HowToCreateMarriageBiodataPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+      <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center gradient-primary shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
             </div>
-            <div>
-              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
-              <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Creator</p>
+            <div className="min-w-0">
+              <span className="text-base sm:text-lg font-bold font-playfair gradient-text block leading-tight truncate">FreeShaadiBiodata</span>
+              <p className="hidden sm:block text-[10px] text-muted-foreground leading-tight truncate">Free Marriage Biodata Creator</p>
             </div>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/templates" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <Link href="/templates" className="hidden md:inline text-sm text-gray-600 hover:text-purple-700">
               Templates
             </Link>
             <Link href="/wedding-invitation-maker" className="hidden sm:inline text-sm font-semibold text-purple-700 hover:underline">
               Wedding Invites
             </Link>
-            <Link href="/marriage-biodata-samples" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+            <Link href="/marriage-biodata-samples" className="hidden md:inline text-sm text-gray-600 hover:text-purple-700">
               Samples
             </Link>
-            <Link href="/biodata-kaise-banaye" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+            <Link href="/biodata-kaise-banaye" className="hidden md:inline text-sm text-gray-600 hover:text-purple-700">
               Hindi Guide
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 text-white gradient-primary hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-medium h-9 px-3 sm:px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap"
             >
               Create Free Biodata →
             </Link>
@@ -293,11 +293,11 @@ export default function HowToCreateMarriageBiodataPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               {[
                 ['Making it 3–4 pages long', 'Most relatives scan a biodata on WhatsApp in 30 seconds. Stick to 1 page of details plus 1 photo page.'],
-                ['Sending editable Word (.docx) files', 'Word files lose fonts and margins on smartphones. Always share a locked PDF.'],
+                ['Sharing unformatted Word files on WhatsApp', 'Download editable Word (.docx) if you want offline tweaks, but always share the locked PDF on WhatsApp so fonts and margins never break on smartphones.'],
                 ['Using group photos or heavy filters', 'Use 1–3 clear, natural-light solo photos (one traditional, one formal/smart-casual). Skip sunglasses and cropped party pics.'],
                 ['Writing generic hobbies', 'Replace "music, movies, travelling" with real interests like "playing badminton, South Indian cooking, weekend trekking".'],
                 ['Exaggerating salary or height', 'Honest, accurate numbers build long-term trust and prevent awkwardness when families meet.'],
-                ['Sharing full residential address publicly', 'Write neighborhood + city (e.g., "Indiranagar, Bengaluru") instead of your full street address and PIN code.'],
+                ['Sharing full residential address publicly', 'Write neighborhood + city (e.g., "Indiranagar, Bengaluru") or enable our Privacy Mask Mode instead of exposing your full street address and PIN code.'],
                 ['Uploading personal data to shady apps', 'Many free sites store your phone number and photos on their servers to sell leads. Prefer a browser-only tool.'],
               ].map(([mistake, fix]) => (
                 <div key={mistake} className="bg-white rounded-xl border p-4 shadow-sm">
@@ -327,7 +327,7 @@ export default function HowToCreateMarriageBiodataPage() {
               Create Your Free Marriage Biodata PDF Now
             </h2>
             <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-5">
-              Start filling in your details with instant live preview and download a clean, watermark-free PDF in 2 minutes.
+              Start filling in your details with instant live preview and download a clean, watermark-free PDF, Word (.docx) or PNG in 2 minutes.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
@@ -351,13 +351,14 @@ export default function HowToCreateMarriageBiodataPage() {
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-purple-700 hover:underline">Biodata Maker</Link>
+            <Link href="/wedding-invitation-maker" className="font-semibold text-purple-700 hover:underline">Wedding &amp; WhatsApp Invites</Link>
             <Link href="/biodata-kaise-banaye" className="hover:text-purple-700 hover:underline">Biodata Kaise Banaye (Hindi)</Link>
             <Link href="/marriage-biodata-samples" className="hover:text-purple-700 hover:underline">Biodata Samples</Link>
             <Link href="/marriage-biodata-format" className="hover:text-purple-700 hover:underline">Marriage Biodata Format</Link>
             <Link href="/privacy-policy" className="hover:text-purple-700 hover:underline">Privacy Policy</Link>
           </div>
-          <p className="text-xs text-muted-foreground">
-            FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Shaadi Biodata Maker Online
+          <p className="text-xs text-muted-foreground text-center">
+            FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Shaadi Biodata &amp; Wedding Invitation Maker
           </p>
         </div>
       </footer>

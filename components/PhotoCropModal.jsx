@@ -74,8 +74,10 @@ export default function PhotoCropModal({ imageSrc, onCancel, onConfirm, photoSha
 
   const handlePointerMove = (e) => {
     if (!dragging) return;
-    const dx = e.clientX - dragStartRef.current.x;
-    const dy = e.clientY - dragStartRef.current.y;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = rect.width > 0 ? FRAME_W / rect.width : 1;
+    const dx = (e.clientX - dragStartRef.current.x) * ratio;
+    const dy = (e.clientY - dragStartRef.current.y) * ratio;
     setOffset({
       x: dragStartRef.current.ox + dx,
       y: dragStartRef.current.oy + dy,
@@ -119,32 +121,32 @@ export default function PhotoCropModal({ imageSrc, onCancel, onConfirm, photoSha
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Crop and Zoom Photo"
     >
-      <div className="bg-white rounded-2xl shadow-2xl border border-purple-100 max-w-md w-full overflow-hidden">
-        <div className="px-5 py-3.5 border-b flex items-center justify-between gradient-primary text-white">
+      <div className="bg-white rounded-2xl shadow-2xl border border-purple-100 max-w-md w-full max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="px-4 sm:px-5 py-3 border-b flex items-center justify-between gradient-primary text-white shrink-0">
           <div>
-            <h3 className="font-bold text-base">Crop &amp; Position Photo</h3>
+            <h3 className="font-bold text-sm sm:text-base">Crop &amp; Position Photo</h3>
             <p className="text-[11px] text-white/80">Drag to center your face · Use slider to zoom</p>
           </div>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Close crop dialog"
-            className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"
+            className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0"
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className="p-5 flex flex-col items-center gap-4">
+        <div className="p-4 sm:p-5 flex flex-col items-center gap-3.5 sm:gap-4 overflow-y-auto">
           {/* Interactive Canvas */}
           <div
-            className="relative select-none touch-none rounded-xl overflow-hidden shadow-inner border-2 border-purple-300 bg-slate-100 cursor-grab active:cursor-grabbing"
-            style={{ width: `${FRAME_W}px`, height: `${FRAME_H}px` }}
+            className="relative select-none touch-none rounded-xl overflow-hidden shadow-inner border-2 border-purple-300 bg-slate-100 cursor-grab active:cursor-grabbing w-full max-w-[270px]"
+            style={{ aspectRatio: `${FRAME_W} / ${FRAME_H}` }}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
@@ -162,8 +164,8 @@ export default function PhotoCropModal({ imageSrc, onCancel, onConfirm, photoSha
                 className="pointer-events-none absolute inset-0 flex items-center justify-center"
               >
                 <div
-                  className="rounded-full border-2 border-dashed border-white/85"
-                  style={{ width: '240px', height: '240px', boxShadow: '0 0 0 999px rgba(0,0,0,0.22)' }}
+                  className="rounded-full border-2 border-dashed border-white/85 w-[88%] aspect-square"
+                  style={{ boxShadow: '0 0 0 999px rgba(0,0,0,0.22)' }}
                 />
               </div>
             )}

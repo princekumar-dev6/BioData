@@ -6,7 +6,7 @@ export const metadata = {
   description:
     'Create free Indian Wedding, Save-the-Date, Engagement, Roka, Haldi & Mehendi invitation cards online. Download 9:16 Animated WhatsApp Video Invites, HD 1080×1920 PNG & PDF with zero watermark and no signup.',
   keywords:
-    'free wedding invitation maker india, animated whatsapp wedding invite free, save the date card maker free, roka ceremony invitation maker, haldi ceremony invitation card free, mehendi invitation maker online, engagement invitation card maker free, digital shaadi card maker no watermark',
+    'free wedding invitation maker india, animated whatsapp wedding invite free, indian wedding video invitation maker free, save the date card maker free, roka ceremony invitation maker, haldi ceremony invitation card free, mehendi invitation maker online, engagement invitation card maker free, digital shaadi card maker no watermark, hindu wedding card maker online, muslim nikah invitation card maker, digital lagna patrika maker, sangeet invitation card free, whatsapp status wedding invite',
   alternates: {
     canonical: '/wedding-invitation-maker',
   },

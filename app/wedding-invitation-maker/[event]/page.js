@@ -401,14 +401,14 @@ export default function CeremonyInvitePage({ params }) {
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center gradient-primary shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
             </div>
-            <div>
-              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
-              <p className="text-[10px] text-muted-foreground -mt-0.5">Wedding &amp; Ceremony Invite Studio</p>
+            <div className="min-w-0">
+              <span className="text-base sm:text-lg font-bold font-playfair gradient-text block leading-tight truncate">FreeShaadiBiodata</span>
+              <p className="hidden sm:block text-[10px] text-muted-foreground leading-tight truncate">Wedding &amp; Ceremony Invite Studio</p>
             </div>
           </Link>
 
@@ -426,7 +426,7 @@ export default function CeremonyInvitePage({ params }) {
 
           <Link
             href={page.ctaHref}
-            className="inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-semibold h-9 px-3.5 text-white gradient-primary hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-semibold h-9 px-3 sm:px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
           >
             Open Studio →
           </Link>
@@ -434,7 +434,7 @@ export default function CeremonyInvitePage({ params }) {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 py-10">
+      <main className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground flex flex-wrap items-center gap-2 mb-6">
           <Link href="/" className="hover:text-purple-700 hover:underline">Home</Link>
@@ -451,7 +451,7 @@ export default function CeremonyInvitePage({ params }) {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800">
                 ✨ {page.badge} · 100% Free &amp; Zero Watermark
               </span>
-              <h1 className="text-3xl sm:text-4xl font-bold font-playfair gradient-text leading-tight">
+              <h1 className="text-2xl sm:text-4xl font-bold font-playfair gradient-text leading-tight">
                 {page.h1}
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -460,13 +460,13 @@ export default function CeremonyInvitePage({ params }) {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href={page.ctaHref}
-                  className="inline-flex items-center justify-center rounded-md text-sm sm:text-base font-semibold h-11 px-6 text-white gradient-primary shadow-md hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center rounded-md text-sm sm:text-base font-semibold h-11 px-5 sm:px-6 text-white gradient-primary shadow-md hover:opacity-90 transition-opacity"
                 >
                   {page.ctaLabel}
                 </Link>
                 <Link
                   href="/wedding-invitation-maker"
-                  className="inline-flex items-center justify-center rounded-md text-sm font-medium h-11 px-5 bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition-colors"
+                  className="inline-flex items-center justify-center rounded-md text-sm font-medium h-11 px-4 sm:px-5 bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition-colors"
                 >
                   Explore All 6 Ceremonies
                 </Link>
@@ -479,7 +479,7 @@ export default function CeremonyInvitePage({ params }) {
             {/* Live Styled Vertical 9:16 Sample Card Preview */}
             <div className="md:col-span-5 flex justify-center">
               <div
-                className="w-[270px] rounded-2xl p-3 shadow-xl border"
+                className="w-full max-w-[270px] rounded-2xl p-3 shadow-xl border"
                 style={{
                   background: theme.bgGrad,
                   borderColor: theme.border,
@@ -566,11 +566,11 @@ export default function CeremonyInvitePage({ params }) {
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               {page.wordingSamples.map((w) => (
-                <div key={w.label} className="rounded-xl border border-purple-100 bg-white p-5 shadow-sm flex flex-col">
+                <div key={w.label} className="rounded-xl border border-purple-100 bg-white p-4 sm:p-5 shadow-sm flex flex-col min-w-0">
                   <span className="text-xs font-bold uppercase tracking-wider text-purple-700 mb-2">
                     {w.label}
                   </span>
-                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-gray-700 leading-relaxed bg-purple-50/40 rounded-lg p-3.5 border border-purple-100 flex-1">
+                  <pre className="whitespace-pre-wrap break-words font-sans text-xs sm:text-sm text-gray-700 leading-relaxed bg-purple-50/40 rounded-lg p-3.5 border border-purple-100 flex-1 overflow-x-auto">
                     {w.text}
                   </pre>
                 </div>

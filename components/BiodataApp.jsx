@@ -164,7 +164,7 @@ const createInitialProfile = (name = 'My Biodata', data = DEFAULT_FORM_DATA) => 
 // CONTAINER-AWARE RESPONSIVE PREVIEW SCALER
 // ============================================================
 
-const ScaledPreview = ({ children }) => {
+const ScaledPreview = ({ children, visibleTrigger }) => {
   const containerRef = useRef(null);
   const [scale, setScale] = useState(1);
 
@@ -176,20 +176,27 @@ const ScaledPreview = ({ children }) => {
       const availableWidth = el.clientWidth;
       if (availableWidth > 0 && availableWidth < 595) {
         setScale(Math.max(availableWidth / 595, 0.35));
-      } else {
+      } else if (availableWidth >= 595) {
         setScale(1);
       }
     };
 
     updateScale();
+    const raf = requestAnimationFrame(updateScale);
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(updateScale);
       ro.observe(el);
-      return () => ro.disconnect();
+      return () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+      };
     }
     window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateScale);
+    };
+  }, [visibleTrigger]);
 
   const scaledHeight = Math.ceil(842 * scale);
 
@@ -228,8 +235,8 @@ const ScaledPreview = ({ children }) => {
 // ============================================================
 
 const FormField = ({ label, field, placeholder, type = 'text', value, onChange, ...props }) => (
-  <div className="space-y-1.5">
-    <Label htmlFor={field} className="text-sm font-medium text-foreground">{label}</Label>
+  <div className="space-y-1.5 min-w-0">
+    <Label htmlFor={field} className="text-xs sm:text-sm font-medium text-foreground block truncate">{label}</Label>
     <Input
       id={field}
       type={type}
@@ -243,8 +250,8 @@ const FormField = ({ label, field, placeholder, type = 'text', value, onChange, 
 );
 
 const FormSelectField = ({ label, field, options, placeholder, value, onChange }) => (
-  <div className="space-y-1.5">
-    <Label className="text-sm font-medium text-foreground">{label}</Label>
+  <div className="space-y-1.5 min-w-0">
+    <Label className="text-xs sm:text-sm font-medium text-foreground block truncate">{label}</Label>
     <Select value={value || ''} onValueChange={(v) => onChange(field, v === '__clear__' ? '' : v)}>
       <SelectTrigger className="h-10 bg-white border-border focus:border-purple-400 focus:ring-purple-200">
         <SelectValue placeholder={placeholder || `Select ${label}`} />
@@ -260,8 +267,8 @@ const FormSelectField = ({ label, field, options, placeholder, value, onChange }
 );
 
 const FormTextareaField = ({ label, field, placeholder, rows = 3, value, onChange }) => (
-  <div className="space-y-1.5">
-    <Label htmlFor={field} className="text-sm font-medium text-foreground">{label}</Label>
+  <div className="space-y-1.5 min-w-0">
+    <Label htmlFor={field} className="text-xs sm:text-sm font-medium text-foreground">{label}</Label>
     <Textarea
       id={field}
       value={value || ''}
@@ -296,18 +303,18 @@ const CustomFieldsEditor = ({ fields, onUpdate, showAddAtTop }) => {
           </Button>
         </div>
         {fields.map((field, idx) => (
-          <div key={idx} className="flex items-center gap-2">
+          <div key={idx} className="flex items-center gap-1.5 sm:gap-2">
             <Input
               value={field.label}
               onChange={(e) => updateFieldData(idx, 'label', e.target.value)}
               placeholder="Label (e.g., Mama)"
-              className="h-9 text-sm flex-1 bg-purple-50/50 border-purple-100 rounded-full px-4 focus:border-purple-400 focus:ring-purple-200"
+              className="h-9 text-sm flex-1 min-w-0 bg-purple-50/50 border-purple-100 rounded-full px-3 sm:px-4 focus:border-purple-400 focus:ring-purple-200"
             />
             <Input
               value={field.value}
               onChange={(e) => updateFieldData(idx, 'value', e.target.value)}
               placeholder="Value"
-              className="h-9 text-sm flex-1 bg-purple-50/50 border-purple-100 rounded-full px-4 focus:border-purple-400 focus:ring-purple-200"
+              className="h-9 text-sm flex-1 min-w-0 bg-purple-50/50 border-purple-100 rounded-full px-3 sm:px-4 focus:border-purple-400 focus:ring-purple-200"
             />
             <button
               type="button"
@@ -328,18 +335,18 @@ const CustomFieldsEditor = ({ fields, onUpdate, showAddAtTop }) => {
       <Separator className="bg-purple-100" />
       <p className="text-xs font-medium text-muted-foreground">Custom Fields</p>
       {fields.map((field, idx) => (
-        <div key={idx} className="flex items-center gap-2">
+        <div key={idx} className="flex items-center gap-1.5 sm:gap-2">
           <Input
             value={field.label}
             onChange={(e) => updateFieldData(idx, 'label', e.target.value)}
             placeholder="Label (e.g., Kuldaivat)"
-            className="h-9 text-sm flex-1 bg-white"
+            className="h-9 text-sm flex-1 min-w-0 bg-white"
           />
           <Input
             value={field.value}
             onChange={(e) => updateFieldData(idx, 'value', e.target.value)}
             placeholder="Value"
-            className="h-9 text-sm flex-1 bg-white"
+            className="h-9 text-sm flex-1 min-w-0 bg-white"
           />
           <button
             type="button"
@@ -885,14 +892,14 @@ export default function BiodataApp({ children }) {
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md print:hidden">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
-              <FileText size={18} className="text-white" />
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center gradient-primary shrink-0">
+              <FileText size={17} className="text-white" />
             </div>
-            <div>
-              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
-              <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Maker</p>
+            <div className="min-w-0">
+              <span className="text-base sm:text-lg font-bold font-playfair gradient-text block leading-tight truncate">FreeShaadiBiodata</span>
+              <p className="hidden sm:block text-[10px] text-muted-foreground leading-tight truncate">Free Marriage Biodata Maker</p>
             </div>
           </Link>
 
@@ -920,10 +927,10 @@ export default function BiodataApp({ children }) {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/wedding-invitation-maker"
-              className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors"
+              className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors whitespace-nowrap"
             >
               ✨ Invites
             </Link>
@@ -936,16 +943,16 @@ export default function BiodataApp({ children }) {
               variant="outline"
               size="sm"
               onClick={resetForm}
-              className="text-muted-foreground hover:bg-red-50 hover:text-red-600 hover:border-red-200 border-border"
+              className="text-muted-foreground hover:bg-red-50 hover:text-red-600 hover:border-red-200 border-border px-2.5 sm:px-3 text-xs"
             >
-              <RotateCcw size={14} className="mr-1" /> Reset
+              <RotateCcw size={13} className="mr-1" /> Reset
             </Button>
           </div>
         </div>
       </header>
 
       {/* Mobile Edit / Preview Toggle */}
-      <div className="lg:hidden sticky top-[57px] z-40 bg-white/85 backdrop-blur-md border-b px-4 py-2 flex gap-2 print:hidden">
+      <div className="lg:hidden sticky top-[57px] z-40 bg-white/90 backdrop-blur-md border-b px-3 sm:px-4 py-2 flex gap-2 print:hidden">
         <Button
           variant={!showMobilePreview ? 'default' : 'outline'}
           size="sm"
@@ -966,16 +973,16 @@ export default function BiodataApp({ children }) {
 
       {/* Main Content */}
       <main>
-        <div className="max-w-7xl mx-auto px-4 pt-5 pb-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-5 pb-8">
           {/* Visible SEO Hero Heading */}
           <div className="text-center mb-5 max-w-3xl mx-auto print:hidden">
-            <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text">
+            <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text leading-snug">
               Free Marriage Biodata Maker Online — PDF, Word &amp; PNG Download
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
               Make a modern Indian marriage biodata in 10 Indian languages (English, हिंदी, मराठी, ગુજરાતી, বাংলা, தமிழ், తెలుగు, ಕನ್ನಡ, ਪੰਜਾਬੀ, മലയാളം) in 2 minutes. 64+ free designs, photo crop &amp; zoom, smart bio writer, privacy mask &amp; zero watermark.
             </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs">
               <span className="text-muted-foreground">Try a sample:</span>
               <button
                 type="button"
@@ -1006,7 +1013,7 @@ export default function BiodataApp({ children }) {
             </div>
           </div>
 
-          <div className="flex gap-6 items-start">
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
             {/* Form Panel */}
             <div className={`w-full lg:w-[430px] xl:w-[470px] shrink-0 print:hidden ${showMobilePreview ? 'hidden lg:block' : ''}`}>
               <div className="bg-white rounded-xl shadow-sm border overflow-hidden border-border/60">
@@ -1016,13 +1023,13 @@ export default function BiodataApp({ children }) {
                 </div>
 
                 {/* Multiple Profiles & Draft Backup (.json) Toolbar */}
-                <div className="px-3.5 py-2.5 bg-purple-50/50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="px-3 sm:px-3.5 py-2.5 bg-purple-50/50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-1.5 flex-wrap min-w-0">
                     <select
                       aria-label="Switch saved profile"
                       value={currentProfileId}
                       onChange={(e) => switchProfile(e.target.value)}
-                      className="h-7 rounded-md border border-purple-200 bg-white px-2 text-xs font-medium text-gray-800 max-w-[145px]"
+                      className="h-7 rounded-md border border-purple-200 bg-white px-2 text-xs font-medium text-gray-800 max-w-[140px]"
                     >
                       {profiles.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -1078,23 +1085,23 @@ export default function BiodataApp({ children }) {
                 </div>
 
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                  <div className="px-3 pt-3">
-                    <TabsList className="w-full h-auto flex-wrap gap-1 bg-secondary/50 p-1">
+                  <div className="px-2.5 sm:px-3 pt-3">
+                    <TabsList className="w-full h-auto grid grid-cols-5 gap-1 bg-secondary/50 p-1">
                       {tabItems.map(({ value, label, icon: Icon }) => (
                         <TabsTrigger
                           key={value}
                           value={value}
-                          className="flex-1 min-w-0 text-xs gap-1 data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                          className="flex flex-col sm:flex-row items-center justify-center min-w-0 py-1.5 px-1 sm:px-2 text-[10px] sm:text-xs gap-0.5 sm:gap-1 data-[state=active]:bg-white data-[state=active]:shadow-sm"
                           style={{ color: activeTab === value ? '#7C3AED' : undefined }}
                         >
-                          <Icon size={13} />
-                          <span className="hidden sm:inline">{label}</span>
+                          <Icon size={13} className="shrink-0" />
+                          <span className="truncate max-w-full leading-none">{label}</span>
                         </TabsTrigger>
                       ))}
                     </TabsList>
                   </div>
 
-                  <div className="p-4 max-h-[calc(100vh-310px)] overflow-y-auto scrollbar-thin">
+                  <div className="p-3.5 sm:p-4 lg:max-h-[calc(100vh-310px)] lg:overflow-y-auto scrollbar-thin">
                     {/* Personal Tab */}
                     <TabsContent value="personal" className="mt-0 space-y-4">
                       <FormField label="Full Name" field="fullName" placeholder="Enter your full name" value={formData.fullName} onChange={updateField} />
@@ -1107,7 +1114,7 @@ export default function BiodataApp({ children }) {
                         <FormSelectField label="Gender" field="gender" options={GENDER_OPTIONS} placeholder="Select" value={formData.gender} onChange={updateField} />
                       </div>
                       <div className="grid grid-cols-2 gap-3">
-                        <FormField label="Age (Auto-calculated)" field="age" placeholder="e.g., 27" value={formData.age} onChange={updateField} />
+                        <FormField label="Age (Auto)" field="age" placeholder="e.g., 27" value={formData.age} onChange={updateField} />
                         <FormSelectField label="Height" field="height" options={HEIGHT_OPTIONS} placeholder="Select" value={formData.height} onChange={updateField} />
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -1152,7 +1159,7 @@ export default function BiodataApp({ children }) {
                       <FormField label="Occupation / Designation" field="occupation" placeholder="e.g., Software Engineer" value={formData.occupation} onChange={updateField} />
                       <FormField label="Company / Business Name" field="company" placeholder="e.g., Infosys / Family Business" value={formData.company} onChange={updateField} />
                       <div className="grid grid-cols-2 gap-3">
-                        <FormField label="Annual Income (Optional)" field="annualIncome" placeholder="e.g., ₹15–18 LPA" value={formData.annualIncome} onChange={updateField} />
+                        <FormField label="Annual Income (Opt.)" field="annualIncome" placeholder="e.g., ₹15–18 LPA" value={formData.annualIncome} onChange={updateField} />
                         <FormField label="Work Experience" field="totalEXP" placeholder="e.g., 4 years" value={formData.totalEXP} onChange={updateField} />
                       </div>
                       <FormField label="Work Location" field="workLocation" placeholder="e.g., Bengaluru" value={formData.workLocation} onChange={updateField} />
@@ -1181,7 +1188,7 @@ export default function BiodataApp({ children }) {
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         <FormSelectField label="Family Type" field="familyType" options={FAMILY_TYPE_OPTIONS} placeholder="Select" value={formData.familyType} onChange={updateField} />
-                        <FormField label="Native Place / Hometown" field="nativePlace" placeholder="e.g., Jaipur, Rajasthan" value={formData.nativePlace} onChange={updateField} />
+                        <FormField label="Native Place" field="nativePlace" placeholder="e.g., Jaipur, Rajasthan" value={formData.nativePlace} onChange={updateField} />
                       </div>
                     </TabsContent>
 
@@ -1260,13 +1267,13 @@ export default function BiodataApp({ children }) {
                     {/* Photos Tab */}
                     <TabsContent value="photos" className="mt-0 space-y-4">
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <Label className="text-sm font-medium">Photos ({(formData.photos || []).length}/4)</Label>
                           {(formData.photos || []).length < 4 && (
                             <Button
                               variant="outline"
                               size="sm"
-                              className="text-xs rounded-full border-purple-200 !text-purple-700 hover:!bg-purple-50 hover:!text-purple-900 px-4"
+                              className="text-xs rounded-full border-purple-200 !text-purple-700 hover:!bg-purple-50 hover:!text-purple-900 px-3 sm:px-4"
                               onClick={() => fileInputRef.current?.click()}
                             >
                               <Plus size={12} className="mr-1" /> Add &amp; Crop Photo
@@ -1290,7 +1297,7 @@ export default function BiodataApp({ children }) {
                               />
                             </label>
                             {showPhotoOnPage1 && (
-                              <div className="flex items-center justify-between gap-2 pt-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                                 <span className="text-xs text-muted-foreground">Photo Frame:</span>
                                 <div className="flex gap-1.5">
                                   {[
@@ -1318,32 +1325,36 @@ export default function BiodataApp({ children }) {
                           {(formData.photos || []).map((photo, i) => (
                             <div key={i} className="relative group rounded-lg overflow-hidden border border-border" style={{ aspectRatio: '3/4' }}>
                               <img src={photo} alt={`Biodata photo ${i + 1}`} className="w-full h-full object-contain bg-gray-50" />
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100">
+                              {/* Always accessible on touchscreens, hover overlay on desktop */}
+                              <div className="absolute top-1.5 right-1.5 sm:inset-0 sm:bg-black/0 sm:group-hover:bg-black/40 transition-all flex items-center justify-center gap-1.5 sm:opacity-0 sm:group-hover:opacity-100">
                                 <button
                                   type="button"
                                   title="Crop / zoom photo"
+                                  aria-label="Crop photo"
                                   onClick={() => setCropState({ src: photo, replaceIndex: i })}
-                                  className="w-8 h-8 rounded-full bg-white text-purple-700 flex items-center justify-center shadow-lg hover:bg-purple-50"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 text-purple-700 flex items-center justify-center shadow-md hover:bg-purple-50"
                                 >
-                                  <Crop size={14} />
+                                  <Crop size={13} />
                                 </button>
                                 {i !== 0 && (
                                   <button
                                     type="button"
                                     title="Set as main Page 1 photo"
+                                    aria-label="Set as main photo"
                                     onClick={() => makePrimaryPhoto(i)}
-                                    className="w-8 h-8 rounded-full bg-white text-amber-600 flex items-center justify-center shadow-lg hover:bg-amber-50"
+                                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 text-amber-600 flex items-center justify-center shadow-md hover:bg-amber-50"
                                   >
-                                    <Star size={14} />
+                                    <Star size={13} />
                                   </button>
                                 )}
                                 <button
                                   type="button"
                                   title="Remove photo"
+                                  aria-label="Remove photo"
                                   onClick={() => removePhoto(i)}
-                                  className="w-8 h-8 rounded-full bg-white text-red-500 flex items-center justify-center shadow-lg hover:bg-red-50"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 text-red-500 flex items-center justify-center shadow-md hover:bg-red-50"
                                 >
-                                  <Trash2 size={14} />
+                                  <Trash2 size={13} />
                                 </button>
                               </div>
                               <div className="absolute bottom-0 left-0 right-0 bg-black/55 text-white text-[10px] text-center py-1">
@@ -1357,11 +1368,11 @@ export default function BiodataApp({ children }) {
                               role="button"
                               tabIndex={0}
                               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click(); }}
-                              className="rounded-lg border-2 border-dashed flex flex-col items-center justify-center cursor-pointer hover:opacity-75 transition-opacity border-purple-300 bg-purple-50/50"
+                              className="rounded-lg border-2 border-dashed flex flex-col items-center justify-center cursor-pointer hover:opacity-75 transition-opacity border-purple-300 bg-purple-50/50 p-2 text-center"
                               style={{ aspectRatio: '3/4' }}
                               onClick={() => fileInputRef.current?.click()}
                             >
-                              <ImagePlus size={28} className="text-purple-400" />
+                              <ImagePlus size={26} className="text-purple-400" />
                               <span className="text-xs mt-1 text-purple-600 font-medium">Add &amp; Crop Photo</span>
                             </div>
                           )}
@@ -1380,35 +1391,35 @@ export default function BiodataApp({ children }) {
                 </Tabs>
 
                 {/* Desktop & Mobile Export Buttons (PDF, Word .docx, PNG, Print, Share) */}
-                <div className="p-4 border-t border-border/40 space-y-2 bg-muted/30">
+                <div className="p-3.5 sm:p-4 border-t border-border/40 space-y-2 bg-muted/30">
                   <div className="grid grid-cols-2 gap-2">
                     <Button
-                      className="font-semibold h-11 text-white gradient-primary hover:opacity-90 transition-opacity"
+                      className="font-semibold h-11 text-white gradient-primary hover:opacity-90 transition-opacity text-xs sm:text-sm px-2 sm:px-4"
                       onClick={downloadPDF}
                       disabled={isExporting}
                     >
-                      <Download size={15} className="mr-1.5" />
-                      {isExporting ? 'Working...' : 'Download PDF'}
+                      <Download size={15} className="mr-1 sm:mr-1.5 shrink-0" />
+                      <span className="truncate">{isExporting ? 'Working...' : 'Download PDF'}</span>
                     </Button>
                     <Button
                       variant="outline"
-                      className="font-semibold h-11 border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                      className="font-semibold h-11 border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800 text-xs sm:text-sm px-2 sm:px-4"
                       onClick={downloadDOCX}
                       disabled={isExporting}
                     >
-                      <FileType2 size={15} className="mr-1.5" />
-                      Word (.docx)
+                      <FileType2 size={15} className="mr-1 sm:mr-1.5 shrink-0" />
+                      <span className="truncate">Word (.docx)</span>
                     </Button>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <Button variant="outline" size="sm" onClick={downloadImage} disabled={isExporting} className="text-xs">
-                      <ImageIcon size={13} className="mr-1" /> PNG Image
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                    <Button variant="outline" size="sm" onClick={downloadImage} disabled={isExporting} className="text-xs px-2">
+                      <ImageIcon size={13} className="mr-1 shrink-0" /> PNG
                     </Button>
-                    <Button variant="outline" size="sm" onClick={handlePrint} className="text-xs">
-                      <Printer size={13} className="mr-1" /> Print
+                    <Button variant="outline" size="sm" onClick={handlePrint} className="text-xs px-2">
+                      <Printer size={13} className="mr-1 shrink-0" /> Print
                     </Button>
-                    <Button variant="outline" size="sm" onClick={shareWhatsApp} className="text-xs text-green-700 hover:text-green-800">
-                      <Share2 size={13} className="mr-1" /> Share
+                    <Button variant="outline" size="sm" onClick={shareWhatsApp} className="text-xs text-green-700 hover:text-green-800 px-2">
+                      <Share2 size={13} className="mr-1 shrink-0" /> Share
                     </Button>
                   </div>
                 </div>
@@ -1416,13 +1427,13 @@ export default function BiodataApp({ children }) {
             </div>
 
             {/* Preview Panel */}
-            <div className={`flex-1 min-w-0 ${showMobilePreview ? '' : 'hidden lg:block'}`}>
-              <div className="sticky top-[70px]">
-                <div className="flex items-center justify-between mb-3 print:hidden">
+            <div className={`flex-1 w-full min-w-0 ${showMobilePreview ? '' : 'hidden lg:block'}`}>
+              <div className="lg:sticky lg:top-[70px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 print:hidden">
                   <h2 className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
                     <Eye size={14} /> Live A4 Preview
                   </h2>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={() => setPrivacyMode((p) => !p)}
@@ -1442,7 +1453,7 @@ export default function BiodataApp({ children }) {
                 </div>
 
                 {/* Customization Bar */}
-                <div className="mb-3 bg-white/85 rounded-xl border border-border/60 p-3 space-y-2.5 print:hidden">
+                <div className="mb-3 bg-white/85 rounded-xl border border-border/60 p-2.5 sm:p-3 space-y-2.5 print:hidden">
                   {/* Row 1: Language + Template */}
                   <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
                     <div className="flex flex-col items-center gap-1">
@@ -1544,7 +1555,7 @@ export default function BiodataApp({ children }) {
                         id="header-blessing-select"
                         value={selectedHeader}
                         onChange={(e) => setSelectedHeader(e.target.value)}
-                        className="h-7 rounded-md border border-purple-200 bg-white px-2.5 text-xs font-medium text-gray-800 focus:border-purple-400 focus:outline-none"
+                        className="h-7 rounded-md border border-purple-200 bg-white px-2.5 text-xs font-medium text-gray-800 focus:border-purple-400 focus:outline-none max-w-full"
                       >
                         {HEADER_INVOCATIONS.map((h) => (
                           <option key={h.id} value={h.id}>
@@ -1593,14 +1604,13 @@ export default function BiodataApp({ children }) {
                   <div
                     id="biodata-preview"
                     ref={previewScrollRef}
-                    className="overflow-auto rounded-lg space-y-4 print:overflow-visible"
-                    style={{ maxHeight: 'calc(100vh - 150px)' }}
+                    className="lg:max-h-[calc(100vh-150px)] lg:overflow-auto rounded-lg space-y-4 print:overflow-visible"
                   >
                     <div className="print-page">
                       <p className="text-[10px] text-muted-foreground mb-1 font-medium print:hidden">
                         Page 1 — Information
                       </p>
-                      <ScaledPreview>
+                      <ScaledPreview visibleTrigger={showMobilePreview}>
                         <TemplateComponent
                           formData={formData}
                           theme={currentTheme}
@@ -1621,7 +1631,7 @@ export default function BiodataApp({ children }) {
                         <p className="text-[10px] text-muted-foreground mb-1 font-medium print:hidden">
                           Page 2 — Photo Gallery
                         </p>
-                        <ScaledPreview>
+                        <ScaledPreview visibleTrigger={showMobilePreview}>
                           <BiodataPage2 formData={formData} theme={currentTheme} />
                         </ScaledPreview>
                       </div>

@@ -35,7 +35,7 @@ const readFileAsDataUrl = (file) =>
     reader.readAsDataURL(file);
   });
 
-const ResponsiveInviteScaler = ({ children }) => {
+const ResponsiveInviteScaler = ({ children, visibleTrigger }) => {
   const wrapRef = useRef(null);
   const [scale, setScale] = useState(1);
 
@@ -45,20 +45,27 @@ const ResponsiveInviteScaler = ({ children }) => {
     const update = () => {
       const w = el.clientWidth;
       if (w > 0 && w < 405) {
-        setScale(Math.max(w / 405, 0.55));
-      } else {
+        setScale(Math.max(w / 405, 0.5));
+      } else if (w >= 405) {
         setScale(1);
       }
     };
     update();
+    const raf = requestAnimationFrame(update);
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(update);
       ro.observe(el);
-      return () => ro.disconnect();
+      return () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+      };
     }
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', update);
+    };
+  }, [visibleTrigger]);
 
   return (
     <div ref={wrapRef} className="w-full flex justify-center">
@@ -402,14 +409,14 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
-              <FileText size={18} className="text-white" />
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center gradient-primary shrink-0">
+              <FileText size={17} className="text-white" />
             </div>
-            <div>
-              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
-              <p className="text-[10px] text-muted-foreground -mt-0.5">Wedding Cards &amp; Biodata Studio</p>
+            <div className="min-w-0">
+              <span className="text-base sm:text-lg font-bold font-playfair gradient-text block leading-tight truncate">FreeShaadiBiodata</span>
+              <p className="hidden xs:block sm:block text-[10px] text-muted-foreground leading-tight truncate">Wedding Cards &amp; Biodata Studio</p>
             </div>
           </Link>
 
@@ -428,8 +435,14 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={resetToPreset} className="text-xs text-muted-foreground">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link
+              href="/"
+              className="md:hidden inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition-colors whitespace-nowrap"
+            >
+              Biodata
+            </Link>
+            <Button variant="outline" size="sm" onClick={resetToPreset} className="text-xs text-muted-foreground px-2.5 sm:px-3">
               <RotateCcw size={13} className="mr-1" /> Sample
             </Button>
           </div>
@@ -437,7 +450,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       </header>
 
       {/* Mobile Edit / Preview Toggle */}
-      <div className="lg:hidden sticky top-[57px] z-40 bg-white/85 backdrop-blur-md border-b px-4 py-2 flex gap-2">
+      <div className="lg:hidden sticky top-[57px] z-40 bg-white/90 backdrop-blur-md border-b px-3 sm:px-4 py-2 flex gap-2">
         <Button
           variant={!showMobilePreview ? 'default' : 'outline'}
           size="sm"
@@ -457,13 +470,13 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       </div>
 
       <main>
-        <div className="max-w-7xl mx-auto px-4 pt-5 pb-10">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-5 pb-10">
           {/* Visible SEO Hero */}
           <div className="text-center max-w-3xl mx-auto mb-5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-purple-100 text-purple-800 mb-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full bg-purple-100 text-purple-800 mb-2">
               <Sparkles size={12} /> Separate Wedding Cards Studio · 100% Free &amp; Zero Watermark
             </span>
-            <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text">
+            <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text leading-snug">
               Free Indian Wedding, Save-the-Date, Roka, Haldi &amp; Mehendi Card Maker
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
@@ -472,21 +485,21 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
           </div>
 
           {/* Ceremony Selector Bar */}
-          <div className="flex flex-wrap justify-center gap-2 mb-6">
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-5 sm:mb-6">
             {INVITE_EVENTS.map((ev) => (
               <button
                 key={ev.id}
                 type="button"
                 onClick={() => handleSelectEvent(ev.id)}
-                className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 ${
                   eventId === ev.id
-                    ? 'text-white gradient-primary shadow-md scale-[1.02]'
+                    ? 'text-white gradient-primary shadow-md sm:scale-[1.02]'
                     : 'bg-white border border-purple-200 text-gray-700 hover:bg-purple-50'
                 }`}
               >
                 <span>{ev.name}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                  className={`hidden sm:inline text-[10px] px-1.5 py-0.5 rounded-full ${
                     eventId === ev.id ? 'bg-white/20 text-white' : 'bg-purple-50 text-purple-700'
                   }`}
                 >
@@ -507,23 +520,23 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                   <div className="px-3 pt-3">
-                    <TabsList className="w-full bg-secondary/50 p-1 grid grid-cols-3 gap-1">
-                      <TabsTrigger value="couple" className="text-xs gap-1 data-[state=active]:bg-white">
-                        <Heart size={13} /> Couple
+                    <TabsList className="w-full h-auto bg-secondary/50 p-1 grid grid-cols-3 gap-1">
+                      <TabsTrigger value="couple" className="text-[11px] sm:text-xs gap-1 px-1.5 sm:px-3 py-2 data-[state=active]:bg-white whitespace-nowrap">
+                        <Heart size={13} className="shrink-0" /> Couple
                       </TabsTrigger>
-                      <TabsTrigger value="details" className="text-xs gap-1 data-[state=active]:bg-white">
-                        <Calendar size={13} /> Date &amp; Venue
+                      <TabsTrigger value="details" className="text-[11px] sm:text-xs gap-1 px-1.5 sm:px-3 py-2 data-[state=active]:bg-white whitespace-nowrap">
+                        <Calendar size={13} className="shrink-0" /> Date &amp; Venue
                       </TabsTrigger>
-                      <TabsTrigger value="style" className="text-xs gap-1 data-[state=active]:bg-white">
-                        <Palette size={13} /> Style &amp; Motion
+                      <TabsTrigger value="style" className="text-[11px] sm:text-xs gap-1 px-1.5 sm:px-3 py-2 data-[state=active]:bg-white whitespace-nowrap">
+                        <Palette size={13} className="shrink-0" /> Style &amp; Motion
                       </TabsTrigger>
                     </TabsList>
                   </div>
 
-                  <div className="p-4 max-h-[calc(100vh-300px)] overflow-y-auto scrollbar-thin space-y-4">
+                  <div className="p-4 lg:max-h-[calc(100vh-300px)] lg:overflow-y-auto scrollbar-thin space-y-4">
                     {/* Tab 1: Couple & Wording */}
                     <TabsContent value="couple" className="mt-0 space-y-3.5">
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1">
                           <Label className="text-xs font-medium">Ceremony Heading</Label>
                           <Input value={data.eventTitle || ''} onChange={(e) => updateField('eventTitle', e.target.value)} placeholder="Wedding Invitation" />
@@ -534,16 +547,16 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-5 gap-2">
-                        <div className="col-span-2 space-y-1">
+                      <div className="grid grid-cols-12 gap-2">
+                        <div className="col-span-5 space-y-1 min-w-0">
                           <Label className="text-xs font-medium">Bride Name</Label>
                           <Input value={data.brideName || ''} onChange={(e) => updateField('brideName', e.target.value)} placeholder="Ananya" />
                         </div>
-                        <div className="col-span-1 space-y-1">
+                        <div className="col-span-2 space-y-1 min-w-0">
                           <Label className="text-xs font-medium">Word</Label>
                           <Input value={data.connector || ''} onChange={(e) => updateField('connector', e.target.value)} placeholder="weds" className="text-center px-1" />
                         </div>
-                        <div className="col-span-2 space-y-1">
+                        <div className="col-span-5 space-y-1 min-w-0">
                           <Label className="text-xs font-medium">Groom Name</Label>
                           <Input value={data.groomName || ''} onChange={(e) => updateField('groomName', e.target.value)} placeholder="Rohan" />
                         </div>
@@ -573,10 +586,10 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
                       {/* Optional Couple Photo */}
                       <div className="rounded-xl border border-purple-100 bg-purple-50/40 p-3 space-y-2">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <Label className="text-xs font-semibold text-purple-900">Couple Photo (Optional — Great for Save-the-Date)</Label>
                           {couplePhoto && (
-                            <div className="flex gap-1.5">
+                            <div className="flex gap-2">
                               <button
                                 type="button"
                                 onClick={() => setCropSrc(couplePhoto)}
@@ -596,7 +609,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                         </div>
                         {couplePhoto ? (
                           <div className="flex items-center gap-3">
-                            <img src={couplePhoto} alt="Couple preview" className="w-14 h-16 rounded-lg object-cover border border-purple-200" />
+                            <img src={couplePhoto} alt="Couple preview" className="w-14 h-16 rounded-lg object-cover border border-purple-200 shrink-0" />
                             <p className="text-xs text-muted-foreground">Photo added! Tip: Try the <strong>Editorial Arch</strong> template for a magazine Save-the-Date look.</p>
                           </div>
                         ) : (
@@ -616,7 +629,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
                     {/* Tab 2: Date, Venue, Dress Code, RSVP & Schedule */}
                     <TabsContent value="details" className="mt-0 space-y-3.5">
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1">
                           <Label className="text-xs font-medium">Event Date</Label>
                           <Input value={data.eventDate || ''} onChange={(e) => updateField('eventDate', e.target.value)} placeholder="Sunday, 22 Nov 2026" />
@@ -642,7 +655,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                         <Input value={data.dressCode || ''} onChange={(e) => updateField('dressCode', e.target.value)} placeholder="Shades of Yellow / Traditional" />
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1">
                           <Label className="text-xs font-medium">RSVP Family / Host Name</Label>
                           <Input value={data.rsvpName || ''} onChange={(e) => updateField('rsvpName', e.target.value)} placeholder="Sharma Family" />
@@ -655,25 +668,25 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
                       {/* Multi-Event Schedule */}
                       <div className="space-y-2 pt-2 border-t border-purple-100">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <Label className="text-xs font-semibold text-purple-900">Celebration Schedule (Optional)</Label>
-                          <Button type="button" variant="outline" size="sm" onClick={addScheduleItem} className="h-7 text-xs rounded-full border-purple-200 text-purple-700">
+                          <Button type="button" variant="outline" size="sm" onClick={addScheduleItem} className="h-7 text-xs rounded-full border-purple-200 text-purple-700 shrink-0">
                             <Plus size={12} className="mr-1" /> Add Ritual
                           </Button>
                         </div>
                         {(data.schedule || []).map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-2">
+                          <div key={idx} className="flex items-center gap-1.5 sm:gap-2">
                             <Input
                               value={item.title}
                               onChange={(e) => updateScheduleItem(idx, 'title', e.target.value)}
                               placeholder="e.g., Baraat / Haldi"
-                              className="h-9 text-xs flex-1"
+                              className="h-9 text-xs flex-1 min-w-0"
                             />
                             <Input
                               value={item.time}
                               onChange={(e) => updateScheduleItem(idx, 'time', e.target.value)}
                               placeholder="7:00 PM"
-                              className="h-9 text-xs w-28"
+                              className="h-9 text-xs w-24 sm:w-28 shrink-0"
                             />
                             <button
                               type="button"
@@ -701,14 +714,14 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                                 setSelectedTemplate(t.id);
                                 setReplayKey((k) => k + 1);
                               }}
-                              className={`p-2.5 rounded-lg border text-left transition-all ${
+                              className={`p-2.5 rounded-lg border text-left transition-all min-w-0 ${
                                 selectedTemplate === t.id
                                   ? 'border-purple-600 bg-purple-50/70 ring-1 ring-purple-300'
                                   : 'border-gray-200 bg-white hover:border-purple-300'
                               }`}
                             >
-                              <p className="text-xs font-bold text-gray-900">{t.name}</p>
-                              <p className="text-[10px] text-muted-foreground mt-0.5">{t.desc}</p>
+                              <p className="text-xs font-bold text-gray-900 truncate">{t.name}</p>
+                              <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-2">{t.desc}</p>
                             </button>
                           ))}
                         </div>
@@ -716,17 +729,17 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
                       <div className="space-y-1.5">
                         <Label className="text-xs font-semibold text-gray-800">Color Palette</Label>
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                           {Object.entries(INVITE_THEMES).map(([key, th]) => (
                             <button
                               key={key}
                               type="button"
                               onClick={() => setSelectedTheme(key)}
-                              className={`p-1.5 rounded-lg border flex flex-col items-center gap-1 transition-all ${
+                              className={`p-1.5 rounded-lg border flex flex-col items-center gap-1 transition-all min-w-0 ${
                                 selectedTheme === key ? 'border-purple-600 bg-purple-50' : 'border-gray-200 bg-white hover:border-purple-300'
                               }`}
                             >
-                              <span className="w-6 h-6 rounded-full border border-white shadow-sm" style={{ background: th.preview }} />
+                              <span className="w-6 h-6 rounded-full border border-white shadow-sm shrink-0" style={{ background: th.preview }} />
                               <span className="text-[10px] font-medium text-gray-700 truncate w-full text-center">{th.name}</span>
                             </button>
                           ))}
@@ -780,23 +793,24 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                 </Tabs>
 
                 {/* Export Bar */}
-                <div className="p-4 border-t bg-muted/30 space-y-2">
+                <div className="p-3.5 sm:p-4 border-t bg-muted/30 space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <Button
                       onClick={downloadAnimatedVideo}
                       disabled={isExporting}
-                      className="h-11 font-semibold text-white gradient-primary hover:opacity-90 text-xs sm:text-sm"
+                      className="h-11 font-semibold text-white gradient-primary hover:opacity-90 text-xs sm:text-sm px-2 sm:px-4"
                     >
-                      <Film size={15} className="mr-1.5" />
-                      {videoProgress > 0 ? `Recording ${videoProgress}%` : 'Animated Video'}
+                      <Film size={15} className="mr-1 sm:mr-1.5 shrink-0" />
+                      <span className="truncate">{videoProgress > 0 ? `Recording ${videoProgress}%` : 'Animated Video'}</span>
                     </Button>
                     <Button
                       variant="outline"
                       onClick={downloadPNG}
                       disabled={isExporting}
-                      className="h-11 font-semibold border-purple-200 text-purple-800 hover:bg-purple-50 text-xs sm:text-sm"
+                      className="h-11 font-semibold border-purple-200 text-purple-800 hover:bg-purple-50 text-xs sm:text-sm px-2 sm:px-4"
                     >
-                      <ImageIcon size={15} className="mr-1.5" /> HD PNG (Status)
+                      <ImageIcon size={15} className="mr-1 sm:mr-1.5 shrink-0" />
+                      <span className="truncate">HD PNG (Status)</span>
                     </Button>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -813,8 +827,8 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
             {/* Right Live Vertical 9:16 Animated Card Preview */}
             <div className={`flex-1 w-full min-w-0 ${showMobilePreview ? '' : 'hidden lg:block'}`}>
-              <div className="sticky top-[70px] flex flex-col items-center">
-                <div className="w-full max-w-[420px] flex items-center justify-between mb-3">
+              <div className="lg:sticky lg:top-[70px] flex flex-col items-center">
+                <div className="w-full max-w-[420px] flex flex-wrap items-center justify-between gap-2 mb-3">
                   <h2 className="text-sm font-semibold text-muted-foreground flex items-center gap-1.5">
                     <Eye size={14} /> Live 9:16 Animated Preview
                   </h2>
@@ -844,7 +858,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                   ))}
                 </div>
 
-                <ResponsiveInviteScaler key={replayKey}>
+                <ResponsiveInviteScaler key={replayKey} visibleTrigger={showMobilePreview}>
                   <InviteCardCanvas
                     templateId={selectedTemplate}
                     eventId={eventId}

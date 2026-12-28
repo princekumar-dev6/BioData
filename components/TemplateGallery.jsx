@@ -245,13 +245,13 @@ export default function TemplateGallery() {
   return (
     <div className="space-y-8">
       {/* Filter Pills */}
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
         {FILTERS.map((f) => (
           <button
             key={f.id}
             type="button"
             onClick={() => setFilter(f.id)}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
               filter === f.id
                 ? 'text-white gradient-primary shadow-md'
                 : 'bg-white border border-purple-200 text-gray-700 hover:bg-purple-50'
@@ -263,7 +263,7 @@ export default function TemplateGallery() {
       </div>
 
       {/* Live Scaled Miniature Preview Grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {visible.map((preset) => {
           const Comp = TEMPLATE_COMPONENTS[preset.template] || BiodataPage1Classic;
           const theme = BIODATA_THEMES[preset.theme] || BIODATA_THEMES.classic;
@@ -277,7 +277,7 @@ export default function TemplateGallery() {
               className="bg-white rounded-2xl border border-purple-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col"
             >
               {/* Miniature Live A4 Preview */}
-              <div className="bg-slate-100/80 p-4 flex justify-center border-b border-gray-100">
+              <div className="bg-slate-100/80 p-3 sm:p-4 flex justify-center border-b border-gray-100 overflow-hidden">
                 <div
                   style={{
                     width: '238px',

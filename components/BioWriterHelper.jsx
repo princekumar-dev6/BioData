@@ -115,7 +115,7 @@ export default function BioWriterHelper({ formData, onSelectAbout, onSelectPartn
 
       {openMode === 'about' && (
         <div className="rounded-xl border border-purple-200 bg-purple-50/40 p-3.5 space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-purple-900">Pick up to 3 traits &amp; tone:</span>
             <div className="flex gap-1">
               {[

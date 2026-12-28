@@ -31,8 +31,22 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form inputs on mobile */
+@media (max-width: 639px) {
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  textarea {
+    font-size: 16px;
   }
 }
 
@@ -64,6 +78,15 @@
   .scrollbar-thin::-webkit-scrollbar-thumb {
     background-color: hsl(262, 83%, 58%);
     border-radius: 3px;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .gradient-primary {
@@ -127,6 +150,13 @@
 
 .invite-fade-up {
   animation: inviteFadeUp 0.65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-particle-fall,
+  .invite-fade-up {
+    animation: none !important;
+  }
 }
 
 @media print {

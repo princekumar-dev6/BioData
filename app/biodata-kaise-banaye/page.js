@@ -1,18 +1,18 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Shaadi Ka Biodata Kaise Banaye (Free PDF Guide)',
+  title: 'Shaadi Ka Biodata Kaise Banaye (Free PDF & Word Guide)',
   description:
-    'Mobile ya laptop se shaadi ka biodata kaise banaye? Step-by-step Hindi/Hinglish guide: personal, kundli, family details, photo tips aur bina watermark ke free PDF download karein.',
+    'Mobile ya laptop se shaadi ka biodata kaise banaye? Step-by-step Hindi/Hinglish guide: 10 Indian languages, 64+ templates, kundli, family details, photo crop aur bina watermark ke free PDF, Word (.docx) & PNG download karein.',
   keywords:
-    'biodata kaise banaye, shaadi ka biodata kaise banaye, mobile se biodata kaise banaye, free biodata banane wala website, vivah biodata kaise banaye, shadi biodata format hindi',
+    'biodata kaise banaye, shaadi ka biodata kaise banaye, mobile se biodata kaise banaye, free biodata banane wala website, vivah biodata kaise banaye, shadi biodata format hindi pdf word, whatsapp wedding card kaise banaye',
   alternates: {
     canonical: '/biodata-kaise-banaye',
   },
   openGraph: {
-    title: 'Shaadi Ka Biodata Kaise Banaye — Free Online PDF (2026 Guide)',
+    title: 'Shaadi Ka Biodata Kaise Banaye — Free Online PDF & Word (2026 Guide)',
     description:
-      'Bina kisi app ya login ke mobile se 2 minute mein shaadi ka sundar biodata PDF banayein. Puri jaankari aur tips.',
+      'Bina kisi app ya login ke mobile se 2 minute mein shaadi ka sundar biodata PDF & Word banayein. Puri jaankari aur tips.',
     type: 'article',
     locale: 'en_IN',
     url: '/biodata-kaise-banaye',
@@ -113,33 +113,33 @@ export default function BiodataKaiseBanayePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+      <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center gradient-primary shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
             </div>
-            <div>
-              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
-              <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Creator</p>
+            <div className="min-w-0">
+              <span className="text-base sm:text-lg font-bold font-playfair gradient-text block leading-tight truncate">FreeShaadiBiodata</span>
+              <p className="hidden sm:block text-[10px] text-muted-foreground leading-tight truncate">Free Marriage Biodata Creator</p>
             </div>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/templates" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <Link href="/templates" className="hidden md:inline text-sm text-gray-600 hover:text-purple-700">
               Templates
             </Link>
             <Link href="/wedding-invitation-maker" className="hidden sm:inline text-sm font-semibold text-purple-700 hover:underline">
               Wedding Invites
             </Link>
-            <Link href="/how-to-create-marriage-biodata" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+            <Link href="/how-to-create-marriage-biodata" className="hidden md:inline text-sm text-gray-600 hover:text-purple-700">
               English Guide
             </Link>
-            <Link href="/marriage-biodata-samples" className="hidden sm:inline text-sm text-gray-600 hover:text-purple-700">
+            <Link href="/marriage-biodata-samples" className="hidden md:inline text-sm text-gray-600 hover:text-purple-700">
               Samples
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 text-white gradient-primary hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-medium h-9 px-3 sm:px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap"
             >
               Biodata Banayein →
             </Link>
@@ -302,13 +302,14 @@ export default function BiodataKaiseBanayePage() {
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-purple-700 hover:underline">Biodata Maker</Link>
+            <Link href="/wedding-invitation-maker" className="font-semibold text-purple-700 hover:underline">Wedding &amp; WhatsApp Invites</Link>
             <Link href="/how-to-create-marriage-biodata" className="hover:text-purple-700 hover:underline">How to Create Guide</Link>
             <Link href="/marriage-biodata-samples" className="hover:text-purple-700 hover:underline">Biodata Samples</Link>
             <Link href="/hindu-biodata-format" className="hover:text-purple-700 hover:underline">Hindu Biodata Format</Link>
             <Link href="/privacy-policy" className="hover:text-purple-700 hover:underline">Privacy Policy</Link>
           </div>
-          <p className="text-xs text-muted-foreground">
-            FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Shaadi Biodata Maker Online
+          <p className="text-xs text-muted-foreground text-center">
+            FreeShaadiBiodata &copy; {new Date().getFullYear()} | Free Shaadi Biodata &amp; Wedding Invitation Maker
           </p>
         </div>
       </footer>

@@ -2,7 +2,8 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Privacy Policy',
-  description: 'Privacy Policy for FreeShaadiBiodata - Free online marriage biodata maker. Learn how we handle your data and protect your privacy.',
+  description:
+    'Privacy Policy for FreeShaadiBiodata — 100% browser-private Indian marriage biodata maker and wedding invitation card studio. Your personal details, photos, and animated invite videos never leave your device.',
   alternates: {
     canonical: '/privacy-policy',
   },
@@ -11,27 +12,32 @@ export const metadata = {
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen gradient-bg">
-      <header className="border-b bg-white/80 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center gradient-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+      <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center gradient-primary shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
             </div>
-            <div>
-              <span className="text-lg font-bold font-playfair gradient-text">FreeShaadiBiodata</span>
-              <p className="text-[10px] text-muted-foreground -mt-0.5">Free Marriage Biodata Creator</p>
+            <div className="min-w-0">
+              <span className="text-base sm:text-lg font-bold font-playfair gradient-text block leading-tight truncate">FreeShaadiBiodata</span>
+              <p className="hidden sm:block text-[10px] text-muted-foreground leading-tight truncate">Free Marriage Biodata &amp; Invites</p>
             </div>
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 text-white gradient-primary hover:opacity-90 transition-opacity"
-          >
-            Create Biodata →
-          </Link>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link href="/wedding-invitation-maker" className="hidden sm:inline text-sm font-semibold text-purple-700 hover:underline">
+              Wedding Invites
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-medium h-9 px-3 sm:px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap"
+            >
+              Create Biodata →
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-12">
+      <main className="max-w-4xl mx-auto px-4 py-10 sm:py-12">
         <article className="prose prose-gray max-w-none">
           <h1 className="text-3xl font-bold font-playfair mb-2 gradient-text">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-8">Last updated: December 28, 2026</p>
@@ -43,7 +49,7 @@ export default function PrivacyPolicy() {
                 FreeShaadiBiodata (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the website{' '}
                 <a href="https://www.freeshaadibiodata.in" className="text-purple-700 hover:underline">www.freeshaadibiodata.in</a>.
                 We are committed to protecting your privacy. This Privacy Policy explains how we handle information
-                when you use our free online marriage biodata maker service.
+                when you use our free online marriage biodata maker and wedding invitation card studio.
               </p>
             </section>
 
@@ -53,11 +59,11 @@ export default function PrivacyPolicy() {
                 FreeShaadiBiodata is designed with privacy at its core. We want to be completely transparent:
               </p>
               <ul className="list-disc pl-6 mt-3 space-y-2">
-                <li><strong>No backend server</strong> — We do not operate any backend server or database that stores your personal information.</li>
-                <li><strong>No external database</strong> — Your biodata details (name, family information, photos, contact details) are never sent to or stored on any server.</li>
-                <li><strong>Browser-only storage</strong> — All your biodata information is stored locally in your browser&apos;s localStorage. This data never leaves your device unless you choose to download or share it yourself.</li>
-                <li><strong>No user accounts</strong> — We do not require signup, login, or registration of any kind.</li>
-                <li><strong>No tracking of personal details</strong> — We do not track, log, or analyze the personal information you enter into the biodata form.</li>
+                <li><strong>No backend server</strong> — We do not operate any backend server or database that stores your personal information or wedding invitation details.</li>
+                <li><strong>No external database</strong> — Your biodata details, couple photos, family information, contact details, PDFs, Word files, and Animated WhatsApp Videos are generated 100% inside your browser and are never sent to or stored on any server.</li>
+                <li><strong>Browser-only storage</strong> — Your saved drafts are stored locally in your browser&apos;s localStorage. This data never leaves your device unless you choose to download or share it yourself.</li>
+                <li><strong>No user accounts</strong> — We do not require signup, login, or phone OTP of any kind.</li>
+                <li><strong>No tracking of personal details</strong> — We do not track, log, or analyze the personal information you enter into any form.</li>
               </ul>
             </section>
 
