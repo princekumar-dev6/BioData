@@ -384,8 +384,8 @@ export default function BiodataApp({ children }) {
   const [selectedTemplate, setSelectedTemplate] = useState('classic');
   const [selectedHeader, setSelectedHeader] = useState('ganesh');
   const [selectedLanguage, setSelectedLanguage] = useState('en');
-  const [showPhotoOnPage1, setShowPhotoOnPage1] = useState(true);
-  const [photoShape, setPhotoShape] = useState('rounded');
+  const [showPhotoOnPage1] = useState(false);
+  const [photoShape] = useState('rounded');
   const [privacyMode, setPrivacyMode] = useState(false);
   const [fontDensity, setFontDensity] = useState('normal');
   const [sectionOrder, setSectionOrder] = useState(DEFAULT_SECTION_ORDER);
@@ -603,8 +603,6 @@ export default function BiodataApp({ children }) {
         if (s.selectedTemplate && TEMPLATE_COMPONENTS[s.selectedTemplate]) setSelectedTemplate(s.selectedTemplate);
         if (s.selectedHeader && HEADER_INVOCATIONS.some((h) => h.id === s.selectedHeader)) setSelectedHeader(s.selectedHeader);
         if (s.selectedLanguage && LANGUAGE_OPTIONS.some((l) => l.id === s.selectedLanguage)) setSelectedLanguage(s.selectedLanguage);
-        if (typeof s.showPhotoOnPage1 === 'boolean') setShowPhotoOnPage1(s.showPhotoOnPage1);
-        if (s.photoShape) setPhotoShape(s.photoShape);
         if (typeof s.privacyMode === 'boolean') setPrivacyMode(s.privacyMode);
         if (s.fontDensity && FONT_DENSITY_OPTIONS.some((f) => f.id === s.fontDensity)) setFontDensity(s.fontDensity);
         if (Array.isArray(s.sectionOrder) && s.sectionOrder.length === 4) setSectionOrder(s.sectionOrder);
@@ -690,7 +688,7 @@ export default function BiodataApp({ children }) {
         ...prev,
         photos: [...(prev.photos || []), croppedDataUrl],
       }));
-      toast.success('Photo added! First photo also appears on Page 1.');
+      toast.success('Photo added to Page 2 Photo Gallery!');
     }
     setCropState(null);
   };
@@ -703,18 +701,6 @@ export default function BiodataApp({ children }) {
     toast.success('Photo removed');
   };
 
-  const makePrimaryPhoto = (index) => {
-    if (index === 0) return;
-    setFormData((prev) => {
-      const photos = [...(prev.photos || [])];
-      const [picked] = photos.splice(index, 1);
-      photos.unshift(picked);
-      return { ...prev, photos };
-    });
-    setShowPhotoOnPage1(true);
-    toast.success('Set as main profile photo on Page 1');
-  };
-
   // Off-screen clone for sharp html2canvas export
   const captureElement = async (html2canvas, element, options) => {
     const clone = element.cloneNode(true);
@@ -723,10 +709,26 @@ export default function BiodataApp({ children }) {
     clone.style.top = '0';
     clone.style.zIndex = '-9999';
     clone.style.pointerEvents = 'none';
+    // Compensate for html2canvas 1.4.1 text baseline shift relative to 1px horizontal rules
+    clone.querySelectorAll('[data-biodata-section-line="true"]').forEach((lineEl) => {
+      const td = lineEl.parentElement;
+      if (td) {
+        td.style.verticalAlign = 'bottom';
+        td.style.paddingBottom = '1px';
+      }
+    });
     document.body.appendChild(clone);
 
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const canvas = await html2canvas(clone, options);
+    const canvas = await html2canvas(clone, {
+      ...options,
+      onclone: (clonedDoc) => {
+        const style = clonedDoc.createElement('style');
+        style.textContent = 'img, svg { display: inline-block; }';
+        clonedDoc.head.appendChild(style);
+        if (options?.onclone) options.onclone(clonedDoc);
+      },
+    });
     document.body.removeChild(clone);
     return canvas;
   };
@@ -1295,43 +1297,8 @@ export default function BiodataApp({ children }) {
                         </div>
 
                         <p className="text-xs text-muted-foreground">
-                          Upload up to 4 photos with built-in crop, zoom &amp; rotate. Photo #1 appears on Page 1 (optional) and all photos appear in the Page 2 gallery — 100% browser-private.
+                          Upload up to 4 photos with built-in crop, zoom &amp; rotate. All photos appear cleanly on your dedicated Page 2 Photo Gallery — 100% browser-private.
                         </p>
-
-                        {(formData.photos || []).length > 0 && (
-                          <div className="rounded-lg border border-purple-100 bg-purple-50/40 p-3 space-y-2">
-                            <label className="flex items-center justify-between text-xs font-medium text-gray-800 cursor-pointer">
-                              <span>Show Profile Photo on Page 1</span>
-                              <input
-                                type="checkbox"
-                                checked={showPhotoOnPage1}
-                                onChange={(e) => setShowPhotoOnPage1(e.target.checked)}
-                                className="rounded border-purple-300 text-purple-600 focus:ring-purple-500 h-4 w-4"
-                              />
-                            </label>
-                            {showPhotoOnPage1 && (
-                              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                <span className="text-xs text-muted-foreground">Photo Frame:</span>
-                                <div className="flex gap-1.5">
-                                  {[
-                                    { id: 'rounded', label: 'Rounded' },
-                                    { id: 'circle', label: 'Circle' },
-                                    { id: 'square', label: 'Classic' },
-                                  ].map((shape) => (
-                                    <button
-                                      key={shape.id}
-                                      type="button"
-                                      onClick={() => setPhotoShape(shape.id)}
-                                      className={`px-2.5 py-1 rounded text-[11px] font-medium ${photoShape === shape.id ? 'bg-purple-600 text-white' : 'bg-white border border-gray-200 text-gray-600'}`}
-                                    >
-                                      {shape.label}
-                                    </button>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        )}
 
                         {/* Photo Grid */}
                         <div className="grid grid-cols-2 gap-3">
@@ -1349,17 +1316,6 @@ export default function BiodataApp({ children }) {
                                 >
                                   <Crop size={13} />
                                 </button>
-                                {i !== 0 && (
-                                  <button
-                                    type="button"
-                                    title="Set as main Page 1 photo"
-                                    aria-label="Set as main photo"
-                                    onClick={() => makePrimaryPhoto(i)}
-                                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 text-amber-600 flex items-center justify-center shadow-md hover:bg-amber-50"
-                                  >
-                                    <Star size={13} />
-                                  </button>
-                                )}
                                 <button
                                   type="button"
                                   title="Remove photo"
@@ -1371,7 +1327,7 @@ export default function BiodataApp({ children }) {
                                 </button>
                               </div>
                               <div className="absolute bottom-0 left-0 right-0 bg-black/55 text-white text-[10px] text-center py-1">
-                                {i === 0 ? '★ Main Photo' : `Photo ${i + 1}`}
+                                Photo {i + 1}
                               </div>
                             </div>
                           ))}

@@ -56,37 +56,158 @@ const ProfilePhotoBox = ({ photo, theme, photoShape = 'rounded', size = 84 }) =>
   );
 };
 
-const OrnamentalDivider = ({ theme, symbol }) => (
-  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '5px 0' }}>
-    <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent}, transparent)` }} />
-    {symbol && (
-      <div style={{ margin: '0 10px', color: theme.accent, fontSize: '11px', lineHeight: 1, position: 'relative', top: '-1px' }}>
-        {symbol}
-      </div>
-    )}
-    <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent}, transparent)` }} />
-  </div>
-);
+const DividerIconPaths = ({ symbol, color }) => {
+  switch (symbol) {
+    case '✿':
+      return (
+        <>
+          <circle cx="8" cy="3.6" r="2.2" fill={color} />
+          <circle cx="11.8" cy="5.8" r="2.2" fill={color} />
+          <circle cx="11.8" cy="10.2" r="2.2" fill={color} />
+          <circle cx="8" cy="12.4" r="2.2" fill={color} />
+          <circle cx="4.2" cy="10.2" r="2.2" fill={color} />
+          <circle cx="4.2" cy="5.8" r="2.2" fill={color} />
+          <circle cx="8" cy="8" r="1.7" fill="#FFFFFF" />
+          <circle cx="8" cy="8" r="0.9" fill={color} />
+        </>
+      );
+    case '✦':
+      return <path d="M8 1 L9.7 6.3 L15 8 L9.7 9.7 L8 15 L6.3 9.7 L1 8 L6.3 6.3 Z" fill={color} />;
+    case '◆':
+      return <path d="M8 2 L14 8 L8 14 L2 8 Z" fill={color} />;
+    case '❖':
+      return (
+        <>
+          <path d="M8 1.5 L10.2 4.3 L8 7.1 L5.8 4.3 Z" fill={color} />
+          <path d="M8 8.9 L10.2 11.7 L8 14.5 L5.8 11.7 Z" fill={color} />
+          <path d="M1.5 8 L4.3 5.8 L7.1 8 L4.3 10.2 Z" fill={color} />
+          <path d="M8.9 8 L11.7 5.8 L14.5 8 L11.7 10.2 Z" fill={color} />
+        </>
+      );
+    case '❧':
+      return (
+        <>
+          <path d="M2.5 8 C4.5 4.2 8.5 3.5 13.5 5.5 C11.5 8.2 10.5 11.8 6.5 12.2 C4.5 12.4 3.2 10.8 2.5 8 Z" fill={color} />
+          <path d="M2.5 8 C6 7.8 9.2 7.2 12.8 5.8" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
+        </>
+      );
+    case '●':
+      return <circle cx="8" cy="8" r="3.4" fill={color} />;
+    default:
+      return <path d="M8 2 L14 8 L8 14 L2 8 Z" fill={color} />;
+  }
+};
 
-const SectionTitle = ({ title, theme, fontScale = 1 }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: `${px(9, fontScale)} 0 ${px(5, fontScale)}` }}>
-    <div style={{ flex: 1, height: '1px', background: `linear-gradient(to right, transparent, ${theme.accent})` }} />
-    <span
+const DividerIconSvg = ({ symbol, color, size = 12 }) => {
+  if (!symbol) return null;
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" style={{ display: 'block', flexShrink: 0 }} aria-hidden="true">
+      <DividerIconPaths symbol={symbol} color={color} />
+    </svg>
+  );
+};
+
+// Single unified SVG ensures 0px vertical drift between lines & ornament in both browser and html2canvas PDF exports
+const OrnamentalDivider = ({ theme, symbol }) => {
+  const gradSuffix = (theme.accent || '#C9A96E').replace(/[^a-zA-Z0-9]/g, '');
+  const leftId = `divL_${gradSuffix}`;
+  const rightId = `divR_${gradSuffix}`;
+  const fullId = `divF_${gradSuffix}`;
+
+  return (
+    <div style={{ width: '100%', height: '14px', margin: '4px 0', lineHeight: 0 }}>
+      <svg
+        width="100%"
+        height="14"
+        viewBox="0 0 500 14"
+        preserveAspectRatio="xMidYMid meet"
+        style={{ display: 'block', width: '100%', height: '14px' }}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={leftId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={theme.accent} stopOpacity="0" />
+            <stop offset="100%" stopColor={theme.accent} stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id={rightId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={theme.accent} stopOpacity="0.9" />
+            <stop offset="100%" stopColor={theme.accent} stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={fullId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={theme.accent} stopOpacity="0" />
+            <stop offset="50%" stopColor={theme.accent} stopOpacity="0.9" />
+            <stop offset="100%" stopColor={theme.accent} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {symbol ? (
+          <>
+            <rect x="0" y="6.5" width="234" height="1" fill={`url(#${leftId})`} />
+            <g transform="translate(243, 0) scale(0.875)">
+              <DividerIconPaths symbol={symbol} color={theme.accent} />
+            </g>
+            <rect x="266" y="6.5" width="234" height="1" fill={`url(#${rightId})`} />
+          </>
+        ) : (
+          <rect x="0" y="6.5" width="500" height="1" fill={`url(#${fullId})`} />
+        )}
+      </svg>
+    </div>
+  );
+};
+
+const SectionTitle = ({ title, theme, fontScale = 1 }) => {
+  const fs = 9 * fontScale;
+  return (
+    <table
+      data-biodata-section-title="true"
       style={{
-        fontSize: px(9, fontScale),
-        fontWeight: 700,
-        letterSpacing: '0.16em',
-        textTransform: 'uppercase',
-        color: theme.heading,
-        whiteSpace: 'nowrap',
-        fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+        width: '100%',
+        borderCollapse: 'collapse',
+        margin: `${px(9, fontScale)} 0 ${px(5, fontScale)}`,
       }}
     >
-      {title}
-    </span>
-    <div style={{ flex: 1, height: '1px', background: `linear-gradient(to left, transparent, ${theme.accent})` }} />
-  </div>
-);
+      <tbody>
+        <tr>
+          <td style={{ width: '50%', verticalAlign: 'middle', padding: 0 }}>
+            <div
+              data-biodata-section-line="true"
+              style={{
+                height: '1px',
+                background: `linear-gradient(to right, transparent, ${theme.accent})`,
+              }}
+            />
+          </td>
+          <td style={{ verticalAlign: 'middle', padding: '0 8px', whiteSpace: 'nowrap', textAlign: 'center' }}>
+            <span
+              data-biodata-section-label="true"
+              style={{
+                display: 'inline-block',
+                fontSize: `${fs.toFixed(2)}px`,
+                fontWeight: 700,
+                lineHeight: 1.15,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: theme.heading,
+                fontFamily: 'var(--font-jakarta), "Segoe UI", sans-serif',
+              }}
+            >
+              {title}
+            </span>
+          </td>
+          <td style={{ width: '50%', verticalAlign: 'middle', padding: 0 }}>
+            <div
+              data-biodata-section-line="true"
+              style={{
+                height: '1px',
+                background: `linear-gradient(to left, transparent, ${theme.accent})`,
+              }}
+            />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  );
+};
 
 const DetailRow = ({ label, value, theme, fontScale = 1, baseSize = 10.5 }) => {
   if (!value) return null;
@@ -272,7 +393,7 @@ export const BiodataPage1Classic = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'rounded',
   privacyMode = false,
   fontScale = 1,
@@ -390,7 +511,7 @@ export const BiodataPage1Elegant = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'circle',
   privacyMode = false,
   fontScale = 1,
@@ -528,7 +649,7 @@ export const BiodataPage1Sidebar = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'circle',
   privacyMode = false,
   fontScale = 1,
@@ -650,7 +771,9 @@ export const BiodataPage1Sidebar = ({
             </p>
           )}
           {dividerSymbol && (
-            <p style={{ fontSize: '10px', color: theme.accent, marginTop: '5px' }}>{dividerSymbol}</p>
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '6px' }}>
+              <DividerIconSvg symbol={dividerSymbol} color={theme.accent} size={11} />
+            </div>
           )}
         </div>
 
@@ -749,7 +872,7 @@ export const BiodataPage1Heritage = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'rounded',
   privacyMode = false,
   fontScale = 1,
@@ -957,7 +1080,7 @@ export const BiodataPage1Jharokha = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'rounded',
   privacyMode = false,
   fontScale = 1,
@@ -1075,7 +1198,7 @@ export const BiodataPage1Mandala = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'circle',
   privacyMode = false,
   fontScale = 1,
@@ -1180,7 +1303,7 @@ export const BiodataPage1Arabesque = ({
   theme,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'rounded',
   privacyMode = false,
   fontScale = 1,
@@ -1297,7 +1420,7 @@ export const BiodataPage1Temple = ({
   dividerSymbol,
   headerText,
   language = 'en',
-  showPhotoOnPage1 = true,
+  showPhotoOnPage1 = false,
   photoShape = 'rounded',
   privacyMode = false,
   fontScale = 1,
