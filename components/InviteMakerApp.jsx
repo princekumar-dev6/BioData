@@ -13,13 +13,15 @@ import { Toaster } from '@/components/ui/sonner';
 import {
   Sparkles, Download, Image as ImageIcon, Film, Share2,
   FileText, Calendar, Palette, Heart, Plus, X, ImagePlus,
-  Trash2, Crop, Eye, Edit3, RotateCcw
+  Trash2, Crop, Eye, Edit3, RotateCcw, QrCode, MapPin,
+  Volume2, VolumeX, Music
 } from 'lucide-react';
 import {
   INVITE_EVENTS,
   INVITE_THEMES,
   INVITE_TEMPLATE_OPTIONS,
   INVITE_ANIMATION_OPTIONS,
+  INVITE_MUSIC_OPTIONS,
   INVITE_LANGUAGES,
 } from '@/lib/invite-config';
 import InviteCardCanvas from '@/components/InviteCardTemplates';
@@ -102,8 +104,11 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
   const [selectedTemplate, setSelectedTemplate] = useState(defaultEventObj.defaultTemplate);
   const [selectedTheme, setSelectedTheme] = useState(defaultEventObj.defaultTheme);
   const [selectedAnimation, setSelectedAnimation] = useState(defaultEventObj.defaultAnimation);
+  const [selectedMusic, setSelectedMusic] = useState('shehnai');
+  const [isPreviewingMusic, setIsPreviewingMusic] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('en');
   const [couplePhoto, setCouplePhoto] = useState('');
+  const [venueQrDataUrl, setVenueQrDataUrl] = useState('');
   const [cropSrc, setCropSrc] = useState(null);
   const [activeTab, setActiveTab] = useState('couple');
   const [showMobilePreview, setShowMobilePreview] = useState(false);
@@ -113,8 +118,47 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
   const photoInputRef = useRef(null);
   const hasMountedRef = useRef(false);
+  const musicPreviewRef = useRef(null);
 
   const currentTheme = INVITE_THEMES[selectedTheme] || INVITE_THEMES.royalMaroon;
+
+  // Stop any live speaker audio preview on unmount
+  useEffect(() => {
+    return () => {
+      musicPreviewRef.current?.stop();
+      musicPreviewRef.current = null;
+    };
+  }, []);
+
+  // Generate crisp theme-tinted Google Maps Venue QR Code whenever URL or theme changes
+  useEffect(() => {
+    const rawUrl = (data.venueMapUrl || '').trim();
+    if (!rawUrl) {
+      setVenueQrDataUrl('');
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const QRCode = (await import('qrcode')).default;
+        const dataUrl = await QRCode.toDataURL(rawUrl, {
+          width: 180,
+          margin: 1,
+          errorCorrectionLevel: 'M',
+          color: {
+            dark: currentTheme.isDark ? '#1E1B4B' : (currentTheme.primary || '#581C87'),
+            light: '#FFFFFF',
+          },
+        });
+        if (!cancelled) setVenueQrDataUrl(dataUrl);
+      } catch {
+        if (!cancelled) setVenueQrDataUrl('');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [data.venueMapUrl, currentTheme.primary, currentTheme.isDark]);
 
   // Load saved draft or URL query preset on mount
   useEffect(() => {
@@ -124,12 +168,13 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       const qTemplate = params.get('template');
       const qTheme = params.get('theme');
       const qLang = params.get('lang');
+      const qMusic = params.get('music');
       const qDate = params.get('date');
       const qTime = params.get('time');
       const qBlessing = params.get('blessing');
       const qMessage = params.get('message');
 
-      if (qEvent || qDate || qMessage || qBlessing) {
+      if (qEvent || qDate || qMessage || qBlessing || qLang) {
         const found = INVITE_EVENTS.find((e) => e.id === qEvent) || defaultEventObj;
         setEventId(found.id);
         setData({
@@ -137,12 +182,13 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
           ...(qDate ? { eventDate: qDate } : {}),
           ...(qTime ? { eventTime: qTime } : {}),
           ...(qBlessing ? { blessing: qBlessing } : {}),
-          ...(qMessage ? { customMessage: qMessage } : {}),
+          ...(qMessage ? { subtitle: qMessage } : {}),
         });
         setSelectedTemplate(qTemplate && INVITE_TEMPLATE_OPTIONS.some((t) => t.id === qTemplate) ? qTemplate : found.defaultTemplate);
         setSelectedTheme(qTheme && INVITE_THEMES[qTheme] ? qTheme : found.defaultTheme);
         setSelectedAnimation(found.defaultAnimation);
         if (qLang && INVITE_LANGUAGES.some((l) => l.id === qLang)) setSelectedLanguage(qLang);
+        if (qMusic && INVITE_MUSIC_OPTIONS.some((m) => m.id === qMusic)) setSelectedMusic(qMusic);
         return;
       }
 
@@ -154,7 +200,12 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
         if (parsed.selectedTemplate) setSelectedTemplate(parsed.selectedTemplate);
         if (parsed.selectedTheme && INVITE_THEMES[parsed.selectedTheme]) setSelectedTheme(parsed.selectedTheme);
         if (parsed.selectedAnimation) setSelectedAnimation(parsed.selectedAnimation);
-        if (parsed.selectedLanguage) setSelectedLanguage(parsed.selectedLanguage);
+        if (parsed.selectedMusic && INVITE_MUSIC_OPTIONS.some((m) => m.id === parsed.selectedMusic)) {
+          setSelectedMusic(parsed.selectedMusic);
+        }
+        if (parsed.selectedLanguage && INVITE_LANGUAGES.some((l) => l.id === parsed.selectedLanguage)) {
+          setSelectedLanguage(parsed.selectedLanguage);
+        }
         if (parsed.couplePhoto) setCouplePhoto(parsed.couplePhoto);
       }
     } catch {
@@ -178,6 +229,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
             selectedTemplate,
             selectedTheme,
             selectedAnimation,
+            selectedMusic,
             selectedLanguage,
             couplePhoto,
           })
@@ -186,7 +238,16 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
         try {
           localStorage.setItem(
             STORAGE_KEY,
-            JSON.stringify({ eventId, data, selectedTemplate, selectedTheme, selectedAnimation, selectedLanguage, couplePhoto: '' })
+            JSON.stringify({
+              eventId,
+              data,
+              selectedTemplate,
+              selectedTheme,
+              selectedAnimation,
+              selectedMusic,
+              selectedLanguage,
+              couplePhoto: '',
+            })
           );
         } catch {
           // ignore
@@ -194,10 +255,53 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       }
     }, 900);
     return () => clearTimeout(timer);
-  }, [eventId, data, selectedTemplate, selectedTheme, selectedAnimation, selectedLanguage, couplePhoto]);
+  }, [eventId, data, selectedTemplate, selectedTheme, selectedAnimation, selectedMusic, selectedLanguage, couplePhoto]);
 
   const updateField = (field, value) => {
     setData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const autoBuildMapsLink = () => {
+    const query = [data.venueName, data.venueAddress].filter(Boolean).join(', ').trim();
+    if (!query) {
+      toast.error('Enter Venue Name or Address first to build a Google Maps QR');
+      return;
+    }
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    updateField('venueMapUrl', mapsUrl);
+    toast.success('Scannable Google Maps QR Code added to your invitation card!');
+  };
+
+  const stopMusicPreview = () => {
+    musicPreviewRef.current?.stop();
+    musicPreviewRef.current = null;
+    setIsPreviewingMusic(false);
+  };
+
+  const toggleMusicPreview = async (trackId = selectedMusic) => {
+    if (isPreviewingMusic && trackId === selectedMusic) {
+      stopMusicPreview();
+      return;
+    }
+    stopMusicPreview();
+    if (!trackId || trackId === 'none') return;
+    try {
+      const { previewWeddingMusic } = await import('@/lib/wedding-audio-synth');
+      setIsPreviewingMusic(true);
+      const handle = await previewWeddingMusic(trackId, 5.8, () => {
+        musicPreviewRef.current = null;
+        setIsPreviewingMusic(false);
+      });
+      if (!handle) {
+        setIsPreviewingMusic(false);
+        toast.error('Audio preview is not supported in this browser');
+        return;
+      }
+      musicPreviewRef.current = handle;
+    } catch {
+      setIsPreviewingMusic(false);
+      toast.error('Could not play music preview');
+    }
   };
 
   // Switch ceremony type smoothly while preserving user's Bride/Groom/RSVP if already customized
@@ -219,6 +323,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       groomName: isDefaultCouple ? preset.sample.groomName : data.groomName,
       rsvpName: isDefaultCouple ? preset.sample.rsvpName : data.rsvpName,
       rsvpPhone: isDefaultCouple ? preset.sample.rsvpPhone : data.rsvpPhone,
+      ...(data.venueMapUrl ? { venueMapUrl: data.venueMapUrl } : {}),
     });
     setReplayKey((k) => k + 1);
     toast.success(`Switched to ${preset.name} invite template!`);
@@ -265,7 +370,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
     e.target.value = '';
   };
 
-  // Capture clean card without transform scaling
+  // Capture clean full-opacity card without transform scaling or restarted CSS animations
   const captureInviteCanvas = async (scale = 2.666) => {
     const html2canvas = (await import('html2canvas')).default;
     const node = document.getElementById('invite-card-canvas');
@@ -277,20 +382,35 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
     clone.style.top = '0';
     clone.style.zIndex = '-9999';
     clone.style.pointerEvents = 'none';
+
+    // Ensure cloned content never restarts CSS fade-in at opacity 0 during html2canvas capture
+    clone.querySelectorAll('.invite-fade-up').forEach((el) => {
+      el.classList.remove('invite-fade-up');
+      el.style.animation = 'none';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    // Strip CSS particle overlays so exported PNG/PDF and video base frames stay crisp
+    clone.querySelectorAll('.invite-particle-fall').forEach((el) => {
+      el.style.display = 'none';
+    });
+
     document.body.appendChild(clone);
 
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const canvas = await html2canvas(clone, {
-      scale,
-      useCORS: true,
-      allowTaint: true,
-      logging: false,
-      backgroundColor: currentTheme.bg,
-      width: 405,
-      height: 720,
-    });
-    document.body.removeChild(clone);
-    return canvas;
+    try {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return await html2canvas(clone, {
+        scale,
+        useCORS: true,
+        allowTaint: true,
+        logging: false,
+        backgroundColor: currentTheme.bg,
+        width: 405,
+        height: 720,
+      });
+    } finally {
+      if (clone.parentNode) clone.parentNode.removeChild(clone);
+    }
   };
 
   const safeFileSlug = () =>
@@ -319,16 +439,22 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
 
   // Export 2: Animated 6-Second Vertical WhatsApp Video Invite (.mp4 / .webm)
   const downloadAnimatedVideo = async () => {
+    stopMusicPreview();
     setIsExporting(true);
     setVideoProgress(5);
-    toast.loading('Creating 6-second Animated WhatsApp Video Invite...');
+    toast.loading(
+      selectedMusic !== 'none'
+        ? 'Recording 6-second Animated Invite Video with wedding music...'
+        : 'Creating 6-second Animated WhatsApp Video Invite...'
+    );
     try {
       const baseCanvas = await captureInviteCanvas(720 / 405);
       const { recordAnimatedInviteVideo } = await import('@/lib/export-animated-invite');
-      const { blob, ext } = await recordAnimatedInviteVideo({
+      const { blob, ext, hasAudio } = await recordAnimatedInviteVideo({
         baseCanvas,
         theme: currentTheme,
         animation: selectedAnimation === 'none' ? 'sparkles' : selectedAnimation,
+        musicTrack: selectedMusic,
         durationMs: 6000,
         onProgress: (p) => setVideoProgress(p),
       });
@@ -341,7 +467,11 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       URL.revokeObjectURL(url);
 
       toast.dismiss();
-      toast.success(`Animated Invite Video (.${ext}) downloaded! Ready for WhatsApp & Status.`);
+      toast.success(
+        hasAudio
+          ? `Animated Invite Video (.${ext}) with wedding music downloaded! Ready for WhatsApp.`
+          : `Animated Invite Video (.${ext}) downloaded! Ready for WhatsApp & Status.`
+      );
     } catch (err) {
       console.error(err);
       toast.dismiss();
@@ -384,6 +514,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       data.eventDate ? `\n📅 *Date:* ${data.eventDate}` : '',
       data.eventTime ? `⏰ *Time:* ${data.eventTime}` : '',
       data.venueName ? `📍 *Venue:* ${data.venueName}${data.venueAddress ? `, ${data.venueAddress}` : ''}` : '',
+      data.venueMapUrl ? `🗺️ *Google Maps:* ${data.venueMapUrl}` : '',
       data.dressCode ? `👗 *Dress Code:* ${data.dressCode}` : '',
       data.rsvpName ? `\n💐 Warm Regards: ${data.rsvpName}${data.rsvpPhone ? ` (${data.rsvpPhone})` : ''}` : '',
       `\nMade free on https://www.freeshaadibiodata.in/wedding-invitation-maker`,
@@ -392,6 +523,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
   };
 
   const resetToPreset = () => {
+    stopMusicPreview();
     const preset = INVITE_EVENTS.find((e) => e.id === eventId) || INVITE_EVENTS[0];
     setData(preset.sample);
     setCouplePhoto('');
@@ -485,13 +617,13 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
           {/* Visible SEO Hero */}
           <div className="text-center max-w-3xl mx-auto mb-5">
             <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full bg-purple-100 text-purple-800 mb-2">
-              <Sparkles size={12} /> Separate Wedding Cards Studio · 100% Free &amp; Zero Watermark
+              <Sparkles size={12} /> 10 Indian Languages · Venue Maps QR · Wedding Music · Zero Watermark
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold font-playfair gradient-text leading-snug">
               Free Indian Wedding, Save-the-Date, Roka, Haldi &amp; Mehendi Card Maker
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
-              Design stunning vertical 9:16 digital invites and <strong>Animated WhatsApp Video Invites</strong> in 2 minutes. Download HD PNG, Print PDF, or Animated Video free — no login, no watermark.
+              Design stunning vertical 9:16 digital invites and <strong>Animated WhatsApp Video Invites with Wedding Music &amp; Scannable Google Maps QR</strong> in 10 Indian languages. Download HD PNG, Print PDF, or Video free — no login, no watermark.
             </p>
           </div>
 
@@ -661,6 +793,46 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                         <Input value={data.venueAddress || ''} onChange={(e) => updateField('venueAddress', e.target.value)} placeholder="JLN Marg, Jaipur, Rajasthan" />
                       </div>
 
+                      {/* Scannable Google Maps Venue QR Code */}
+                      <div className="rounded-xl border border-purple-100 bg-purple-50/45 p-3 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Label className="text-xs font-semibold text-purple-900 inline-flex items-center gap-1.5">
+                            <QrCode size={13} className="text-purple-700" /> Venue Google Maps QR Code
+                          </Label>
+                          <div className="flex items-center gap-1.5">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={autoBuildMapsLink}
+                              className="h-7 text-[11px] rounded-full border-purple-300 bg-white text-purple-800 hover:bg-purple-50"
+                            >
+                              <MapPin size={11} className="mr-1" /> Auto-Build Maps QR
+                            </Button>
+                            {data.venueMapUrl && (
+                              <button
+                                type="button"
+                                onClick={() => updateField('venueMapUrl', '')}
+                                className="text-[11px] text-red-600 hover:underline px-1"
+                              >
+                                Clear
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        <Input
+                          value={data.venueMapUrl || ''}
+                          onChange={(e) => updateField('venueMapUrl', e.target.value)}
+                          placeholder="Paste Google Maps link or click Auto-Build Maps QR"
+                          className="h-8 text-xs bg-white"
+                        />
+                        <p className="text-[10.5px] text-muted-foreground leading-relaxed">
+                          {venueQrDataUrl
+                            ? 'Scannable QR added to your card footer! Works in HD PNG, Print PDF & Animated WhatsApp Video.'
+                            : 'Guests can scan the QR on your digital or printed card to open venue directions instantly in Google Maps.'}
+                        </p>
+                      </div>
+
                       <div className="space-y-1">
                         <Label className="text-xs font-medium">Dress Code (Optional — e.g., Yellow for Haldi)</Label>
                         <Input value={data.dressCode || ''} onChange={(e) => updateField('dressCode', e.target.value)} placeholder="Shades of Yellow / Traditional" />
@@ -712,7 +884,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                       </div>
                     </TabsContent>
 
-                    {/* Tab 3: Design, Theme, Language & Animation */}
+                    {/* Tab 3: Design, Theme, Language, Animation & Music */}
                     <TabsContent value="style" className="mt-0 space-y-4">
                       <div className="space-y-1.5">
                         <Label className="text-xs font-semibold text-gray-800">Card Design Frame</Label>
@@ -780,15 +952,66 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                         </div>
                       </div>
 
+                      {/* Built-In Royalty-Free Wedding Instrumental Music */}
+                      <div className="space-y-2 rounded-xl border border-purple-100 bg-purple-50/40 p-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <Label className="text-xs font-semibold text-purple-950 inline-flex items-center gap-1.5">
+                            <Music size={13} className="text-purple-700" /> Wedding Video Music (Royalty-Free)
+                          </Label>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            disabled={selectedMusic === 'none'}
+                            onClick={() => toggleMusicPreview(selectedMusic)}
+                            className="h-7 text-[11px] rounded-full border-purple-300 bg-white text-purple-800 hover:bg-purple-50"
+                          >
+                            {isPreviewingMusic ? (
+                              <>
+                                <VolumeX size={12} className="mr-1 text-red-600" /> Stop
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 size={12} className="mr-1" /> Preview Audio
+                              </>
+                            )}
+                          </Button>
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {INVITE_MUSIC_OPTIONS.map((track) => (
+                            <button
+                              key={track.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedMusic(track.id);
+                                if (isPreviewingMusic) {
+                                  if (track.id === 'none') stopMusicPreview();
+                                  else toggleMusicPreview(track.id);
+                                }
+                              }}
+                              className={`p-2 rounded-lg border text-left transition-all min-w-0 ${
+                                selectedMusic === track.id
+                                  ? 'border-purple-600 bg-white ring-1 ring-purple-300 shadow-xs'
+                                  : 'border-gray-200 bg-white/80 hover:border-purple-300'
+                              }`}
+                            >
+                              <p className="text-xs font-semibold text-gray-900 truncate">{track.label}</p>
+                              <p className="text-[10px] text-muted-foreground truncate mt-0.5">{track.desc}</p>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-gray-800">Card Labels Language</Label>
+                        <Label className="text-xs font-semibold text-gray-800">Card Labels Language (10 Indian Languages)</Label>
                         <div className="flex flex-wrap gap-1.5">
                           {INVITE_LANGUAGES.map((l) => (
                             <button
                               key={l.id}
                               type="button"
                               onClick={() => setSelectedLanguage(l.id)}
-                              className={`px-3 py-1 rounded-md text-xs font-medium border ${
+                              title={l.label}
+                              className={`px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
                                 selectedLanguage === l.id
                                   ? 'bg-purple-600 text-white border-purple-600'
                                   : 'bg-white text-gray-700 border-gray-200 hover:border-purple-300'
@@ -844,7 +1067,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                     <Eye size={14} /> Live 9:16 Animated Preview
                   </h2>
                   <Badge variant="secondary" className="text-[10px] bg-purple-50 text-purple-700 border-purple-200">
-                    WhatsApp Status &amp; Forward Ready
+                    {venueQrDataUrl ? 'Maps QR + WhatsApp Ready' : 'WhatsApp Status & Forward Ready'}
                   </Badge>
                 </div>
 
@@ -878,6 +1101,7 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
                     language={selectedLanguage}
                     animation={selectedAnimation}
                     couplePhoto={couplePhoto}
+                    venueQrDataUrl={venueQrDataUrl}
                     showAnimationOverlay={true}
                   />
                 </ResponsiveInviteScaler>
@@ -923,6 +1147,12 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
             <Link href="/wedding-invitation-maker/animated-whatsapp-invite" className="hover:text-purple-700 hover:underline">Animated WhatsApp Video</Link>
             <Link href="/wedding-invitation-maker/hindu-wedding-card" className="hover:text-purple-700 hover:underline">Hindu Wedding Card</Link>
             <Link href="/wedding-invitation-maker/muslim-nikah-invitation" className="hover:text-purple-700 hover:underline">Muslim Nikah Invite</Link>
+            <Link href="/wedding-invitation-maker/marathi-lagna-patrika" className="hover:text-purple-700 hover:underline">Marathi Lagna Patrika</Link>
+            <Link href="/wedding-invitation-maker/gujarati-kankotri-card" className="hover:text-purple-700 hover:underline">Gujarati Kankotri</Link>
+            <Link href="/wedding-invitation-maker/tamil-kalyana-patrikai" className="hover:text-purple-700 hover:underline">Tamil Kalyana Patrikai</Link>
+            <Link href="/wedding-invitation-maker/telugu-subhalekha-card" className="hover:text-purple-700 hover:underline">Telugu Subhalekha</Link>
+            <Link href="/wedding-invitation-maker/bengali-biyer-card" className="hover:text-purple-700 hover:underline">Bengali Biyer Card</Link>
+            <Link href="/wedding-invitation-maker/punjabi-anand-karaj-invite" className="hover:text-purple-700 hover:underline">Punjabi Anand Karaj</Link>
             <Link href="/wedding-invitation-maker/save-the-date" className="hover:text-purple-700 hover:underline">Save the Date</Link>
             <Link href="/wedding-invitation-maker/engagement-invitation" className="hover:text-purple-700 hover:underline">Engagement / Sagai</Link>
             <Link href="/wedding-invitation-maker/roka-ceremony" className="hover:text-purple-700 hover:underline">Roka</Link>

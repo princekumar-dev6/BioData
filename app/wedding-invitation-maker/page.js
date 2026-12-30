@@ -1,20 +1,21 @@
 import Link from 'next/link';
 import InviteMakerApp from '@/components/InviteMakerApp';
 import { BASE_URL, INVITE_PREVIEW_IMAGES } from '@/lib/preview-images';
+import { REGIONAL_INVITE_LIST } from '@/lib/invite-regional-pages';
 
 export const metadata = {
   title: 'Free Wedding Invitation & Animated WhatsApp Invite Maker Online',
   description:
-    'Create free Indian Wedding, Save-the-Date, Engagement, Roka, Haldi, Mehendi, Sangeet & Nikah invitation cards online. Download 9:16 Animated WhatsApp Video Invites, HD 1080×1920 PNG & Print PDF with zero watermark and no signup.',
+    'Create free Indian Wedding, Save-the-Date, Engagement, Roka, Haldi, Mehendi, Sangeet & Nikah invitation cards in 10 Indian languages with Google Maps Venue QR & Wedding Music. Download 9:16 Animated WhatsApp Video Invites, HD 1080×1920 PNG & Print PDF with zero watermark.',
   keywords:
-    'free wedding invitation maker india, animated whatsapp wedding invite free, indian wedding video invitation maker free, save the date card maker free, roka ceremony invitation maker, haldi ceremony invitation card free, mehendi invitation maker online, engagement invitation card maker free, sangeet cocktail invitation card free, digital shaadi card maker no watermark, hindu wedding card maker online, muslim nikah invitation card maker, digital lagna patrika maker, whatsapp status wedding invite',
+    'free wedding invitation maker india, animated whatsapp wedding invite free with music, indian wedding video invitation maker free, wedding card maker with qr code google maps, save the date card maker free, roka ceremony invitation maker, haldi ceremony invitation card free, mehendi invitation maker online, engagement invitation card maker free, marathi lagna patrika maker, gujarati kankotri maker, tamil kalyana patrikai maker, telugu subhalekha maker, bengali biyer card maker, punjabi anand karaj invite',
   alternates: {
     canonical: '/wedding-invitation-maker',
   },
   openGraph: {
     title: 'Free Indian Wedding & Animated WhatsApp Invitation Card Maker',
     description:
-      'Design free Wedding, Save-the-Date, Roka, Haldi, Mehendi, Sangeet, Nikah & Engagement cards and Animated WhatsApp Videos in 2 minutes. Zero watermark, no login.',
+      'Design free Wedding, Save-the-Date, Roka, Haldi, Mehendi, Sangeet, Nikah & Regional cards in 10 Indian languages with Google Maps QR & Wedding Music. Zero watermark.',
     type: 'website',
     locale: 'en_IN',
     url: '/wedding-invitation-maker',
@@ -32,28 +33,28 @@ export const metadata = {
 
 const INVITE_FAQS = [
   {
-    q: 'How do I create an Animated WhatsApp Wedding Invite for free?',
-    a: 'Choose your ceremony (Wedding, Save the Date, Engagement, Roka, Haldi, or Mehendi), enter the couple names, date, time, and venue, pick a frame and particle animation (Floating Petals, Gold Sparkles, Haldi Marigolds, or Floral Confetti), and click Animated Video to download a 6-second 9:16 video ready for WhatsApp & Status.',
+    q: 'How do I create an Animated WhatsApp Wedding Invite with music for free?',
+    a: 'Choose your ceremony (Wedding, Save the Date, Engagement, Roka, Haldi, or Mehendi), enter the couple names, date, time, and venue, pick a particle animation and royalty-free wedding music track (Shubh Shehnai, Royal Sitar, Flute & Chimes, or Silent), and click Animated Video to download a 6-second 9:16 video ready for WhatsApp & Status.',
+  },
+  {
+    q: 'Can I add a scannable Google Maps Venue QR code to my wedding card?',
+    a: 'Yes! Enter your Venue Name and Address in the Date & Venue tab and click "Auto-Build Maps QR" (or paste any Google Maps link). A crisp, theme-matched QR code appears in the card footer across live preview, HD 1080×1920 PNG, Print PDF, and Animated WhatsApp Video.',
+  },
+  {
+    q: 'Which Indian languages are supported for digital wedding cards?',
+    a: 'Our Wedding Invite Studio supports 10 Indian languages — English, हिंदी (Hindi), मराठी (Marathi), ગુજરાતી (Gujarati), বাংলা (Bengali), தமிழ் (Tamil), తెలుగు (Telugu), ಕನ್ನಡ (Kannada), ਪੰਜਾਬੀ (Punjabi), and മലയാളം (Malayalam) — plus free Unicode typing in every text field.',
   },
   {
     q: 'Can I create matching Roka, Haldi, Mehendi, Sangeet, Engagement, and Shaadi cards together?',
-    a: 'Yes! Once you enter the bride and groom names and RSVP details, simply click any ceremony pill at the top (Haldi, Mehendi, Roka, Save the Date, Engagement, Wedding) — your couple names carry over automatically while the colors, motifs, and wording adapt to that ceremony.',
+    a: 'Yes! Once you enter the bride and groom names, venue map link, and RSVP details, simply click any ceremony pill at the top — your couple details carry over automatically while the colors, motifs, and wording adapt to that ceremony.',
   },
   {
     q: 'Are there any watermarks or fees when downloading HD PNG, PDF, or Animated Video?',
-    a: 'No. Every template, color theme, couple photo frame, HD 1080×1920 PNG, Print PDF, and Animated Video export is 100% free with zero watermarks and no account login.',
-  },
-  {
-    q: 'Can I make Hindu Vivah Nimantran, Marathi Lagna Patrika, Gujarati Kankotri, or Muslim Nikah cards?',
-    a: 'Yes! Pick Royal Jharokha, Floral Mandala, or Islamic Arabesque frames, switch card labels across English, हिंदी (Hindi), मराठी (Marathi), and ગુજરાતી (Gujarati), and type any custom blessing like || श्री गणेशाय नमः ||, ੴ Ek Onkar, or Bismillah-ir-Rahman-ir-Rahim.',
-  },
-  {
-    q: 'Can I add a couple photo to my Save-the-Date or Engagement card?',
-    a: 'Yes! Upload your photo in the Couple tab — our built-in Crop, Drag & Zoom tool lets you center the photo cleanly inside the card\'s Editorial Arch frame.',
+    a: 'No. Every template, color theme, couple photo frame, Google Maps QR code, wedding instrumental audio track, HD 1080×1920 PNG, Print PDF, and Animated Video export is 100% free with zero watermarks and no account login.',
   },
   {
     q: 'Are my couple photos and wedding details uploaded to any server?',
-    a: 'Never. Everything — including image cropping and 6-second Animated WhatsApp Video rendering — runs 100% locally inside your browser.',
+    a: 'Never. Everything — including image cropping, QR generation, wedding audio synthesis, and 6-second Animated WhatsApp Video rendering — runs 100% locally inside your browser.',
   },
 ];
 
@@ -63,11 +64,11 @@ export default function WeddingInvitationMakerPage() {
     '@type': 'WebApplication',
     name: 'FreeShaadiBiodata — Free Wedding & Animated WhatsApp Invite Maker',
     description:
-      'Free online Indian Wedding, Save-the-Date, Engagement, Roka, Haldi, Mehendi, Sangeet & Nikah digital invitation card and Animated WhatsApp Video maker with zero watermark.',
+      'Free online Indian Wedding, Save-the-Date, Engagement, Roka, Haldi, Mehendi, Sangeet & Nikah digital invitation card and Animated WhatsApp Video maker in 10 Indian languages with Google Maps QR & Wedding Music.',
     url: 'https://www.freeshaadibiodata.in/wedding-invitation-maker',
     applicationCategory: 'DesignApplication',
     operatingSystem: 'Any',
-    inLanguage: ['en-IN', 'hi-IN', 'mr-IN', 'gu-IN'],
+    inLanguage: ['en-IN', 'hi-IN', 'mr-IN', 'gu-IN', 'bn-IN', 'ta-IN', 'te-IN', 'kn-IN', 'pa-IN', 'ml-IN'],
     browserRequirements: 'Requires JavaScript',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   };
@@ -77,7 +78,7 @@ export default function WeddingInvitationMakerPage() {
     '@type': 'HowTo',
     name: 'How to Create a Free Indian Wedding Card & Animated WhatsApp Video Invite',
     description:
-      'Step-by-step instructions to create and download a free 9:16 Indian wedding invitation card, HD PNG, Print PDF, or Animated WhatsApp Video without signup or watermark.',
+      'Step-by-step instructions to create and download a free 9:16 Indian wedding invitation card with Google Maps Venue QR and Wedding Music, HD PNG, Print PDF, or Animated WhatsApp Video without signup or watermark.',
     totalTime: 'PT2M',
     step: [
       {
@@ -89,14 +90,14 @@ export default function WeddingInvitationMakerPage() {
       {
         '@type': 'HowToStep',
         position: 2,
-        name: 'Customize Couple Names, Date, Venue, Schedule & Optional Photo',
-        text: 'Enter the bride and groom names, parents\' host line, ceremony timings, venue address, dress code, and optionally crop a couple photo inside the arch frame.',
+        name: 'Customize Couple Names, Venue, Google Maps QR & Optional Photo',
+        text: 'Enter the bride and groom names, parents\' host line, ceremony timings, venue address, click Auto-Build Maps QR for scannable directions, and optionally crop a couple photo inside the arch frame.',
       },
       {
         '@type': 'HowToStep',
         position: 3,
-        name: 'Pick Frame, Language & Particle Animation, Then Export Free',
-        text: 'Choose from 5 vertical SVG frames, 8 wedding palettes, 4 languages, and 4 festive particle animations, then download Animated WhatsApp Video, HD 1080×1920 PNG, or Print PDF with zero watermark.',
+        name: 'Pick Frame, Language, Music & Animation, Then Export Free',
+        text: 'Choose from 5 vertical SVG frames, 8 wedding palettes, 10 Indian languages, 4 festive particle animations, and royalty-free wedding music (Shehnai, Sitar, Flute & Chimes), then download Animated WhatsApp Video, HD 1080×1920 PNG, or Print PDF with zero watermark.',
       },
     ],
   };
@@ -158,7 +159,7 @@ export default function WeddingInvitationMakerPage() {
                 Free Indian Wedding &amp; Ceremony Invitation Card Designs
               </h2>
               <p className="text-sm text-muted-foreground text-center max-w-2xl mx-auto mb-8">
-                Preview our 9:16 vertical WhatsApp wedding cards — click any design to customize couple names, date, venue, photo &amp; animation free.
+                Preview our 9:16 vertical WhatsApp wedding cards — click any design to customize couple names, date, venue Maps QR, photo, music &amp; animation in 10 Indian languages free.
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
                 {INVITE_PREVIEW_IMAGES.map((img) => (
@@ -198,24 +199,24 @@ export default function WeddingInvitationMakerPage() {
                 How to Create a Free Digital Wedding Card &amp; Animated WhatsApp Video
               </h2>
               <p className="text-sm text-muted-foreground text-center max-w-2xl mx-auto mb-8">
-                Whether you need a traditional <strong>Hindu Vivah Nimantran</strong>, <strong>Marathi Lagna Patrika</strong>, <strong>Gujarati Kankotri</strong>, <strong>Muslim Nikah Invite</strong>, or trendy <strong>Save-the-Date / Haldi / Mehendi WhatsApp Video</strong> — design and download in 3 easy steps.
+                Whether you need a traditional <strong>Hindu Vivah Nimantran</strong>, <strong>Marathi Lagna Patrika</strong>, <strong>Gujarati Kankotri</strong>, <strong>Tamil Kalyana Patrikai</strong>, <strong>Telugu Subhalekha</strong>, <strong>Bengali Biyer Card</strong>, <strong>Punjabi Anand Karaj</strong>, or <strong>Muslim Nikah Invite</strong> — design and download in 3 easy steps.
               </p>
               <div className="grid md:grid-cols-3 gap-6">
                 {[
                   {
                     step: '1',
                     title: 'Pick Your Ceremony Preset',
-                    desc: 'Choose Wedding, Save the Date, Engagement, Roka, Haldi, or Mehendi. Switch ceremonies anytime — couple names and RSVP stay filled in.',
+                    desc: 'Choose Wedding, Save the Date, Engagement, Roka, Haldi, or Mehendi. Switch ceremonies anytime — couple names, Maps QR, and RSVP stay filled in.',
                   },
                   {
                     step: '2',
-                    title: 'Customize Details, Frame & Motion',
-                    desc: 'Edit couple names, venue, multi-event schedule, dress code, optional cropped photo, 5 SVG frames, 8 palettes, and 4 festive particle animations.',
+                    title: 'Add Venue QR, Language & Music',
+                    desc: 'Edit couple names, schedule, cropped photo, 1-click Google Maps Venue QR, 10 Indian languages, 8 palettes, particle motion, and Shubh Shehnai or Sitar audio.',
                   },
                   {
                     step: '3',
                     title: 'Download Video, HD PNG or PDF',
-                    desc: 'Export a 6-second 9:16 Animated WhatsApp Video, crisp 1080×1920 HD PNG, Print PDF, or formatted WhatsApp text — 100% free with zero watermark.',
+                    desc: 'Export a 6-second 9:16 Animated WhatsApp Video with music, crisp 1080×1920 HD PNG, Print PDF, or formatted WhatsApp text — 100% free with zero watermark.',
                   },
                 ].map((item) => (
                   <div key={item.step} className="bg-white rounded-xl border p-5 shadow-sm flex flex-col items-center text-center gap-2">
@@ -242,12 +243,12 @@ export default function WeddingInvitationMakerPage() {
                   {
                     href: '/wedding-invitation-maker/animated-whatsapp-invite',
                     title: 'Animated WhatsApp Video Invites',
-                    desc: '6-second 9:16 video invitations with floating petals, gold sparkles & marigold animations.',
+                    desc: '6-second 9:16 video invitations with Shehnai/Sitar music, floating petals, gold sparkles & marigold animations.',
                   },
                   {
                     href: '/wedding-invitation-maker/hindu-wedding-card',
                     title: 'Hindu Wedding Card / Vivah Patrika',
-                    desc: 'Shri Ganeshay Namah, Royal Jharokha & Floral Mandala frames in English, Hindi, Marathi & Gujarati.',
+                    desc: 'Shri Ganeshay Namah, Royal Jharokha & Floral Mandala frames in 10 Indian languages with Venue Maps QR.',
                   },
                   {
                     href: '/wedding-invitation-maker/muslim-nikah-invitation',
@@ -297,6 +298,31 @@ export default function WeddingInvitationMakerPage() {
               </div>
             </div>
 
+            {/* Regional Indian Wedding Invitation Cards Hub */}
+            <div>
+              <h2 className="text-2xl font-bold text-center text-gray-900 mb-2">
+                Regional Indian Wedding Cards in Native Scripts
+              </h2>
+              <p className="text-sm text-muted-foreground text-center max-w-2xl mx-auto mb-7">
+                Authentic regional card makers with native labels, traditional WhatsApp wording samples, Venue Google Maps QR, and built-in wedding music:
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {REGIONAL_INVITE_LIST.map((card) => (
+                  <Link
+                    key={card.slug}
+                    href={`/wedding-invitation-maker/${card.slug}`}
+                    className="bg-white rounded-xl border border-amber-200/80 p-5 shadow-sm hover:border-purple-300 hover:shadow-md transition-all"
+                  >
+                    <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 mb-2">
+                      {card.badge}
+                    </span>
+                    <h3 className="font-bold text-base text-purple-900 mb-1">{card.displayName} →</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2">{card.description}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             {/* Comparison Table */}
             <div className="bg-white rounded-2xl border p-5 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold mb-2 text-gray-900">
@@ -317,13 +343,19 @@ export default function WeddingInvitationMakerPage() {
                   </thead>
                   <tbody className="divide-y text-xs sm:text-sm text-muted-foreground">
                     <tr>
-                      <td className="py-2.5 px-4 font-medium text-gray-800">Animated 9:16 WhatsApp Video</td>
-                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ Free · Instant</td>
+                      <td className="py-2.5 px-4 font-medium text-gray-800">Animated 9:16 WhatsApp Video + Music</td>
+                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ Free · Instant + Shehnai/Sitar</td>
                       <td className="py-2.5 px-4">₹299–₹999 / watermark</td>
                       <td className="py-2.5 px-4">₹1,500+ · 2–3 days</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-4 font-medium text-gray-800">HD 1080×1920 PNG &amp; Print PDF</td>
+                      <td className="py-2.5 px-4 font-medium text-gray-800">Scannable Google Maps Venue QR Code</td>
+                      <td className="py-2.5 px-4 text-green-700 font-semibold">✓ 1-Click Built-In</td>
+                      <td className="py-2.5 px-4">Paid add-on / manual</td>
+                      <td className="py-2.5 px-4">Extra design charge</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 px-4 font-medium text-gray-800">10 Indian Languages + HD PNG &amp; PDF</td>
                       <td className="py-2.5 px-4 text-green-700 font-semibold">✓ Always Free</td>
                       <td className="py-2.5 px-4">Paid HD unlock</td>
                       <td className="py-2.5 px-4">Extra revision fees</td>
@@ -350,7 +382,7 @@ export default function WeddingInvitationMakerPage() {
               <div>
                 <h2 className="text-lg font-bold text-gray-900">Plan Your 2027 Wedding Dates, Card Wording &amp; Rituals</h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  Check all 96 Shubh Vivah Muhurat 2027 dates, copy ready-made Hindi/English/Marathi/Gujarati card matter, explore 17-state rituals, or create a free Marriage Biodata.
+                  Check all 96 Shubh Vivah Muhurat 2027 dates, copy ready-made wedding card matter, explore 17-state rituals, or create a free Marriage Biodata.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">

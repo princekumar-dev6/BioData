@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { INVITE_EVENTS, INVITE_THEMES } from '@/lib/invite-config';
-import { INVITE_PREVIEW_BY_EVENT_SLUG } from '@/lib/preview-images';
+import { INVITE_PREVIEW_BY_EVENT_SLUG, INVITE_PREVIEW_IMAGES } from '@/lib/preview-images';
+import { REGIONAL_INVITE_PAGES } from '@/lib/invite-regional-pages';
 
 const CEREMONY_PAGES = {
   'save-the-date': {
@@ -90,8 +91,8 @@ const CEREMONY_PAGES = {
         detail: 'Pick Champagne Rose or Midnight Velvet for modern evening parties, or Royal Maroon & Saffron Gold with Shri Ganeshay Namah for traditional Sagai invites.',
       },
       {
-        heading: 'English, Hindi, Marathi & Gujarati',
-        detail: 'Switch card labels like Date, Time, Venue, Dress Code, and RSVP across 4 Indian languages in one click.',
+        heading: '10 Indian Languages Supported',
+        detail: 'Switch card labels like Date, Time, Venue, Dress Code, RSVP, and Maps QR across 10 Indian languages in one click.',
       },
       {
         heading: 'Zero Watermark HD Downloads',
@@ -619,6 +620,7 @@ const CEREMONY_PAGES = {
       },
     ],
   },
+  ...REGIONAL_INVITE_PAGES,
 };
 
 export function generateStaticParams() {
@@ -664,6 +666,10 @@ export default function CeremonyInvitePage({ params }) {
   const displayName = page.displayName || eventPreset.name;
   const theme = INVITE_THEMES[page.themeKey || eventPreset.defaultTheme] || INVITE_THEMES.royalMaroon;
   const sample = page.sampleOverride || eventPreset.sample;
+  const previewImg =
+    INVITE_PREVIEW_BY_EVENT_SLUG[event] ||
+    (page.previewId && INVITE_PREVIEW_IMAGES.find((i) => i.id === page.previewId)) ||
+    INVITE_PREVIEW_IMAGES[0];
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -729,6 +735,7 @@ export default function CeremonyInvitePage({ params }) {
 
           <Link
             href={page.ctaHref}
+            rel="nofollow"
             className="inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-semibold h-9 px-3 sm:px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
           >
             Open Studio →
@@ -772,11 +779,11 @@ export default function CeremonyInvitePage({ params }) {
                   href="/wedding-invitation-maker"
                   className="inline-flex items-center justify-center rounded-md text-sm font-medium h-11 px-4 sm:px-5 bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 transition-colors"
                 >
-                  Explore All 6 Ceremonies
+                  Explore All Ceremonies
                 </Link>
               </div>
               <p className="text-xs text-muted-foreground">
-                Exports: 9:16 Animated WhatsApp Video • HD 1080×1920 PNG • Print PDF • WhatsApp Text
+                Exports: 9:16 Animated WhatsApp Video + Music • Google Maps Venue QR • HD 1080×1920 PNG • Print PDF
               </p>
             </div>
 
@@ -788,8 +795,8 @@ export default function CeremonyInvitePage({ params }) {
                 className="block w-full max-w-[265px] rounded-2xl overflow-hidden shadow-xl border border-purple-100 bg-white hover:scale-[1.015] transition-transform"
               >
                 <img
-                  src={INVITE_PREVIEW_BY_EVENT_SLUG[event]?.src || '/previews/hindu-royal-wedding-invitation-card.webp'}
-                  alt={INVITE_PREVIEW_BY_EVENT_SLUG[event]?.alt || `${page.h1} free WhatsApp template`}
+                  src={previewImg?.src || '/previews/hindu-royal-wedding-invitation-card.webp'}
+                  alt={previewImg?.alt || `${page.h1} free WhatsApp template`}
                   width={640}
                   height={1138}
                   loading="eager"
@@ -908,10 +915,11 @@ export default function CeremonyInvitePage({ params }) {
               Ready to Create Your {displayName}?
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
-              Customize couple names, date, venue, photo &amp; animation in 2 minutes — download HD PNG, PDF &amp; Animated WhatsApp Video free.
+              Customize couple names, date, venue Maps QR, photo, music &amp; animation in 10 Indian languages — download HD PNG, PDF &amp; Animated WhatsApp Video free.
             </p>
             <Link
               href={page.ctaHref}
+              rel="nofollow"
               className="inline-flex items-center justify-center rounded-md text-base font-semibold h-12 px-8 text-white gradient-primary hover:opacity-90 transition-opacity"
             >
               {page.ctaLabel}
@@ -938,6 +946,24 @@ export default function CeremonyInvitePage({ params }) {
             </Link>
             <Link href="/wedding-invitation-maker/muslim-nikah-invitation" className="hover:text-purple-700 hover:underline">
               Muslim Nikah Invite
+            </Link>
+            <Link href="/wedding-invitation-maker/marathi-lagna-patrika" className="hover:text-purple-700 hover:underline">
+              Marathi Lagna Patrika
+            </Link>
+            <Link href="/wedding-invitation-maker/gujarati-kankotri-card" className="hover:text-purple-700 hover:underline">
+              Gujarati Kankotri
+            </Link>
+            <Link href="/wedding-invitation-maker/tamil-kalyana-patrikai" className="hover:text-purple-700 hover:underline">
+              Tamil Kalyana Patrikai
+            </Link>
+            <Link href="/wedding-invitation-maker/telugu-subhalekha-card" className="hover:text-purple-700 hover:underline">
+              Telugu Subhalekha
+            </Link>
+            <Link href="/wedding-invitation-maker/bengali-biyer-card" className="hover:text-purple-700 hover:underline">
+              Bengali Biyer Card
+            </Link>
+            <Link href="/wedding-invitation-maker/punjabi-anand-karaj-invite" className="hover:text-purple-700 hover:underline">
+              Punjabi Anand Karaj
             </Link>
             <Link href="/wedding-invitation-maker/save-the-date" className="hover:text-purple-700 hover:underline">
               Save the Date

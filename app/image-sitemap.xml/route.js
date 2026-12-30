@@ -5,6 +5,7 @@ import {
   INVITE_PREVIEW_IMAGES,
 } from '@/lib/preview-images';
 import { COMMUNITY_SEO_PAGES } from '@/lib/seo-pages-communities';
+import { REGIONAL_INVITE_PAGES } from '@/lib/invite-regional-pages';
 
 const escapeXml = (str) =>
   String(str)
@@ -47,6 +48,17 @@ export async function GET() {
     if (img.pagePath && img.pagePath !== '/wedding-invitation-maker') {
       addImage(img.pagePath, img);
     }
+  }
+
+  // All 6 regional Indian wedding card SEO pages with matched invite previews
+  const invitePreviewById = Object.fromEntries(INVITE_PREVIEW_IMAGES.map((i) => [i.id, i]));
+  for (const [slug, page] of Object.entries(REGIONAL_INVITE_PAGES)) {
+    const img = (page.previewId && invitePreviewById[page.previewId]) || INVITE_PREVIEW_IMAGES[0];
+    addImage(`/wedding-invitation-maker/${slug}`, {
+      ...img,
+      title: page.h1,
+      alt: `${page.h1} — free WhatsApp video, PNG & PDF template`,
+    });
   }
 
   const urlNodes = Array.from(pageMap.entries())

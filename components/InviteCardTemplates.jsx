@@ -151,10 +151,12 @@ const AnimatedOverlay = ({ animation, theme }) => {
 // SHARED INNER CONTENT BLOCK FOR ALL 5 VERTICAL INVITE CARDS
 // ============================================================
 
-const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, animate = true }) => {
+const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, venueQrDataUrl = '', animate = true }) => {
   const t = INVITE_UI_LABELS[language] || INVITE_UI_LABELS.en;
   const validSchedule = (data.schedule || []).filter((s) => s.title || s.time);
   const animClass = animate ? 'invite-fade-up' : '';
+  const compactMode = Boolean(couplePhoto && venueQrDataUrl);
+  const hasFooterText = Boolean(data.dressCode || data.rsvpName || data.rsvpPhone);
 
   return (
     <div
@@ -165,7 +167,7 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
         alignItems: 'center',
         justifyContent: 'space-between',
         textAlign: 'center',
-        padding: '4px 10px 6px',
+        padding: compactMode ? '2px 10px 4px' : '4px 10px 6px',
         zIndex: 5,
       }}
     >
@@ -221,15 +223,15 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
         <div
           className={animClass}
           style={{
-            width: '106px',
-            height: '124px',
+            width: compactMode ? '92px' : '106px',
+            height: compactMode ? '106px' : '124px',
             borderRadius: '54px 54px 10px 10px',
             overflow: 'hidden',
             border: `2.5px solid ${theme.accent}`,
             padding: '3px',
             backgroundColor: theme.isDark ? '#1E1B4B' : '#FFFFFF',
             boxShadow: '0 6px 18px rgba(0,0,0,0.12)',
-            margin: '6px auto',
+            margin: compactMode ? '3px auto' : '6px auto',
           }}
         >
           <img
@@ -248,7 +250,7 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
       )}
 
       {/* Couple Names Hero */}
-      <div className={animClass} style={{ width: '100%', margin: couplePhoto ? '2px 0' : '8px 0' }}>
+      <div className={animClass} style={{ width: '100%', margin: couplePhoto ? '2px 0' : '6px 0' }}>
         {eventId === 'engagement' && !couplePhoto && (
           <div style={{ marginBottom: '4px' }}>
             <RingsOrnamentsSvg color={theme.primary} accent={theme.accent} />
@@ -256,7 +258,7 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
         )}
         <p
           style={{
-            fontSize: couplePhoto ? '32px' : '38px',
+            fontSize: compactMode ? '29px' : couplePhoto ? '32px' : '37px',
             fontWeight: 700,
             lineHeight: 1.08,
             color: theme.primary,
@@ -281,7 +283,7 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
         </p>
         <p
           style={{
-            fontSize: couplePhoto ? '32px' : '38px',
+            fontSize: compactMode ? '29px' : couplePhoto ? '32px' : '37px',
             fontWeight: 700,
             lineHeight: 1.08,
             color: theme.primary,
@@ -295,10 +297,10 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
           <p
             style={{
               fontSize: '10px',
-              lineHeight: 1.45,
+              lineHeight: 1.4,
               color: theme.muted,
               maxWidth: '290px',
-              margin: '6px auto 0',
+              margin: compactMode ? '3px auto 0' : '5px auto 0',
             }}
           >
             {data.subtitle}
@@ -316,17 +318,17 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
           backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.72)',
           border: `1px solid ${theme.accent}55`,
           borderRadius: '10px',
-          padding: '10px 14px',
+          padding: compactMode ? '8px 12px' : '10px 14px',
           boxSizing: 'border-box',
         }}
       >
         {(data.eventDate || data.eventTime) && (
-          <div style={{ marginBottom: data.venueName || data.venueAddress ? '8px' : 0 }}>
-            <p style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: theme.accent }}>
+          <div style={{ marginBottom: data.venueName || data.venueAddress ? '7px' : 0 }}>
+            <p style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.accent }}>
               {t.when}
             </p>
             {data.eventDate && (
-              <p style={{ fontSize: '13px', fontWeight: 700, color: theme.primary, marginTop: '2px' }}>
+              <p style={{ fontSize: '12.5px', fontWeight: 700, color: theme.primary, marginTop: '2px' }}>
                 {data.eventDate}
               </p>
             )}
@@ -340,16 +342,16 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
 
         {(data.venueName || data.venueAddress) && (
           <div style={{ paddingTop: '6px', borderTop: `0.5px dashed ${theme.accent}66` }}>
-            <p style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: theme.accent }}>
+            <p style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.accent }}>
               {t.where}
             </p>
             {data.venueName && (
-              <p style={{ fontSize: '12px', fontWeight: 700, color: theme.primary, marginTop: '2px' }}>
+              <p style={{ fontSize: '11.5px', fontWeight: 700, color: theme.primary, marginTop: '2px' }}>
                 {data.venueName}
               </p>
             )}
             {data.venueAddress && (
-              <p style={{ fontSize: '10px', color: theme.muted, marginTop: '1px', lineHeight: 1.4 }}>
+              <p style={{ fontSize: '9.5px', color: theme.muted, marginTop: '1px', lineHeight: 1.38 }}>
                 {data.venueAddress}
               </p>
             )}
@@ -359,20 +361,20 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
 
       {/* Multi-Event Schedule (Optional) */}
       {validSchedule.length > 0 && (
-        <div className={animClass} style={{ width: '100%', marginTop: '6px' }}>
-          <p style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: theme.accent, marginBottom: '4px' }}>
+        <div className={animClass} style={{ width: '100%', marginTop: '5px' }}>
+          <p style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.accent, marginBottom: '3px' }}>
             {t.schedule}
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '5px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px' }}>
             {validSchedule.slice(0, 4).map((ev, i) => (
               <div
                 key={i}
                 style={{
-                  padding: '3px 9px',
+                  padding: '2.5px 8px',
                   borderRadius: '6px',
                   backgroundColor: theme.softBg,
                   border: `0.5px solid ${theme.accent}55`,
-                  fontSize: '9.5px',
+                  fontSize: '9px',
                   color: theme.text,
                 }}
               >
@@ -384,29 +386,82 @@ const InviteInnerContent = ({ data, theme, language, eventId, couplePhoto, anima
         </div>
       )}
 
-      {/* Dress Code & RSVP Footer */}
-      <div className={animClass} style={{ width: '100%', marginTop: '6px' }}>
-        {data.dressCode && (
-          <p style={{ fontSize: '9.5px', color: theme.text, marginBottom: '4px' }}>
-            <span style={{ color: theme.accent, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '8.5px' }}>
-              {t.dressCode}:{' '}
-            </span>
-            {data.dressCode}
-          </p>
-        )}
-        {(data.rsvpName || data.rsvpPhone) && (
-          <div style={{ paddingTop: '5px', borderTop: `0.5px solid ${theme.accent}44` }}>
-            <p style={{ fontSize: '8px', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: theme.accent }}>
-              {t.rsvp}
-            </p>
-            <p style={{ fontSize: '10.5px', fontWeight: 600, color: theme.primary, marginTop: '1px' }}>
-              {data.rsvpName}
-              {data.rsvpName && data.rsvpPhone ? '  ·  ' : ''}
-              {data.rsvpPhone}
-            </p>
-          </div>
-        )}
-      </div>
+      {/* Dress Code, RSVP & Optional Google Maps QR Footer */}
+      {(hasFooterText || venueQrDataUrl) && (
+        <div
+          className={animClass}
+          style={{
+            width: '100%',
+            marginTop: '5px',
+            paddingTop: '5px',
+            borderTop: `0.5px solid ${theme.accent}44`,
+            display: venueQrDataUrl ? 'flex' : 'block',
+            alignItems: 'center',
+            justifyContent: hasFooterText ? 'space-between' : 'center',
+            gap: '10px',
+          }}
+        >
+          {hasFooterText && (
+            <div style={{ flex: 1, minWidth: 0, textAlign: venueQrDataUrl ? 'left' : 'center' }}>
+              {data.dressCode && (
+                <p style={{ fontSize: '9px', color: theme.text, marginBottom: (data.rsvpName || data.rsvpPhone) ? '3px' : 0, lineHeight: 1.35 }}>
+                  <span style={{ color: theme.accent, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', fontSize: '8px' }}>
+                    {t.dressCode}:{' '}
+                  </span>
+                  {data.dressCode}
+                </p>
+              )}
+              {(data.rsvpName || data.rsvpPhone) && (
+                <div>
+                  <p style={{ fontSize: '7.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: theme.accent }}>
+                    {t.rsvp}
+                  </p>
+                  <p style={{ fontSize: '10px', fontWeight: 600, color: theme.primary, marginTop: '1px', lineHeight: 1.3 }}>
+                    {data.rsvpName}
+                    {data.rsvpName && data.rsvpPhone ? ' · ' : ''}
+                    {data.rsvpPhone}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {venueQrDataUrl && (
+            <div
+              style={{
+                flexShrink: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                backgroundColor: '#FFFFFF',
+                border: `1px solid ${theme.accent}88`,
+                borderRadius: '7px',
+                padding: '4px 5px 5px',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+              }}
+            >
+              <img
+                src={venueQrDataUrl}
+                alt="Venue Google Maps QR"
+                style={{ width: '44px', height: '44px', display: 'block', borderRadius: '3px' }}
+              />
+              <span
+                style={{
+                  fontSize: '6.5px',
+                  fontWeight: 700,
+                  color: theme.isDark ? '#1E1B4B' : theme.primary,
+                  marginTop: '2px',
+                  letterSpacing: '0.02em',
+                  lineHeight: 1.2,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {t.scanMap || 'Scan for Maps'}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
@@ -423,6 +478,7 @@ export default function InviteCardCanvas({
   language = 'en',
   animation = 'petals',
   couplePhoto = '',
+  venueQrDataUrl = '',
   elementId = 'invite-card-canvas',
   showAnimationOverlay = true,
 }) {
@@ -469,6 +525,7 @@ export default function InviteCardCanvas({
             language={language}
             eventId={eventId}
             couplePhoto={couplePhoto}
+            venueQrDataUrl={venueQrDataUrl}
             animate={showAnimationOverlay && animation !== 'none'}
           />
         </div>
@@ -508,6 +565,7 @@ export default function InviteCardCanvas({
             language={language}
             eventId={eventId}
             couplePhoto={couplePhoto}
+            venueQrDataUrl={venueQrDataUrl}
             animate={showAnimationOverlay && animation !== 'none'}
           />
         </div>
@@ -551,6 +609,7 @@ export default function InviteCardCanvas({
               language={language}
               eventId={eventId}
               couplePhoto={couplePhoto}
+              venueQrDataUrl={venueQrDataUrl}
               animate={showAnimationOverlay && animation !== 'none'}
             />
           </div>
@@ -603,6 +662,7 @@ export default function InviteCardCanvas({
               language={language}
               eventId={eventId}
               couplePhoto={couplePhoto}
+              venueQrDataUrl={venueQrDataUrl}
               animate={showAnimationOverlay && animation !== 'none'}
             />
           </div>
@@ -649,6 +709,7 @@ export default function InviteCardCanvas({
             language={language}
             eventId={eventId}
             couplePhoto={couplePhoto}
+            venueQrDataUrl={venueQrDataUrl}
             animate={showAnimationOverlay && animation !== 'none'}
           />
         </div>

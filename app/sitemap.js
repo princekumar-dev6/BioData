@@ -1,5 +1,6 @@
 import { STATE_WEDDING_RITUALS } from '@/lib/wedding-rituals-data';
 import { COMMUNITY_SEO_LIST } from '@/lib/seo-pages-communities';
+import { REGIONAL_INVITE_LIST } from '@/lib/invite-regional-pages';
 
 export default function sitemap() {
   const baseUrl = 'https://www.freeshaadibiodata.in';
@@ -27,6 +28,7 @@ export default function sitemap() {
     'wedding-invitation-maker/haldi-ceremony',
     'wedding-invitation-maker/mehendi-ceremony',
     'wedding-invitation-maker/sangeet-cocktail-invite',
+    ...REGIONAL_INVITE_LIST.map((r) => `wedding-invitation-maker/${r.slug}`),
   ];
 
   const stateRitualPages = STATE_WEDDING_RITUALS.map((st) => `indian-wedding-rituals/${st.slug}`);
