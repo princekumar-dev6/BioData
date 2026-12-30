@@ -1,8 +1,10 @@
 import {
   BASE_URL,
   BIODATA_PREVIEW_IMAGES,
+  BIODATA_PREVIEW_BY_ID,
   INVITE_PREVIEW_IMAGES,
 } from '@/lib/preview-images';
+import { COMMUNITY_SEO_PAGES } from '@/lib/seo-pages-communities';
 
 const escapeXml = (str) =>
   String(str)
@@ -27,6 +29,16 @@ export async function GET() {
     if (img.pagePath && img.pagePath !== '/templates') {
       addImage(img.pagePath, img);
     }
+  }
+
+  // All 12 community biodata SEO pages with their matched preview images
+  for (const [slug, page] of Object.entries(COMMUNITY_SEO_PAGES)) {
+    const img = (page.previewId && BIODATA_PREVIEW_BY_ID[page.previewId]) || BIODATA_PREVIEW_IMAGES[0];
+    addImage(`/${slug}`, {
+      ...img,
+      title: page.h1,
+      alt: `${page.h1} — free PDF, Word & PNG template`,
+    });
   }
 
   // All wedding invite previews live on /wedding-invitation-maker AND their ceremony SEO pages

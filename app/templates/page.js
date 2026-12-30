@@ -166,6 +166,36 @@ export default function TemplatesPage() {
 
           <div>
             <h2 className="text-xl font-bold text-gray-900 mb-3">
+              By Indian Community (12 Dedicated Formats)
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+              {[
+                { href: '/brahmin-biodata-format', label: 'Brahmin Biodata' },
+                { href: '/rajput-biodata-format', label: 'Rajput Biodata' },
+                { href: '/maratha-biodata-format', label: '96K Maratha Biodata' },
+                { href: '/agarwal-bania-biodata-format', label: 'Agarwal / Marwari' },
+                { href: '/kayastha-biodata-format', label: 'Kayastha Biodata' },
+                { href: '/jat-biodata-format', label: 'Jat (3 Gotra) Biodata' },
+                { href: '/sindhi-biodata-format', label: 'Sindhi Biodata' },
+                { href: '/gujarati-patel-biodata-format', label: 'Gujarati Patel' },
+                { href: '/punjabi-khatri-biodata-format', label: 'Punjabi Khatri / Arora' },
+                { href: '/nair-biodata-format', label: 'Kerala Nair Biodata' },
+                { href: '/reddy-biodata-format', label: 'Reddy Biodata' },
+                { href: '/iyer-iyengar-biodata-format', label: 'Iyer / Iyengar Biodata' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="p-2.5 rounded-lg border border-purple-100 text-muted-foreground hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">
               By Profession &amp; Situation
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">

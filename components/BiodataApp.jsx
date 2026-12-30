@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,8 +15,9 @@ import { Toaster } from '@/components/ui/sonner';
 import {
   Download, Eye, Edit3, User, GraduationCap, Users, Heart,
   Camera, Trash2, RotateCcw, FileText, Printer, Share2, ImagePlus,
-  Sparkles, Save, Plus, X, Image as ImageIcon, Star, Globe,
-  Shield, ShieldOff, Crop, FolderDown, FolderUp, ChevronLeft, ChevronRight, FileType2
+  Sparkles, Save, Plus, X, Image as ImageIcon, Globe,
+  Shield, ShieldOff, Crop, FolderDown, FolderUp, ChevronLeft, ChevronRight, FileType2,
+  Copy, Check, CheckCircle2
 } from 'lucide-react';
 import {
   BIODATA_THEMES,
@@ -34,6 +35,10 @@ import {
   BiodataPage1Classic,
   BiodataPage2,
 } from '@/components/BiodataTemplates';
+import {
+  computeBiodataCompleteness,
+  formatBiodataWhatsAppText,
+} from '@/lib/biodata-tools';
 import PhotoCropModal from '@/components/PhotoCropModal';
 import BioWriterHelper from '@/components/BioWriterHelper';
 
@@ -390,8 +395,9 @@ export default function BiodataApp({ children }) {
   const [fontDensity, setFontDensity] = useState('normal');
   const [sectionOrder, setSectionOrder] = useState(DEFAULT_SECTION_ORDER);
 
-  // Photo Crop modal state
+  // Photo Crop modal state & WhatsApp text copy feedback
   const [cropState, setCropState] = useState(null); // { src: string, replaceIndex: number | null }
+  const [copiedWaText, setCopiedWaText] = useState(false);
 
   const hasMountedRef = useRef(false);
   const fileInputRef = useRef(null);
@@ -403,6 +409,7 @@ export default function BiodataApp({ children }) {
   const currentHeaderText = HEADER_INVOCATIONS.find((h) => h.id === selectedHeader)?.text ?? '|| श्री गणेशाय नमः ||';
   const currentFontScale = FONT_DENSITY_OPTIONS.find((f) => f.id === fontDensity)?.scale || 1;
   const TemplateComponent = TEMPLATE_COMPONENTS[selectedTemplate] || BiodataPage1Classic;
+  const completeness = useMemo(() => computeBiodataCompleteness(formData), [formData]);
 
   // Load saved profiles (with legacy migration) + URL query presets on mount
   useEffect(() => {
@@ -866,8 +873,40 @@ export default function BiodataApp({ children }) {
 
   const handlePrint = () => window.print();
 
+  const buildWhatsAppSummary = () =>
+    formatBiodataWhatsAppText({
+      formData,
+      language: selectedLanguage,
+      headerText: currentHeaderText,
+      privacyMode,
+      sectionOrder,
+    });
+
+  const copyWhatsAppBiodata = async () => {
+    if (completeness.score === 0) {
+      toast.info('Fill in at least a few details (or click Load Groom/Bride Sample) first.');
+      return;
+    }
+    const text = buildWhatsAppSummary();
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedWaText(true);
+      toast.success(
+        privacyMode
+          ? 'WhatsApp biodata copied (with contact masked)!'
+          : 'WhatsApp biodata text copied! Paste in any family chat.'
+      );
+      setTimeout(() => setCopiedWaText(false), 2200);
+    } catch {
+      toast.error('Unable to copy automatically — please use Share on WhatsApp.');
+    }
+  };
+
   const shareWhatsApp = () => {
-    const text = `I created my marriage biodata for free (PDF, PNG & Word, zero watermark) on FreeShaadiBiodata:\nhttps://www.freeshaadibiodata.in/`;
+    const text =
+      completeness.score >= 25
+        ? buildWhatsAppSummary()
+        : `I created my marriage biodata for free (PDF, PNG & Word, zero watermark) on FreeShaadiBiodata:\nhttps://www.freeshaadibiodata.in/`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -1097,6 +1136,63 @@ export default function BiodataApp({ children }) {
                       onChange={handleImportDraftJson}
                     />
                   </div>
+                </div>
+
+                {/* Live Biodata Completeness Score Meter */}
+                <div className="px-3 sm:px-3.5 py-2.5 bg-white border-b border-purple-100/80 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-gray-800 inline-flex items-center gap-1.5">
+                      <CheckCircle2
+                        size={13}
+                        className={
+                          completeness.tone === 'emerald'
+                            ? 'text-emerald-600'
+                            : completeness.tone === 'purple'
+                            ? 'text-purple-600'
+                            : 'text-amber-600'
+                        }
+                      />
+                      Biodata Strength: {completeness.score}%
+                    </span>
+                    <span
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                        completeness.tone === 'emerald'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : completeness.tone === 'purple'
+                          ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                      }`}
+                    >
+                      {completeness.level}
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${
+                        completeness.tone === 'emerald'
+                          ? 'bg-emerald-500'
+                          : completeness.tone === 'purple'
+                          ? 'gradient-primary'
+                          : 'bg-amber-500'
+                      }`}
+                      style={{ width: `${Math.max(completeness.score, 4)}%` }}
+                    />
+                  </div>
+                  {completeness.missing.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                      <span className="text-[10px] text-muted-foreground mr-0.5">Missing:</span>
+                      {completeness.missing.slice(0, 3).map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveTab(item.tab)}
+                          className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-purple-50/70 text-purple-800 border border-purple-100 hover:bg-purple-100 transition-colors"
+                        >
+                          + {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -1380,15 +1476,24 @@ export default function BiodataApp({ children }) {
                       <span className="truncate">Word (.docx)</span>
                     </Button>
                   </div>
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
                     <Button variant="outline" size="sm" onClick={downloadImage} disabled={isExporting} className="text-xs px-2">
                       <ImageIcon size={13} className="mr-1 shrink-0" /> PNG
                     </Button>
                     <Button variant="outline" size="sm" onClick={handlePrint} className="text-xs px-2">
                       <Printer size={13} className="mr-1 shrink-0" /> Print
                     </Button>
-                    <Button variant="outline" size="sm" onClick={shareWhatsApp} className="text-xs text-green-700 hover:text-green-800 px-2">
-                      <Share2 size={13} className="mr-1 shrink-0" /> Share
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={copyWhatsAppBiodata}
+                      className={`text-xs px-2 ${copiedWaText ? 'border-emerald-400 bg-emerald-50 text-emerald-700' : 'text-purple-700 hover:text-purple-800 border-purple-200'}`}
+                    >
+                      {copiedWaText ? <Check size={13} className="mr-1 shrink-0" /> : <Copy size={13} className="mr-1 shrink-0" />}
+                      <span className="truncate">{copiedWaText ? 'Copied!' : 'WA Text'}</span>
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={shareWhatsApp} className="text-xs text-green-700 hover:text-green-800 border-green-200 px-2">
+                      <Share2 size={13} className="mr-1 shrink-0" /> WhatsApp
                     </Button>
                   </div>
                 </div>
@@ -1629,15 +1734,24 @@ export default function BiodataApp({ children }) {
                         <FileType2 size={15} className="mr-1.5" /> Word (.docx)
                       </Button>
                     </div>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <Button variant="outline" size="sm" onClick={downloadImage} disabled={isExporting}>
                         <ImageIcon size={14} className="mr-1" /> PNG
                       </Button>
                       <Button variant="outline" size="sm" onClick={handlePrint}>
                         <Printer size={14} className="mr-1" /> Print
                       </Button>
-                      <Button variant="outline" size="sm" className="text-green-700" onClick={shareWhatsApp}>
-                        <Share2 size={14} className="mr-1" /> Share
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className={copiedWaText ? 'border-emerald-400 bg-emerald-50 text-emerald-700' : 'text-purple-700 border-purple-200'}
+                        onClick={copyWhatsAppBiodata}
+                      >
+                        {copiedWaText ? <Check size={14} className="mr-1" /> : <Copy size={14} className="mr-1" />}
+                        {copiedWaText ? 'Copied!' : 'Copy WA Text'}
+                      </Button>
+                      <Button variant="outline" size="sm" className="text-green-700 border-green-200" onClick={shareWhatsApp}>
+                        <Share2 size={14} className="mr-1" /> WhatsApp
                       </Button>
                     </div>
                   </div>

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PHASE2_SEO_PAGES } from '@/lib/seo-pages-phase2';
-import { BIODATA_PREVIEW_IMAGES } from '@/lib/preview-images';
+import { COMMUNITY_SEO_PAGES, COMMUNITY_SEO_LIST } from '@/lib/seo-pages-communities';
+import { BIODATA_PREVIEW_IMAGES, BIODATA_PREVIEW_BY_ID } from '@/lib/preview-images';
 
 const SEO_PAGES = {
   'marriage-biodata-format': {
@@ -809,6 +810,7 @@ const SEO_PAGES = {
   },
 
   ...PHASE2_SEO_PAGES,
+  ...COMMUNITY_SEO_PAGES,
 };
 
 export default function SEOPage({ params }) {
@@ -942,6 +944,7 @@ export default function SEOPage({ params }) {
             </h2>
             {(() => {
               const matchedImg =
+                (page.previewId && BIODATA_PREVIEW_BY_ID[page.previewId]) ||
                 BIODATA_PREVIEW_IMAGES.find((img) => img.pagePath === `/${slug}`) ||
                 BIODATA_PREVIEW_IMAGES[0];
               return (
@@ -1040,16 +1043,35 @@ export default function SEOPage({ params }) {
             </div>
           </section>
 
+          {/* Community Biodata Formats Cross-Links */}
+          <section className="bg-white rounded-2xl border border-purple-100 p-5 sm:p-6 shadow-sm">
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
+              Explore Indian Community Marriage Biodata Formats
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {COMMUNITY_SEO_LIST.filter((c) => c.slug !== slug).map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/${c.slug}`}
+                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-purple-50/70 text-purple-800 border border-purple-100 hover:bg-purple-100 transition-colors"
+                >
+                  {c.label}
+                </Link>
+              ))}
+            </div>
+          </section>
+
           {/* Bottom CTA */}
           <div className="text-center py-6 rounded-2xl bg-purple-50/70 border border-purple-200 px-6">
             <h2 className="text-xl font-bold text-gray-900 mb-2">
               Ready to Make Your Biodata PDF?
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
-              Customize this format in 2 minutes and download a crisp A4 PDF for WhatsApp or printing.
+              Customize this format in 2 minutes and download a crisp A4 PDF, editable Word (.docx), or WhatsApp text summary.
             </p>
             <Link
               href={page.ctaHref}
+              rel="nofollow"
               className="inline-flex items-center justify-center rounded-md text-base font-semibold h-12 px-8 text-white gradient-primary hover:opacity-90 transition-opacity"
             >
               {page.ctaLabel}

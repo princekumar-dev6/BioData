@@ -1,4 +1,5 @@
 import { STATE_WEDDING_RITUALS } from '@/lib/wedding-rituals-data';
+import { COMMUNITY_SEO_LIST } from '@/lib/seo-pages-communities';
 
 export default function sitemap() {
   const baseUrl = 'https://www.freeshaadibiodata.in';
@@ -30,6 +31,8 @@ export default function sitemap() {
 
   const stateRitualPages = STATE_WEDDING_RITUALS.map((st) => `indian-wedding-rituals/${st.slug}`);
 
+  const communityPages = COMMUNITY_SEO_LIST.map((c) => c.slug);
+
   const seoPages = [
     'marriage-biodata-format',
     'hindu-biodata-format',
@@ -56,6 +59,7 @@ export default function sitemap() {
     'govt-job-biodata-format',
     'nri-marriage-biodata-format',
     'second-marriage-biodata-format',
+    ...communityPages,
   ];
 
   return [

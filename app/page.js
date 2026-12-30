@@ -436,6 +436,36 @@ export default function Home() {
                   ))}
                 </nav>
               </div>
+
+              <div>
+                <h2 className="text-lg font-bold mb-3 text-gray-900">
+                  By Indian Community (12 Dedicated Formats)
+                </h2>
+                <nav aria-label="Community Marriage Biodata Formats" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                  {[
+                    { href: '/brahmin-biodata-format', label: 'Brahmin Biodata' },
+                    { href: '/rajput-biodata-format', label: 'Rajput Biodata' },
+                    { href: '/maratha-biodata-format', label: '96K Maratha Biodata' },
+                    { href: '/agarwal-bania-biodata-format', label: 'Agarwal / Marwari' },
+                    { href: '/kayastha-biodata-format', label: 'Kayastha Biodata' },
+                    { href: '/jat-biodata-format', label: 'Jat (3 Gotra) Biodata' },
+                    { href: '/sindhi-biodata-format', label: 'Sindhi Biodata' },
+                    { href: '/gujarati-patel-biodata-format', label: 'Gujarati Patel' },
+                    { href: '/punjabi-khatri-biodata-format', label: 'Punjabi Khatri / Arora' },
+                    { href: '/nair-biodata-format', label: 'Kerala Nair Biodata' },
+                    { href: '/reddy-biodata-format', label: 'Reddy Biodata' },
+                    { href: '/iyer-iyengar-biodata-format', label: 'Iyer / Iyengar Biodata' },
+                  ].map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="bg-white rounded-lg border border-purple-100 px-3 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:text-purple-700 hover:border-purple-300 hover:bg-purple-50/40 transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
             </div>
 
             {/* Guides + FAQ */}
