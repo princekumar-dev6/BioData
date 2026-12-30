@@ -441,34 +441,59 @@ export default function Home() {
             {/* Guides + FAQ */}
             <div className="grid md:grid-cols-5 gap-8">
               <div className="md:col-span-2 space-y-3">
-                <h2 className="text-lg font-bold text-gray-900">Marriage Biodata Guides</h2>
+                <h2 className="text-lg font-bold text-gray-900">Marriage Biodata &amp; 2027 Wedding Guides</h2>
+                <Link
+                  href="/vivah-muhurat-2027"
+                  className="block bg-white p-3.5 rounded-xl border border-amber-200 hover:border-amber-400 transition-colors"
+                >
+                  <h3 className="text-sm font-semibold text-amber-900">🪔 Shubh Vivah Muhurat 2027 (96 Dates)</h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    All 2027 Hindu wedding dates, 28 weekend slots, IST timings &amp; 1-click Save-the-Date cards.
+                  </p>
+                </Link>
+                <Link
+                  href="/marriage-biodata-about-me-examples"
+                  className="block bg-white p-3.5 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
+                >
+                  <h3 className="text-sm font-semibold text-purple-800">About Me &amp; Partner Expectations Examples</h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    14 copy-paste templates for Engineers, Doctors, CA/MBA, Govt, NRI &amp; Second Marriage.
+                  </p>
+                </Link>
+                <Link
+                  href="/wedding-invitation-wording"
+                  className="block bg-white p-3.5 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
+                >
+                  <h3 className="text-sm font-semibold text-purple-800">Wedding Card Matter &amp; WhatsApp Wording</h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Copy-paste Hindu, Hindi, Marathi, Gujarati, Nikah, Haldi, Mehendi &amp; Roka invite text.
+                  </p>
+                </Link>
                 <Link
                   href="/how-to-create-marriage-biodata"
-                  className="block bg-white p-4 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
+                  className="block bg-white p-3.5 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
                 >
-                  <h3 className="text-sm font-semibold text-purple-800">How to Create a Marriage Biodata (2026)</h3>
+                  <h3 className="text-sm font-semibold text-purple-800">How to Create a Marriage Biodata (2027)</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Section checklist, photo advice, privacy tips, and 7 common mistakes to avoid.
                   </p>
                 </Link>
-                <Link
-                  href="/biodata-kaise-banaye"
-                  className="block bg-white p-4 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
-                >
-                  <h3 className="text-sm font-semibold text-purple-800">Shaadi Ka Biodata Kaise Banaye (Hindi)</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Mobile se 2 minute mein free shaadi biodata PDF banane ka aasan tarika.
-                  </p>
-                </Link>
-                <Link
-                  href="/marriage-biodata-samples"
-                  className="block bg-white p-4 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
-                >
-                  <h3 className="text-sm font-semibold text-purple-800">Marriage Biodata Samples &amp; Examples</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Filled groom, bride, Hindu, Muslim, and Sikh examples + About Me wording.
-                  </p>
-                </Link>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Link
+                    href="/biodata-kaise-banaye"
+                    className="block bg-white p-3 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
+                  >
+                    <h3 className="text-xs font-semibold text-purple-800">Biodata Kaise Banaye</h3>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Hindi mobile guide</p>
+                  </Link>
+                  <Link
+                    href="/marriage-biodata-samples"
+                    className="block bg-white p-3 rounded-xl border border-purple-100 hover:border-purple-300 transition-colors"
+                  >
+                    <h3 className="text-xs font-semibold text-purple-800">Filled Biodata Samples</h3>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Boy, Girl &amp; Communities</p>
+                  </Link>
+                </div>
               </div>
 
               <div className="md:col-span-3">

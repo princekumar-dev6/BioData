@@ -201,6 +201,7 @@ export default function MarriageBiodataSamplesPage() {
                   <h2 className="text-xl font-bold text-gray-900">{sample.title}</h2>
                   <Link
                     href={sample.cta}
+                    rel="nofollow"
                     className="text-xs sm:text-sm font-semibold text-purple-700 hover:underline"
                   >
                     Use This Style Free →
@@ -229,9 +230,17 @@ export default function MarriageBiodataSamplesPage() {
 
           {/* About Me Copy-Paste Templates */}
           <section className="space-y-4">
-            <h2 className="text-2xl font-bold text-gray-900">
-              Ready-to-Copy &ldquo;About Me&rdquo; Examples for Marriage Biodata
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-2xl font-bold text-gray-900">
+                Ready-to-Copy &ldquo;About Me&rdquo; Examples for Marriage Biodata
+              </h2>
+              <Link
+                href="/marriage-biodata-about-me-examples"
+                className="text-xs sm:text-sm font-semibold text-purple-700 hover:underline"
+              >
+                View All 14 Copy-Paste Examples →
+              </Link>
+            </div>
             <div className="grid gap-4">
               {ABOUT_ME_EXAMPLES.map((item) => (
                 <div key={item.label} className="bg-white rounded-xl border p-5 shadow-sm">

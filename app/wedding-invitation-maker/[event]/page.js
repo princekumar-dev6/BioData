@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { INVITE_EVENTS, INVITE_THEMES } from '@/lib/invite-config';
+import { INVITE_PREVIEW_BY_EVENT_SLUG } from '@/lib/preview-images';
 
 const CEREMONY_PAGES = {
   'save-the-date': {
@@ -762,6 +763,7 @@ export default function CeremonyInvitePage({ params }) {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href={page.ctaHref}
+                  rel="nofollow"
                   className="inline-flex items-center justify-center rounded-md text-sm sm:text-base font-semibold h-11 px-5 sm:px-6 text-white gradient-primary shadow-md hover:opacity-90 transition-opacity"
                 >
                   {page.ctaLabel}
@@ -778,66 +780,23 @@ export default function CeremonyInvitePage({ params }) {
               </p>
             </div>
 
-            {/* Live Styled Vertical 9:16 Sample Card Preview */}
+            {/* Real Retina 9:16 Static WebP Card Preview (Google Image Search Optimized) */}
             <div className="md:col-span-5 flex justify-center">
-              <div
-                className="w-full max-w-[270px] rounded-2xl p-3 shadow-xl border"
-                style={{
-                  background: theme.bgGrad,
-                  borderColor: theme.border,
-                  color: theme.text,
-                }}
+              <Link
+                href={page.ctaHref}
+                rel="nofollow"
+                className="block w-full max-w-[265px] rounded-2xl overflow-hidden shadow-xl border border-purple-100 bg-white hover:scale-[1.015] transition-transform"
               >
-                <div
-                  className="rounded-xl p-5 text-center space-y-2.5"
-                  style={{ border: `1.5px solid ${theme.accent}` }}
-                >
-                  {sample.blessing && (
-                    <p className="text-[11px] font-semibold tracking-wider" style={{ color: theme.accent }}>
-                      {sample.blessing}
-                    </p>
-                  )}
-                  <p className="text-[10px] uppercase tracking-[0.2em] font-bold" style={{ color: theme.primary }}>
-                    {sample.eventTitle}
-                  </p>
-                  <p className="text-[10.5px] leading-snug" style={{ color: theme.muted }}>
-                    {sample.hostLine}
-                  </p>
-                  <div className="py-2">
-                    <p className="text-2xl font-playfair font-bold leading-tight" style={{ color: theme.primary }}>
-                      {sample.brideName}
-                    </p>
-                    <p className="text-xs italic font-playfair my-0.5" style={{ color: theme.accent }}>
-                      {sample.connector}
-                    </p>
-                    <p className="text-2xl font-playfair font-bold leading-tight" style={{ color: theme.primary }}>
-                      {sample.groomName}
-                    </p>
-                  </div>
-                  <div
-                    className="rounded-lg py-2 px-3 text-[11px] space-y-0.5"
-                    style={{ background: theme.softBg, border: `1px solid ${theme.accent}55` }}
-                  >
-                    <p className="font-bold" style={{ color: theme.primary }}>{sample.eventDate}</p>
-                    <p style={{ color: theme.muted }}>{sample.eventTime}</p>
-                  </div>
-                  <div className="text-[10.5px] leading-snug pt-1">
-                    <p className="font-semibold" style={{ color: theme.text }}>{sample.venueName}</p>
-                    <p style={{ color: theme.muted }}>{sample.venueAddress}</p>
-                  </div>
-                  {sample.dressCode && (
-                    <p
-                      className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
-                      style={{ background: `${theme.primary}15`, color: theme.primary }}
-                    >
-                      Dress Code: {sample.dressCode}
-                    </p>
-                  )}
-                  <p className="text-[10px] pt-1 border-t" style={{ borderColor: `${theme.accent}44`, color: theme.muted }}>
-                    RSVP: {sample.rsvpName}
-                  </p>
-                </div>
-              </div>
+                <img
+                  src={INVITE_PREVIEW_BY_EVENT_SLUG[event]?.src || '/previews/hindu-royal-wedding-invitation-card.webp'}
+                  alt={INVITE_PREVIEW_BY_EVENT_SLUG[event]?.alt || `${page.h1} free WhatsApp template`}
+                  width={640}
+                  height={1138}
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-auto block"
+                />
+              </Link>
             </div>
           </div>
 

@@ -154,8 +154,8 @@ const readFileAsDataUrl = (file) =>
     reader.readAsDataURL(file);
   });
 
-const createInitialProfile = (name = 'My Biodata', data = DEFAULT_FORM_DATA) => ({
-  id: `profile_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+const createInitialProfile = (name = 'My Biodata', data = DEFAULT_FORM_DATA, fixedId = null) => ({
+  id: fixedId || `profile_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
   name,
   data: { ...DEFAULT_FORM_DATA, ...data },
 });
@@ -370,8 +370,8 @@ const CustomFieldsEditor = ({ fields, onUpdate, showAddAtTop }) => {
 // ============================================================
 
 export default function BiodataApp({ children }) {
-  const [profiles, setProfiles] = useState(() => [createInitialProfile('My Biodata')]);
-  const [activeProfileId, setActiveProfileId] = useState(null);
+  const [profiles, setProfiles] = useState(() => [createInitialProfile('My Biodata', DEFAULT_FORM_DATA, 'profile_default')]);
+  const [activeProfileId, setActiveProfileId] = useState('profile_default');
   const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
   const [activeTab, setActiveTab] = useState('personal');
   const [showMobilePreview, setShowMobilePreview] = useState(false);
@@ -440,6 +440,8 @@ export default function BiodataApp({ children }) {
       const headerParam = params.get('header');
       const langParam = params.get('lang');
       const sampleParam = params.get('sample');
+      const aboutParam = params.get('about');
+      const partnerParam = params.get('partner');
 
       if (themeParam && BIODATA_THEMES[themeParam]) setSelectedTheme(themeParam);
       if (templateParam && TEMPLATE_COMPONENTS[templateParam]) setSelectedTemplate(templateParam);
@@ -447,6 +449,14 @@ export default function BiodataApp({ children }) {
       if (langParam && LANGUAGE_OPTIONS.some((l) => l.id === langParam)) setSelectedLanguage(langParam);
       if (sampleParam && SAMPLE_PROFILES[sampleParam]) {
         setFormData({ ...DEFAULT_FORM_DATA, ...SAMPLE_PROFILES[sampleParam] });
+      }
+      if (aboutParam || partnerParam) {
+        setFormData((prev) => ({
+          ...prev,
+          ...(aboutParam ? { aboutMe: aboutParam.slice(0, 700) } : {}),
+          ...(partnerParam ? { partnerExpectations: partnerParam.slice(0, 700) } : {}),
+        }));
+        setActiveTab('about');
       }
     } catch {
       // Ignore query param parsing issues
@@ -1694,6 +1704,15 @@ export default function BiodataApp({ children }) {
             </Link>
             <Link href="/wedding-invitation-maker" className="font-semibold text-purple-700 hover:underline">
               Wedding &amp; WhatsApp Invites
+            </Link>
+            <Link href="/vivah-muhurat-2027" className="hover:text-purple-700 hover:underline">
+              Vivah Muhurat 2027
+            </Link>
+            <Link href="/wedding-invitation-wording" className="hover:text-purple-700 hover:underline">
+              Wedding Card Wording
+            </Link>
+            <Link href="/marriage-biodata-about-me-examples" className="hover:text-purple-700 hover:underline">
+              About Me Examples
             </Link>
             <Link href="/indian-wedding-rituals" className="hover:text-purple-700 hover:underline">
               Indian Wedding Rituals by State

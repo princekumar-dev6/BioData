@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import TemplateGallery from '@/components/TemplateGallery';
+import { BASE_URL, BIODATA_PREVIEW_IMAGES } from '@/lib/preview-images';
 
 export const metadata = {
   title: 'Free Marriage Biodata Templates (64+ Designs PDF, Word & PNG)',
@@ -20,9 +21,9 @@ export const metadata = {
     siteName: 'FreeShaadiBiodata',
     images: [
       {
-        url: 'https://www.freeshaadibiodata.in/og-image.jpg',
-        width: 1200,
-        height: 630,
+        url: 'https://www.freeshaadibiodata.in/previews/royal-jharokha-marriage-biodata-template.webp',
+        width: 640,
+        height: 906,
         alt: 'Free Indian Marriage Biodata Templates Gallery',
       },
     ],
@@ -39,9 +40,26 @@ export default function TemplatesPage() {
     ],
   };
 
+  const imageGalleryJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: 'Free Indian Marriage Biodata Templates (18 Featured Designs)',
+    url: `${BASE_URL}/templates`,
+    image: BIODATA_PREVIEW_IMAGES.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${BASE_URL}${img.src}`,
+      url: `${BASE_URL}${img.pagePath}`,
+      name: img.title,
+      description: img.alt,
+      width: img.width,
+      height: img.height,
+    })),
+  };
+
   return (
     <div className="min-h-screen gradient-bg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageGalleryJsonLd) }} />
 
       <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 sm:gap-4">

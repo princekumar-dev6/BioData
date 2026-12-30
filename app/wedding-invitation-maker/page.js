@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import InviteMakerApp from '@/components/InviteMakerApp';
+import { BASE_URL, INVITE_PREVIEW_IMAGES } from '@/lib/preview-images';
 
 export const metadata = {
   title: 'Free Wedding Invitation & Animated WhatsApp Invite Maker Online',
@@ -124,16 +125,73 @@ export default function WeddingInvitationMakerPage() {
     })),
   };
 
+  const imageGalleryJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: 'Free Indian Wedding, Save-the-Date, Roka, Haldi & Mehendi Invitation Card Designs',
+    url: `${BASE_URL}/wedding-invitation-maker`,
+    image: INVITE_PREVIEW_IMAGES.map((img) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${BASE_URL}${img.src}`,
+      url: `${BASE_URL}${img.pagePath}`,
+      name: img.title,
+      description: img.alt,
+      width: img.width,
+      height: img.height,
+    })),
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageGalleryJsonLd) }} />
 
       <InviteMakerApp initialEvent="wedding">
         <section className="border-t bg-gradient-to-b from-white to-purple-50/40">
           <div className="max-w-5xl mx-auto px-4 py-14 space-y-14">
+            {/* Crawlable Visual Preview Gallery for Google Image Search */}
+            <div>
+              <h2 className="text-2xl font-bold text-center text-gray-900 mb-2">
+                Free Indian Wedding &amp; Ceremony Invitation Card Designs
+              </h2>
+              <p className="text-sm text-muted-foreground text-center max-w-2xl mx-auto mb-8">
+                Preview our 9:16 vertical WhatsApp wedding cards — click any design to customize couple names, date, venue, photo &amp; animation free.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
+                {INVITE_PREVIEW_IMAGES.map((img) => (
+                  <div key={img.id} className="bg-white rounded-2xl border border-purple-100 shadow-sm overflow-hidden flex flex-col">
+                    <Link
+                      href={img.pagePath}
+                      className="block bg-slate-100/70 p-2.5 sm:p-3 flex justify-center border-b border-gray-100"
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        width={640}
+                        height={1138}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full max-w-[180px] h-auto rounded-lg shadow-sm hover:scale-[1.02] transition-transform"
+                      />
+                    </Link>
+                    <div className="p-3 flex flex-col gap-2 flex-1 justify-between">
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">{img.title}</h3>
+                      <Link
+                        href={img.ctaHref}
+                        rel="nofollow"
+                        className="inline-flex items-center justify-center rounded-lg text-xs font-semibold h-8 px-3 text-white gradient-primary hover:opacity-90"
+                      >
+                        Customize Free →
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* How to Create a Free Wedding Card in 3 Steps */}
             <div>
               <h2 className="text-2xl font-bold text-center text-gray-900 mb-3">
@@ -287,26 +345,38 @@ export default function WeddingInvitationMakerPage() {
               </div>
             </div>
 
-            {/* Cross-link back to Marriage Biodata Maker & State Rituals Atlas */}
+            {/* Cross-link to 2027 Muhurat, Card Wording, State Rituals & Biodata Maker */}
             <div className="rounded-2xl border border-purple-200 bg-purple-50/70 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-gray-900">Explore Indian Wedding Rituals by State or Make a Biodata</h2>
+                <h2 className="text-lg font-bold text-gray-900">Plan Your 2027 Wedding Dates, Card Wording &amp; Rituals</h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  Browse authentic wedding rituals across 17 Indian states, or create a free Marriage Biodata in 10 languages (PDF, Word &amp; PNG).
+                  Check all 96 Shubh Vivah Muhurat 2027 dates, copy ready-made Hindi/English/Marathi/Gujarati card matter, explore 17-state rituals, or create a free Marriage Biodata.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
                 <Link
+                  href="/vivah-muhurat-2027"
+                  className="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold h-10 px-4 bg-white border border-amber-300 text-amber-900 hover:bg-amber-50 whitespace-nowrap"
+                >
+                  🪔 2027 Muhurat
+                </Link>
+                <Link
+                  href="/wedding-invitation-wording"
+                  className="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold h-10 px-4 bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 whitespace-nowrap"
+                >
+                  💌 Card Wording
+                </Link>
+                <Link
                   href="/indian-wedding-rituals"
                   className="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold h-10 px-4 bg-white border border-purple-200 text-purple-800 hover:bg-purple-50 whitespace-nowrap"
                 >
-                  🇮🇳 17 State Rituals →
+                  🇮🇳 State Rituals
                 </Link>
                 <Link
                   href="/"
                   className="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold h-10 px-4 text-white gradient-primary hover:opacity-90 transition-opacity whitespace-nowrap"
                 >
-                  Open Biodata Maker →
+                  Biodata Maker →
                 </Link>
               </div>
             </div>

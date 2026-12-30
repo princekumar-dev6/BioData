@@ -2,12 +2,15 @@ import { STATE_WEDDING_RITUALS } from '@/lib/wedding-rituals-data';
 
 export default function sitemap() {
   const baseUrl = 'https://www.freeshaadibiodata.in';
-  const lastModified = '2026-12-28';
+  const lastModified = '2026-12-30';
 
   const corePages = [
     { slug: 'templates', priority: 0.95, changeFrequency: 'weekly' },
     { slug: 'wedding-invitation-maker', priority: 0.95, changeFrequency: 'weekly' },
+    { slug: 'vivah-muhurat-2027', priority: 0.95, changeFrequency: 'weekly' },
     { slug: 'indian-wedding-rituals', priority: 0.9, changeFrequency: 'weekly' },
+    { slug: 'wedding-invitation-wording', priority: 0.9, changeFrequency: 'monthly' },
+    { slug: 'marriage-biodata-about-me-examples', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'how-to-create-marriage-biodata', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'biodata-kaise-banaye', priority: 0.9, changeFrequency: 'monthly' },
     { slug: 'marriage-biodata-samples', priority: 0.85, changeFrequency: 'monthly' },

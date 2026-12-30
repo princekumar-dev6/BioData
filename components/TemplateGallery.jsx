@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { BIODATA_THEMES, HEADER_INVOCATIONS, SAMPLE_PROFILES } from '@/lib/biodata-i18n';
-import { TEMPLATE_COMPONENTS, BiodataPage1Classic } from '@/components/BiodataTemplates';
+import { BIODATA_PREVIEW_BY_ID } from '@/lib/preview-images';
 
 const GALLERY_PRESETS = [
   {
@@ -262,13 +261,10 @@ export default function TemplateGallery() {
         ))}
       </div>
 
-      {/* Live Scaled Miniature Preview Grid */}
+      {/* Crisp Static WebP Preview Grid (Google Image Search & Fast Core Web Vitals) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {visible.map((preset) => {
-          const Comp = TEMPLATE_COMPONENTS[preset.template] || BiodataPage1Classic;
-          const theme = BIODATA_THEMES[preset.theme] || BIODATA_THEMES.classic;
-          const headerText = HEADER_INVOCATIONS.find((h) => h.id === preset.header)?.text ?? '';
-          const formData = SAMPLE_PROFILES[preset.sample] || SAMPLE_PROFILES.groom;
+        {visible.map((preset, idx) => {
+          const preview = BIODATA_PREVIEW_BY_ID[preset.id];
           const href = `/?template=${preset.template}&theme=${preset.theme}&header=${preset.header}&lang=${preset.lang}`;
 
           return (
@@ -276,39 +272,23 @@ export default function TemplateGallery() {
               key={preset.id}
               className="bg-white rounded-2xl border border-purple-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col"
             >
-              {/* Miniature Live A4 Preview */}
+              {/* Static Retina WebP A4 Preview */}
               <div className="bg-slate-100/80 p-3 sm:p-4 flex justify-center border-b border-gray-100 overflow-hidden">
-                <div
-                  style={{
-                    width: '238px',
-                    height: '337px',
-                    overflow: 'hidden',
-                    position: 'relative',
-                    borderRadius: '6px',
-                    boxShadow: '0 4px 14px rgba(0,0,0,0.08)',
-                    backgroundColor: theme.bg,
-                  }}
+                <Link
+                  href={href}
+                  rel="nofollow"
+                  className="block w-[238px] rounded-md overflow-hidden shadow-md hover:scale-[1.015] transition-transform bg-white"
                 >
-                  <div
-                    style={{
-                      transform: 'scale(0.4)',
-                      transformOrigin: 'top left',
-                      width: '595px',
-                      height: '842px',
-                      pointerEvents: 'none',
-                    }}
-                  >
-                    <Comp
-                      formData={formData}
-                      theme={theme}
-                      dividerSymbol={theme.dividerSymbol}
-                      headerText={headerText}
-                      language={preset.lang}
-                      showPhotoOnPage1={false}
-                      elementId={`gallery-${preset.id}`}
-                    />
-                  </div>
-                </div>
+                  <img
+                    src={preview?.src || '/previews/classic-gold-hindu-marriage-biodata.webp'}
+                    alt={preview?.alt || `${preset.name} marriage biodata template free PDF and Word`}
+                    width={640}
+                    height={906}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="w-full h-auto block"
+                  />
+                </Link>
               </div>
 
               {/* Card Info + CTA */}
@@ -324,6 +304,7 @@ export default function TemplateGallery() {
                 </div>
                 <Link
                   href={href}
+                  rel="nofollow"
                   className="inline-flex items-center justify-center w-full rounded-lg text-xs sm:text-sm font-semibold h-10 text-white gradient-primary hover:opacity-90 transition-opacity"
                 >
                   Use This Template Free →

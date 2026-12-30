@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PHASE2_SEO_PAGES } from '@/lib/seo-pages-phase2';
+import { BIODATA_PREVIEW_IMAGES } from '@/lib/preview-images';
 
 const SEO_PAGES = {
   'marriage-biodata-format': {
@@ -927,44 +928,71 @@ export default function SEOPage({ params }) {
             </div>
             <Link
               href={page.ctaHref}
+              rel="nofollow"
               className="inline-flex items-center justify-center rounded-md text-sm font-semibold h-11 px-6 text-white gradient-primary hover:opacity-90 transition-opacity shrink-0"
             >
               {page.ctaLabel}
             </Link>
           </div>
 
-          {/* Visual Sample Preview Card */}
+          {/* Visual Sample Preview Card + Crawlable WebP Template Preview */}
           <section>
             <h2 className="text-xl font-bold mb-4 text-foreground">
               Sample {page.h1} Preview
             </h2>
-            <div
-              className="rounded-xl p-6 sm:p-8 shadow-md border-2"
-              style={{
-                backgroundColor: page.sample.bg,
-                borderColor: page.sample.border,
-              }}
-            >
-              <div className="text-center pb-4 mb-4 border-b" style={{ borderColor: `${page.sample.border}66` }}>
-                {page.sample.header && (
-                  <p className="text-xs tracking-wider mb-1 font-serif" style={{ color: page.sample.accent }}>
-                    {page.sample.header}
-                  </p>
-                )}
-                <p className="text-2xl font-bold font-playfair" style={{ color: page.sample.accent }}>
-                  {page.sample.name}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">{page.sample.subtitle}</p>
-              </div>
-              <dl className="divide-y divide-gray-200/70 text-sm">
-                {page.sample.rows.map(([label, value]) => (
-                  <div key={label} className="py-2.5 grid sm:grid-cols-3 gap-1 sm:gap-4">
-                    <dt className="font-medium text-gray-600">{label}</dt>
-                    <dd className="sm:col-span-2 text-gray-900">{value}</dd>
+            {(() => {
+              const matchedImg =
+                BIODATA_PREVIEW_IMAGES.find((img) => img.pagePath === `/${slug}`) ||
+                BIODATA_PREVIEW_IMAGES[0];
+              return (
+                <div className="grid md:grid-cols-12 gap-6 items-start">
+                  <div className="md:col-span-5 flex justify-center">
+                    <Link
+                      href={page.ctaHref}
+                      rel="nofollow"
+                      className="block w-full max-w-[280px] rounded-xl overflow-hidden shadow-lg border border-purple-100 bg-white hover:scale-[1.015] transition-transform"
+                    >
+                      <img
+                        src={matchedImg.src}
+                        alt={matchedImg.alt}
+                        width={640}
+                        height={906}
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-auto block"
+                      />
+                    </Link>
                   </div>
-                ))}
-              </dl>
-            </div>
+                  <div
+                    className="md:col-span-7 rounded-xl p-6 sm:p-7 shadow-md border-2"
+                    style={{
+                      backgroundColor: page.sample.bg,
+                      borderColor: page.sample.border,
+                    }}
+                  >
+                    <div className="text-center pb-4 mb-4 border-b" style={{ borderColor: `${page.sample.border}66` }}>
+                      {page.sample.header && (
+                        <p className="text-xs tracking-wider mb-1 font-serif" style={{ color: page.sample.accent }}>
+                          {page.sample.header}
+                        </p>
+                      )}
+                      <p className="text-2xl font-bold font-playfair" style={{ color: page.sample.accent }}>
+                        {page.sample.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{page.sample.subtitle}</p>
+                    </div>
+                    <dl className="divide-y divide-gray-200/70 text-sm">
+                      {page.sample.rows.map(([label, value]) => (
+                        <div key={label} className="py-2.5 grid sm:grid-cols-3 gap-1 sm:gap-4">
+                          <dt className="font-medium text-gray-600">{label}</dt>
+                          <dd className="sm:col-span-2 text-gray-900">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
+              );
+            })()}
           </section>
 
           {/* Section-by-Section Guide */}

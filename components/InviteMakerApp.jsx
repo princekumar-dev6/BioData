@@ -124,18 +124,26 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
       const qTemplate = params.get('template');
       const qTheme = params.get('theme');
       const qLang = params.get('lang');
+      const qDate = params.get('date');
+      const qTime = params.get('time');
+      const qBlessing = params.get('blessing');
+      const qMessage = params.get('message');
 
-      if (qEvent) {
-        const found = INVITE_EVENTS.find((e) => e.id === qEvent);
-        if (found) {
-          setEventId(found.id);
-          setData(found.sample);
-          setSelectedTemplate(qTemplate && INVITE_TEMPLATE_OPTIONS.some((t) => t.id === qTemplate) ? qTemplate : found.defaultTemplate);
-          setSelectedTheme(qTheme && INVITE_THEMES[qTheme] ? qTheme : found.defaultTheme);
-          setSelectedAnimation(found.defaultAnimation);
-          if (qLang && INVITE_LANGUAGES.some((l) => l.id === qLang)) setSelectedLanguage(qLang);
-          return;
-        }
+      if (qEvent || qDate || qMessage || qBlessing) {
+        const found = INVITE_EVENTS.find((e) => e.id === qEvent) || defaultEventObj;
+        setEventId(found.id);
+        setData({
+          ...found.sample,
+          ...(qDate ? { eventDate: qDate } : {}),
+          ...(qTime ? { eventTime: qTime } : {}),
+          ...(qBlessing ? { blessing: qBlessing } : {}),
+          ...(qMessage ? { customMessage: qMessage } : {}),
+        });
+        setSelectedTemplate(qTemplate && INVITE_TEMPLATE_OPTIONS.some((t) => t.id === qTemplate) ? qTemplate : found.defaultTemplate);
+        setSelectedTheme(qTheme && INVITE_THEMES[qTheme] ? qTheme : found.defaultTheme);
+        setSelectedAnimation(found.defaultAnimation);
+        if (qLang && INVITE_LANGUAGES.some((l) => l.id === qLang)) setSelectedLanguage(qLang);
+        return;
       }
 
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -909,6 +917,8 @@ export default function InviteMakerApp({ initialEvent = 'wedding', children }) {
         <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link href="/" className="hover:text-purple-700 hover:underline">Marriage Biodata Maker</Link>
+            <Link href="/vivah-muhurat-2027" className="hover:text-purple-700 hover:underline">Vivah Muhurat 2027</Link>
+            <Link href="/wedding-invitation-wording" className="hover:text-purple-700 hover:underline">Wedding Card Wording</Link>
             <Link href="/indian-wedding-rituals" className="hover:text-purple-700 hover:underline">Indian Wedding Rituals (17 States)</Link>
             <Link href="/wedding-invitation-maker/animated-whatsapp-invite" className="hover:text-purple-700 hover:underline">Animated WhatsApp Video</Link>
             <Link href="/wedding-invitation-maker/hindu-wedding-card" className="hover:text-purple-700 hover:underline">Hindu Wedding Card</Link>
